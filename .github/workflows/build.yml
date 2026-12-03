@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TYPST_VERSION: "0.15.1"
+  TYPST_TARBALL: "typst-x86_64-unknown-linux-musl.tar.xz"
+  TYPST_TARBALL_SHA256: "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c"
+
+jobs:
+  matter1-verification-and-publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Typst 0.15.1, fonts, and Python test packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-lmodern poppler-utils python3 python3-pip
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/${TYPST_TARBALL}" -o "/tmp/${TYPST_TARBALL}"
+          echo "${TYPST_TARBALL_SHA256}  /tmp/${TYPST_TARBALL}" | sha256sum -c -
+          tar -xf "/tmp/${TYPST_TARBALL}" -C /tmp
+          mkdir -p "$HOME/.local/bin"
+          install -m 755 "/tmp/typst-x86_64-unknown-linux-musl/typst" "$HOME/.local/bin/typst"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/typst" --version
+          python3 -m pip install --upgrade pip pypdf pytest
+
+      - name: Verify frozen Main SHA-256 foundation binding
+        run: |
+          python3 scripts/verify_foundation_binding.py --check
+
+      - name: Verify Stage 2 Python zero-float exact engine (normal and -O)
+        run: |
+          mkdir -p _build
+          python3 -B manual2/engine/verify_matter1.py --check-data --check-zero-float --report _build/s2_norm.json
+          python3 -B -O manual2/engine/verify_matter1.py --check-data --check-zero-float --report _build/s2_opt.json
+          cmp _build/s2_norm.json _build/s2_opt.json
+
+      - name: Verify Stage 4 Rust zero-float exact oracle (debug and release)
+        run: |
+          CARGO_TARGET_DIR=_build/cargo-target cargo run --manifest-path crates/aod-matter1/Cargo.toml --offline -- --root . --check-zero-float --report _build/s4_debug.json
+          CARGO_TARGET_DIR=_build/cargo-target cargo run --release --manifest-path crates/aod-matter1/Cargo.toml --offline -- --root . --check-zero-float --report _build/s4_release.json
+          cmp _build/s4_debug.json _build/s4_release.json
+
+      - name: Verify Pure-Wave v3 .dec fixture hygiene
+        run: |
+          python3 scripts/verify_dec_fixtures.py
+
+      - name: Build paired Typst Main and Manual Volume II PDFs
+        run: |
+          python3 scripts/build_manual2_publication.py --outdir build
+
+      - name: Run Typst handoff QA and pytest suite (normal and -O)
+        run: |
+          python3 tests/qa_typst_handoff.py --root . --require-typst --json
+          python3 -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
+          python3 -O -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
+
+      - name: Upload paired Main and Manual Volume II PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-volume-2-pdfs
+          retention-days: 7
+          path: |
+            build/main.pdf
+            build/manual2.pdf
+            build/build_report.json

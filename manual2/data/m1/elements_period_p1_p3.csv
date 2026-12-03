@@ -1,0 +1,19 @@
+z,nuclide_label,element_name,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
+1,1H,Hydrogen,"(1,0,1)",Even (0),"(1,0,1)",C_6,1/6,-18,0,Minimal S1 shell baseline; Lyman 2->1 delta P^D_hat = 3/4,1s1
+2,4He,Helium,"(2,2,2)",Even (2),"(0,0,0)",C_6,2/6,-18,0,"Closed Duad-paired alpha core (2,2,2); null chiral propagation",1s2
+3,7Li,Lithium,"(3,4,3)",Even (4),"(1,0,1)",C_6,3/6,-12,0,Outer 1:2 carrier on open E2 seat above K closure,[He] 2s1
+4,9Be,Beryllium,"(4,5,4)",Odd (5),"(0,1,0)",C_6,4/6,-12,0,Active core-shell beat from unpaired 3:4 hinge (n_34=5),[He] 2s2
+5,11B,Boron,"(5,6,5)",Even (6),"(1,0,1)",C_6,5/6,-12,0,First C6 hexon sub-enclosure entry; asymmetric Q4 incidence,[He] 2s2 2p1
+6,12C,Carbon,"(6,6,6)",Even (6),"(0,0,0)",C_6,6/6,0,0,"Tri-alpha 3x(2,2,2) core closure; filled Coord-0 C6 spine",[He] 2s2 2p2
+7,14N,Nitrogen,"(7,7,7)",Odd (7),"(1,1,1)",C_8,1/8,-36,0,"Odd-odd (1,1,1) parity; 3-channel C6 half-occupancy",[He] 2s2 2p3
+8,16O,Oxygen,"(8,8,8)",Even (8),"(0,0,0)",C_8,2/8,-36,0,"Tetra-alpha 4x(2,2,2) balanced core; paired n_34=8",[He] 2s2 2p4
+9,19F,Fluorine,"(9,10,9)",Even (10),"(1,0,1)",C_8,3/8,-30,0,Single open seat in L-tier C6 sub-enclosure,[He] 2s2 2p5
+10,20Ne,Neon,"(10,10,10)",Even (10),"(0,0,0)",C_8,4/8,-36,0,Complete L-tier (E2+C6=8) closure; zero valence handoff,[He] 2s2 2p6
+11,23Na,Sodium,"(11,12,11)",Even (12),"(1,0,1)",C_8,5/8,-30,0,Single outer 1:2 return above closed L-tier,[Ne] 3s1
+12,24Mg,Magnesium,"(12,12,12)",Even (12),"(0,0,0)",C_8,6/8,-36,0,"Hexa-alpha 6x(2,2,2) core; paired E2 outer sub-seat",[Ne] 3s2
+13,27Al,Aluminium,"(13,14,13)",Even (14),"(1,0,1)",C_8,7/8,-30,0,Period-3 C6 sub-enclosure entry; boundary impedance step,[Ne] 3s2 3p1
+14,28Si,Silicon,"(14,14,14)",Even (14),"(0,0,0)",C_8,8/8,156,156,"Hepta-alpha 7x(2,2,2) core; filled Coord-0 C8 octon spine",[Ne] 3s2 3p2
+15,31P,Phosphorus,"(15,16,15)",Even (16),"(1,0,1)",C_10,1/10,-78,0,3-channel C6 directional balance on Coord-0 C10 entry,[Ne] 3s2 3p3
+16,32S,Sulfur,"(16,16,16)",Even (16),"(0,0,0)",C_10,2/10,-84,0,"Octa-alpha 8x(2,2,2) core; paired n_34=16 standing load",[Ne] 3s2 3p4
+17,35Cl,Chlorine,"(17,18,17)",Even (18),"(1,0,1)",C_10,3/10,-78,0,Single open seat in Period-3 C6 sub-enclosure,[Ne] 3s2 3p5
+18,40Ar,Argon,"(18,22,18)",Even (22),"(0,0,0)",C_10,4/10,-60,0,Period-3 (E2+C6) boundary gate closure; excess n_34-n_33=4,[Ne] 3s2 3p6

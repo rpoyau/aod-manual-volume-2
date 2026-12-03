@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "bound_on": "2026-12-03",
+  "authoring_dependency": {
+    "repository": "https://github.com/rpoyau/aod-skills",
+    "commit": "630af16a7c51fb8836e603eb54c67bf8560fb463",
+    "tree": "9d571826e270b79e3c43aac7ebbf259a6372b1e1",
+    "source_bindings_path": "SOURCE_BINDINGS.json",
+    "source_bindings_sha256": "8ca4df7146540b29ce34bd573261624df87015a8200e433edb8fb6e7191fb3e5",
+    "skills": [
+      "aod",
+      "afc",
+      "axiomatic-fundamentalism",
+      "general-mechanics"
+    ],
+    "scientific_build_dependency": false
+  },
+  "scientific_foundation": {
+    "repository": "https://github.com/rpoyau/aod",
+    "branch_at_binding": "dev",
+    "commit": "793df4a3c78e2c72315840f44582f1b19f918bb2",
+    "tree": "2867facac59529ea321300d66e4a87926239e279",
+    "foundation_binding": "manual2/evidence/foundation_binding.json",
+    "verifier": "scripts/verify_foundation_binding.py"
+  },
+  "dec_reference_engine": {
+    "repository": "https://github.com/rpoyau/aod-dec",
+    "commit": "a49c896d7c9defd9279858924971e35d2ff2a3c2",
+    "tree": "a303ba2d588a75a98d1faeedb1bea2bf0c2b3731",
+    "fixtures_dir": "manual2/dec",
+    "verifier": "scripts/verify_dec_fixtures.py"
+  }
+}

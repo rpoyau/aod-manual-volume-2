@@ -1,0 +1,8 @@
+tier_index,tier_label,shell_code,n_index,native_2n2,active_table_cap,active_cap_int,cumulative_active_z,native_subring_partition,active_subring_handoff,boundary_closure_form,ext_subshell_tag
+1,Tier 1,K (n=1),1,2,2,2,2,E2 (2),E2 (2),Minimal Dimonon pair handoff,1s
+2,Tier 2,L (n=2),2,8,8,8,10,E2 + C6 (2+6),E2 + C6 (2+6),E2 Duad + C6 Hexon closure,"2s, 2p"
+3,Tier 3,M (n=3),3,18,18,18,28,E2 + C6 + C10 (2+6+10),E2 + C6 + C10 (2+6+10),E2 + C6 Hexon + C10 Decon,"3s, 3p, 3d"
+4,Tier 4,N (n=4),4,32,32,32,60,E2 + C6 + C10 + C14 (2+6+10+14),E2 + C6 + C10 + C14 (2+6+10+14),Concentric 4-subring gate closure,"4s, 4p, 4d, 4f"
+5,Tier 5,O (n=5),5,50,32*,32,92,E2 + C6 + C10 + C14 + C18,E2 + C6 + C10 + C14 (2+6+10+14)*,Lifted multi-hinge active 32-seat return,"5s, 5p, 5d, 5f"
+6,Tier 6,P (n=6),6,72,18*,18,110,E2..C22,E2 + C6 + C10 (2+6+10)*,Actinide / transactinide active 18-seat boundary,"6s, 6p, 6d"
+7,Tier 7,Q (n=7),7,98,8*,8,118,E2..C26,E2 + C6 (2+6)*,Terminal Z=118 active 8-seat boundary,"7s, 7p"

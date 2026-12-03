@@ -1,0 +1,9 @@
+reaction_id,reaction_formula,lhs_tuple,rhs_tuple,beta_minus_steps,baryon_number,net_charge,open_duon_pi,residual_tuple,shed_channel,native_note
+R01_tetratrion_beta_decay,3:4 -> 3:3 + 1:2 + E2^0,"(0,1,0)","(1,0,1)",1,1,0,34,"(0,0,0)","E2^0 (open_duon: dPi=34, dRD=67, 31/50 exo)",RC-050 weak hinge conversion conserving B=1 and net charge 0
+R02_tritium_beta_decay,H-3 -> He-3 + E2^0,"(1,2,1)","(2,1,2)",1,3,0,34,"(0,0,0)","E2^0 (open_duon: dPi=34, dRD=67)",Bound 3-baryon weak transmutation conserving B=3 and n_33=n_12
+R03_carbon12_tri_alpha,3 He-4 -> C-12,"(6,6,6)","(6,6,6)",0,12,0,0,"(0,0,0)",E2^+- (seated_duad gamma),Exact tri-alpha carrier closure onto Coord-0 C6 spine
+R04_oxygen16_tetra_alpha,C-12 + He-4 -> O-16,"(8,8,8)","(8,8,8)",0,16,0,0,"(0,0,0)",E2^+- (seated_duad gamma),Exact tetra-alpha carrier closure onto paired C8 octon rung
+R05_calcium40_deca_alpha,10 He-4 -> Ca-40,"(20,20,20)","(20,20,20)",0,40,0,0,"(0,0,0)",E2^+- (seated_duad gamma),Symmetric 10-alpha closure (Z=N=20)
+R06_po210_alpha_emission,Po-210 -> Pb-206 + alpha^2+ + 2(1:2),"(84,126,84)","(84,126,84)",0,210,0,0,"(0,0,0)",C18 -> C18 + alpha + 2x(1:2) re-seating,Gamma_9=84 C18 ceiling saturation relief into FRG-stabilized Pb-206
+R07_u238_to_pb206_chain,U-238 -> Pb-206 + 8 He-4 (via 6 beta-),"(92,146,92)","(98,140,98)",6,238,0,204,"(0,0,0)",8x alpha + 6x(3:4->3:3+1:2+E2^0),Complete primordial radium-series sink into Pb-206 (B=238 conserved)
+R08_og294_terminal_alpha,Og-294 -> Lv-290 + alpha^2+ + 2(1:2),"(118,176,118)","(118,176,118)",0,294,0,0,"(0,0,0)",C22 outer alpha shedding,Terminal Z=118 table-closure alpha balance

@@ -1,0 +1,10 @@
+group_m,enclosure_symbol,enclosure_L,enclosure_name,ring_capacity,gamma_prev,gamma_m,active_z_span,ceiling_status
+3,C_6,6,hexon,6,0,6,1..6,filled_in_1_118
+4,C_8,8,octon,8,6,14,7..14,filled_in_1_118
+5,C_10,10,decon,10,14,24,15..24,filled_in_1_118
+6,C_12,12,dodecon,12,24,36,25..36,filled_in_1_118
+7,C_14,14,tetradecon,14,36,50,37..50,filled_in_1_118
+8,C_16,16,hexadecon,16,50,66,51..66,filled_in_1_118
+9,C_18,18,octadecon,18,66,84,67..84,filled_in_1_118
+10,C_20,20,icosigon,20,84,104,85..104,filled_in_1_118
+11,C_22,22,docosigon,22,104,126,105..118,8_unfilled_slots_119..126

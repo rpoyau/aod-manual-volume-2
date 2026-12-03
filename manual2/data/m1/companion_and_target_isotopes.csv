@@ -1,0 +1,11 @@
+isotope_id,z,symbol,mass_a,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,hyperfine_34_contrast,delta_close_frg,x_shedding_frg,record_role,qext_gate,native_note
+H-2,1,H,2,"(1,1,1)",Odd (1),"(1,1,1)",C_6,1/6,1233/9344,-18,0,executed_binary_fuse_companion,AME2020_AND_WINELAND1972_SHARED_H_REF,"RC-049/RC-050 binary-fuse core (1,1,1), RD_core=99, odd n_34=1"
+H-3,1,H,3,"(1,2,1)",Even (2),"(1,0,1)",C_6,1/6,0/1,-12,0,executed_beta_parent_companion,AME2020_AND_KRAMIDA2010_RESCALED,"RC-049/RC-050 conditional-chain core (1,2,1), even n_34=2, beta- parent"
+Ni-62,28,Ni,62,"(28,34,28)",Even (34),"(0,0,0)",C_12,4/12,0/1,-108,0,nuclear_binding_companion,AME2020_PEAK_KEV_PER_A,"Paired (0,0,0) Z=28 core with N=34; companion to Fe-56 contact reference"
+Yb-171,70,Yb,171,"(70,101,70)",Odd (101),"(0,1,0)",C_18,4/18,1233/327040,-210,0,executed_frg_hyperfine_companion,AME2020_NUBASE2020_AND_HOLD_CLOCK_HZ,RC-052 odd-n_34 (101) clock companion; hyperfine contrast 1233/327040
+Yb-176,70,Yb,176,"(70,106,70)",Even (106),"(0,0,0)",C_18,4/18,0/1,-180,0,isotope_shift_benchmark_companion,HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION,"Paired (0,0,0) n_34=106 benchmark partner to Yb-174 (zero odd-3:4 beat)"
+Pb-206,82,Pb,206,"(82,124,82)",Even (124),"(0,0,0)",C_18,16/18,0/1,-144,0,alpha_daughter_companion,AME2020_NUBASE2020_VERIFIED,"Radiogenic alpha-decay daughter of Po-210: (84,126,84)-(2,2,0)-(0,0,2)"
+Pb-207,82,Pb,207,"(82,125,82)",Odd (125),"(0,1,0)",C_18,16/18,3699/383104,-138,0,executed_frg_hyperfine_companion,AME2020_NUBASE2020_VERIFIED,RC-052 odd-n_34 (125) companion to Pb-208; hyperfine contrast 3699/383104
+Po-209,84,Po,209,"(84,125,84)",Odd (125),"(0,1,0)",C_18,18/18,685/65408,336,336,longest_lived_companion,AME2020_NUBASE2020_VERIFIED,Odd-n_34 (125) longest-lived Polonium nuclide at Gamma_9=84 C18 ceiling
+U-235,92,U,235,"(92,143,92)",Odd (143),"(0,1,0)",C_20,8/20,1233/270976,-198,0,fissile_odd_34_companion,AME2020_NUBASE2020_VERIFIED,"Odd-n_34 (143) fissile actinide companion to primordial U-238 (92,146,92)"
+Fl-298,114,Fl,298,"(114,184,114)",Even (184),"(0,0,0)",C_22,10/22,0/1,-204,0,predicted_spherical_target,HOLD_NOT_IN_AME2020_OR_NUBASE2020,"Predicted Island-of-Stability target (114,184,114); paired (0,0,0), N-Z=70"

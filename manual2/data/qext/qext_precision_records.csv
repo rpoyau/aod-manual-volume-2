@@ -1,0 +1,13 @@
+record_id,nuclide_or_pair,x_disp,u_x,unit,src_locator,round_rule,scope
+QEXT-CS133-SI,133Cs ground HFS,9192631770,0 (exact SI definition),Hz,BIPM SI Brochure (bipm-second),exact integer anchor,calibration_anchor
+QEXT-H1-HFS,1H ground HFS,1420405751.768,0.002,Hz,Hellwig et al. 1970 p.200 (hellwig1970),printed 3-dp Hz,measured_external_target
+QEXT-D2-HFS,2H ground HFS,327384352.5222,0.0017,Hz,Wineland & Ramsey 1972 abstract (wineland1972),printed 4-dp Hz (shared H-1 ref),derived_external_shared_ref
+QEXT-H1-OVER-CS133,nu(1H)/nu(133Cs),177550718971/1149078971250,2/9192631770000,1,Derived from Hellwig1970 / BIPM SI,exact rational quotient,derived_external_ratio
+QEXT-FE56-BEA,56Fe B/A,8790.3563,0.0048,keV,AME2020 line 547,printed 4-dp keV,measured_external_target
+QEXT-NI62-BEA,62Ni B/A,8794.5555,0.0069,keV,AME2020 line 629,printed 4-dp keV,measured_external_target
+QEXT-PB208-MASS,208Pb mass excess,-21748.519,1.148,keV,AME2020 line 2878,printed keV,measured_external_target
+QEXT-PO210-HL,210Po T_1/2,138.376 d,0.002,d,NUBASE2020 line 4876,printed NUBASE2020,measured_external_target
+QEXT-PO209-HL,209Po T_1/2,124 y,3,y,NUBASE2020 line 4851,printed NUBASE2020,measured_external_companion
+QEXT-YB176-174-SHIFT,176Yb - 174Yb shift,-509.98,not_transcribed,MHz,HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION,2-dp MHz benchmark target,held_pending_primary_optical_source
+QEXT-OG294-HL,294Og T_1/2,0.7 ms,0.3,ms,NUBASE2020 line 5867,printed NUBASE2020,measured_external_target
+QEXT-FL298-TARGET,298Fl spherical target,unobserved,not_applicable,-,Absent from AME2020 & NUBASE2020 (A<=295),none,predicted_target_not_measured

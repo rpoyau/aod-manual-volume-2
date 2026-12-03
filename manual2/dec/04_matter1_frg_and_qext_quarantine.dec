@@ -1,0 +1,74 @@
+use aod::core:
+    int, ratio, max, select, verify_frg_cross_return
+
+use aod::qext:
+    ext_decimal, qext_from_ratio, qext_render
+
+struct FrgEval:
+    screening: ratio
+    hyperfine_34: ratio
+    reos_lambda: ratio
+    delta_close: int
+    x_shedding: int
+
+dec eval_heavy_frg:
+    (z: int, n_34: int, inner_filled: int, outer_l: int, prev_l: int) -> FrgEval:
+        let outer_s = (z - inner_filled)
+        let open_gates = (outer_l - outer_s)
+        let p_gate = 27
+        let kappa = ratio(outer_l, (outer_l + 9))
+        let t0 = ratio((z * p_gate), 1)
+        let cx = -((ratio((inner_filled * p_gate), 1) + (kappa * ratio(((outer_s - 1) * p_gate), 1))))
+        let tx = (t0 + cx)
+        assert ((tx - t0) == cx)
+        let scr = (tx / t0)
+        let base_34 = 1233/9344r
+        let hyp = select(((n_34 % 2) == 1), (scr * base_34), 0/1r)
+        let rho_gate = ratio(outer_s, outer_l)
+        let reos = ((1/1r - rho_gate) / ratio((outer_l - prev_l), 1))
+        let adm_dwell = select((open_gates >= 1), 1, 0)
+        let p_load = ((6 * (n_34 - z)) + ((1 - adm_dwell) * (p_gate * outer_l)))
+        let c_close = (6 * inner_filled)
+        let d_close = (p_load - c_close)
+        let x_shed = max(0, d_close)
+        return FrgEval(scr, hyp, reos, d_close, x_shed)
+
+dec main:
+    () -> int:
+        assert verify_frg_cross_return(1890, 54, -1836)
+        assert verify_frg_cross_return(2214, 162, -2052)
+        assert verify_frg_cross_return(2268, 180, -2088)
+        let cs133 = eval_heavy_frg(55, 78, 50, 16, 14)
+        let yb174 = eval_heavy_frg(70, 104, 66, 18, 16)
+        let yb171 = eval_heavy_frg(70, 101, 66, 18, 16)
+        let pb208 = eval_heavy_frg(82, 126, 66, 18, 16)
+        let pb207 = eval_heavy_frg(82, 125, 66, 18, 16)
+        let po210 = eval_heavy_frg(84, 126, 66, 18, 16)
+        let rf267 = eval_heavy_frg(104, 163, 84, 20, 18)
+        let fl289 = eval_heavy_frg(114, 175, 104, 22, 20)
+        let og294 = eval_heavy_frg(118, 176, 104, 22, 20)
+        assert ((cs133.screening == 61/1375r) and (cs133.delta_close == -162))
+        assert (((yb174.screening == 1/35r) and (yb174.hyperfine_34 == 0/1r)) and (yb174.delta_close == -192))
+        assert ((yb171.hyperfine_34 == 1233/327040r) and (yb171.delta_close == -210))
+        assert (((pb208.screening == 3/41r) and (pb208.reos_lambda == 1/18r)) and (pb208.delta_close == -132))
+        assert ((pb207.hyperfine_34 == 3699/383104r) and (pb207.delta_close == -138))
+        assert ((po210.delta_close == 342) and (po210.x_shedding == 342))
+        assert ((rf267.delta_close == 390) and (rf267.x_shedding == 390))
+        assert ((fl289.hyperfine_34 == 2877/687952r) and (fl289.x_shedding == 0))
+        assert (((og294.screening == 74/1829r) and (og294.reos_lambda == 2/11r)) and (og294.delta_close == -276))
+        emit yb171.hyperfine_34
+        emit po210.x_shedding
+        emit rf267.x_shedding
+        emit og294.screening
+        quarantine Q_ext:
+            let cs_si_hz = ext_decimal(b"9192631770")
+            let h1_hellwig_hz = ext_decimal(b"1420405751.768")
+            let fe56_bea_kev = ext_decimal(b"8790.3563")
+            let yb176_shift_mhz = ext_decimal(b"-509.98")
+            assert (cs_si_hz == qext_from_ratio(9192631770/1r))
+            assert (h1_hellwig_hz == qext_from_ratio(177550718971/125r))
+            assert (fe56_bea_kev == qext_from_ratio(87903563/10000r))
+            assert (yb176_shift_mhz == qext_from_ratio(-25499/50r))
+            emit qext_render(cs_si_hz)
+            emit qext_render(yb176_shift_mhz)
+        return 0
