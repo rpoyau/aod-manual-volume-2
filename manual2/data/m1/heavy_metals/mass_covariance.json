@@ -1,0 +1,442 @@
+{
+  "adopted_output_covariance_nano_u2": [
+    [
+      "6223155271/2000000",
+      "-1557899444337/500000000",
+      "2038698651274039/250000000000000"
+    ],
+    [
+      "-1557899444337/500000000",
+      "135917/10",
+      "2036993401/100000000"
+    ],
+    [
+      "2038698651274039/250000000000000",
+      "2036993401/100000000",
+      "1967591050731/40000000"
+    ]
+  ],
+  "adopted_output_order": [
+    "Sn_Pb208",
+    "Delta2n_Pb208_Pb206",
+    "Qalpha_Pu239_to_U235"
+  ],
+  "adopted_reduction_ids": [
+    "Sn_Pb208",
+    "Delta2n_Pb208_Pb206",
+    "Qalpha_Pu239_to_U235"
+  ],
+  "ame2020_sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+  "covariance_archive_sha256": "34683516facd856b240178936632cb7952a1cb65579b3b806db4adc50f63f865",
+  "covariance_member": "covariance.mas20",
+  "covariance_member_sha256": "2b872779234a035f961a59d82534b174ad4201adb942b3fd10b7617ad9272b0c",
+  "exact_psd_rank": 12,
+  "nuclide_count": 12,
+  "nuclides": [
+    {
+      "a": 1,
+      "code": 10000,
+      "covariance_diagonal_nano_u2": "697723/3125000",
+      "covariance_sigma_display_nano_u": "0.4725159891",
+      "display_quantum_nano_u": "1/100",
+      "half_last_digit_compatible": 1,
+      "label": "n",
+      "line": 37,
+      "mean_nano_u": "10086649159/10",
+      "quoted_sigma_nano_u": "47/100",
+      "z": 0
+    },
+    {
+      "a": 4,
+      "code": 40020,
+      "covariance_diagonal_nano_u2": "6267359/250000000",
+      "covariance_sigma_display_nano_u": "0.1583333067",
+      "display_quantum_nano_u": "1/100",
+      "half_last_digit_compatible": 1,
+      "label": "He-4",
+      "line": 44,
+      "mean_nano_u": "400260325413/100",
+      "quoted_sigma_nano_u": "4/25",
+      "z": 2
+    },
+    {
+      "a": 132,
+      "code": 1320540,
+      "covariance_diagonal_nano_u2": "14797989/500000",
+      "covariance_sigma_display_nano_u": "5.440218562",
+      "display_quantum_nano_u": "1/100",
+      "half_last_digit_compatible": 1,
+      "label": "Xe-132",
+      "line": 1689,
+      "mean_nano_u": "6595207754173/50",
+      "quoted_sigma_nano_u": "136/25",
+      "z": 54
+    },
+    {
+      "a": 171,
+      "code": 1710700,
+      "covariance_diagonal_nano_u2": "19562967/100000",
+      "covariance_sigma_display_nano_u": "13.98676768",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 0,
+      "label": "Yb-171",
+      "line": 2365,
+      "mean_nano_u": "170936331515",
+      "quoted_sigma_nano_u": "13",
+      "z": 70
+    },
+    {
+      "a": 174,
+      "code": 1740700,
+      "covariance_diagonal_nano_u2": "6832749/50000",
+      "covariance_sigma_display_nano_u": "11.68995210",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 0,
+      "label": "Yb-174",
+      "line": 2414,
+      "mean_nano_u": "173938867545",
+      "quoted_sigma_nano_u": "11",
+      "z": 70
+    },
+    {
+      "a": 176,
+      "code": 1760700,
+      "covariance_diagonal_nano_u2": "2421747/10000",
+      "covariance_sigma_display_nano_u": "15.56196324",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 0,
+      "label": "Yb-176",
+      "line": 2444,
+      "mean_nano_u": "175942574706",
+      "quoted_sigma_nano_u": "15",
+      "z": 70
+    },
+    {
+      "a": 206,
+      "code": 2060820,
+      "covariance_diagonal_nano_u2": "15086579/10",
+      "covariance_sigma_display_nano_u": "1228.274359",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 1,
+      "label": "Pb-206",
+      "line": 2854,
+      "mean_nano_u": "205974465210",
+      "quoted_sigma_nano_u": "1228",
+      "z": 82
+    },
+    {
+      "a": 207,
+      "code": 2070820,
+      "covariance_diagonal_nano_u2": "7581451/5",
+      "covariance_sigma_display_nano_u": "1231.377359",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 1,
+      "label": "Pb-207",
+      "line": 2866,
+      "mean_nano_u": "206975896821",
+      "quoted_sigma_nano_u": "1231",
+      "z": 82
+    },
+    {
+      "a": 208,
+      "code": 2080820,
+      "covariance_diagonal_nano_u2": "7592979/5",
+      "covariance_sigma_display_nano_u": "1232.313191",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 1,
+      "label": "Pb-208",
+      "line": 2878,
+      "mean_nano_u": "207976652005",
+      "quoted_sigma_nano_u": "1232",
+      "z": 82
+    },
+    {
+      "a": 210,
+      "code": 2100840,
+      "covariance_diagonal_nano_u2": "3028643/2",
+      "covariance_sigma_display_nano_u": "1230.577710",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 0,
+      "label": "Po-210",
+      "line": 2904,
+      "mean_nano_u": "209982873686",
+      "quoted_sigma_nano_u": "1230",
+      "z": 84
+    },
+    {
+      "a": 235,
+      "code": 2350920,
+      "covariance_diagonal_nano_u2": "2871585/2",
+      "covariance_sigma_display_nano_u": "1198.245593",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 1,
+      "label": "U-235",
+      "line": 3197,
+      "mean_nano_u": "235043928117",
+      "quoted_sigma_nano_u": "1198",
+      "z": 92
+    },
+    {
+      "a": 239,
+      "code": 2390940,
+      "covariance_diagonal_nano_u2": "14256971/10",
+      "covariance_sigma_display_nano_u": "1194.025586",
+      "display_quantum_nano_u": "1",
+      "half_last_digit_compatible": 1,
+      "label": "Pu-239",
+      "line": 3235,
+      "mean_nano_u": "239052161596",
+      "quoted_sigma_nano_u": "1194",
+      "z": 94
+    }
+  ],
+  "physical_prediction": false,
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "reductions": [
+    {
+      "covariance_adoption_status": "adopted_published_nano_u_covariance",
+      "description": "Pb-208 neutron separation",
+      "failed_diagonal_nuclides": [],
+      "id": "Sn_Pb208",
+      "mass_excess_conditional_sd_range_keV": {
+        "coverage": null,
+        "joint_covariance_adopted": false,
+        "kind": "range_of_possible_standard_deviations",
+        "lower": "0.00056",
+        "missing_magnitudes": [],
+        "premise": "Each retained quoted magnitude is interpreted as the marginal standard deviation of the named source quantity.",
+        "premise_status": "not_adopted",
+        "status": "conditional_on_marginal_sd",
+        "unit": "keV",
+        "upper": "2.29544"
+      },
+      "mass_excess_value_keV": "7367.86906",
+      "mean_nano_u": "79097319/10",
+      "producer_propagation": {
+        "adequacy": "structural affine proof",
+        "arithmetic": "exact rational",
+        "input_covariance": [
+          [
+            "697723/3125000",
+            "31815919/100000000",
+            "3381107/6250000"
+          ],
+          [
+            "31815919/100000000",
+            "7581451/5",
+            "15158871/10"
+          ],
+          [
+            "3381107/6250000",
+            "15158871/10",
+            "7592979/5"
+          ]
+        ],
+        "input_mean": {
+          "10000": "10086649159/10",
+          "2070820": "206975896821",
+          "2080820": "207976652005"
+        },
+        "input_order": [
+          "10000",
+          "2070820",
+          "2080820"
+        ],
+        "jacobian": [
+          "1",
+          "1",
+          "-1"
+        ],
+        "linearized_variance_diagnostic": "6223155271/2000000",
+        "mean_shift": "0",
+        "nominal": "79097319/10",
+        "output_mean": "79097319/10",
+        "output_variance": "6223155271/2000000",
+        "uncertainty_status": "exact_for_declared_affine_model"
+      },
+      "sigma_display_nano_u": "55.78151697",
+      "variance_nano_u2": "6223155271/2000000"
+    },
+    {
+      "covariance_adoption_status": "adopted_published_nano_u_covariance",
+      "description": "Pb-208/207/206 second mass difference",
+      "failed_diagonal_nuclides": [],
+      "id": "Delta2n_Pb208_Pb206",
+      "mass_excess_conditional_sd_range_keV": {
+        "coverage": null,
+        "joint_covariance_adopted": false,
+        "kind": "range_of_possible_standard_deviations",
+        "lower": "0.002",
+        "missing_magnitudes": [],
+        "premise": "Each retained quoted magnitude is interpreted as the marginal standard deviation of the named source quantity.",
+        "premise_status": "not_adopted",
+        "status": "conditional_on_marginal_sd",
+        "unit": "keV",
+        "upper": "4.586"
+      },
+      "mass_excess_value_keV": "-630.089",
+      "mean_nano_u": "-676427",
+      "producer_propagation": {
+        "adequacy": "structural affine proof",
+        "arithmetic": "exact rational",
+        "input_covariance": [
+          [
+            "15086579/10",
+            "15072381/10",
+            "1506839"
+          ],
+          [
+            "15072381/10",
+            "7581451/5",
+            "15158871/10"
+          ],
+          [
+            "1506839",
+            "15158871/10",
+            "7592979/5"
+          ]
+        ],
+        "input_mean": {
+          "2060820": "205974465210",
+          "2070820": "206975896821",
+          "2080820": "207976652005"
+        },
+        "input_order": [
+          "2060820",
+          "2070820",
+          "2080820"
+        ],
+        "jacobian": [
+          "1",
+          "-2",
+          "1"
+        ],
+        "linearized_variance_diagnostic": "135917/10",
+        "mean_shift": "0",
+        "nominal": "-676427",
+        "output_mean": "-676427",
+        "output_variance": "135917/10",
+        "uncertainty_status": "exact_for_declared_affine_model"
+      },
+      "sigma_display_nano_u": "116.5834465",
+      "variance_nano_u2": "135917/10"
+    },
+    {
+      "covariance_adoption_status": "adopted_published_nano_u_covariance",
+      "description": "Pu-239 -> U-235 + He-4 alpha mass balance",
+      "failed_diagonal_nuclides": [],
+      "id": "Qalpha_Pu239_to_U235",
+      "mass_excess_conditional_sd_range_keV": {
+        "coverage": null,
+        "joint_covariance_adopted": false,
+        "kind": "range_of_possible_standard_deviations",
+        "lower": "0.00385",
+        "missing_magnitudes": [],
+        "premise": "Each retained quoted magnitude is interpreted as the marginal standard deviation of the named source quantity.",
+        "premise_status": "not_adopted",
+        "status": "conditional_on_marginal_sd",
+        "unit": "keV",
+        "upper": "2.22815"
+      },
+      "mass_excess_value_keV": "5244.52213",
+      "mean_nano_u": "563022487/100",
+      "producer_propagation": {
+        "adequacy": "structural affine proof",
+        "arithmetic": "exact rational",
+        "input_covariance": [
+          [
+            "6267359/250000000",
+            "-14475691/1000000000",
+            "19849779/2000000000"
+          ],
+          [
+            "-14475691/1000000000",
+            "2871585/2",
+            "14061499/10"
+          ],
+          [
+            "19849779/2000000000",
+            "14061499/10",
+            "14256971/10"
+          ]
+        ],
+        "input_mean": {
+          "2350920": "235043928117",
+          "2390940": "239052161596",
+          "40020": "400260325413/100"
+        },
+        "input_order": [
+          "40020",
+          "2350920",
+          "2390940"
+        ],
+        "jacobian": [
+          "-1",
+          "-1",
+          "1"
+        ],
+        "linearized_variance_diagnostic": "1967591050731/40000000",
+        "mean_shift": "0",
+        "nominal": "563022487/100",
+        "output_mean": "563022487/100",
+        "output_variance": "1967591050731/40000000",
+        "uncertainty_status": "exact_for_declared_affine_model"
+      },
+      "sigma_display_nano_u": "221.7876829",
+      "variance_nano_u2": "1967591050731/40000000"
+    },
+    {
+      "covariance_adoption_status": "rejected_diagonal_rounding_mismatch",
+      "description": "Po-210 -> Pb-206 + He-4 alpha mass balance",
+      "failed_diagonal_nuclides": [
+        "Po-210"
+      ],
+      "id": "Qalpha_Po210_to_Pb206",
+      "mass_excess_conditional_sd_range_keV": {
+        "coverage": null,
+        "joint_covariance_adopted": false,
+        "kind": "range_of_possible_standard_deviations",
+        "lower": "0.00185",
+        "missing_magnitudes": [],
+        "premise": "Each retained quoted magnitude is interpreted as the marginal standard deviation of the named source quantity.",
+        "premise_status": "not_adopted",
+        "status": "conditional_on_marginal_sd",
+        "unit": "keV",
+        "upper": "2.29015"
+      },
+      "mass_excess_value_keV": "5407.53013",
+      "mean_nano_u": null,
+      "producer_propagation": null,
+      "sigma_display_nano_u": null,
+      "variance_nano_u2": null
+    },
+    {
+      "covariance_adoption_status": "rejected_diagonal_rounding_mismatch",
+      "description": "Yb-176 vs Yb-174 + 2n mass difference",
+      "failed_diagonal_nuclides": [
+        "Yb-174",
+        "Yb-176"
+      ],
+      "id": "Delta2n_Yb176_Yb174",
+      "mass_excess_conditional_sd_range_keV": {
+        "coverage": null,
+        "joint_covariance_adopted": false,
+        "kind": "range_of_possible_standard_deviations",
+        "lower": "0.00212",
+        "missing_magnitudes": [],
+        "premise": "Each retained quoted magnitude is interpreted as the marginal standard deviation of the named source quantity.",
+        "premise_status": "not_adopted",
+        "status": "conditional_on_marginal_sd",
+        "unit": "keV",
+        "upper": "0.02588"
+      },
+      "mass_excess_value_keV": "-12689.43712",
+      "mean_nano_u": null,
+      "producer_propagation": null,
+      "sigma_display_nano_u": null,
+      "variance_nano_u2": null
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Source-bound AME2020 mass-excess and published (nano-u)^2 covariance evaluation; Po-210 and Yb-174/176 diagonal rounding mismatches explicitly held."
+}

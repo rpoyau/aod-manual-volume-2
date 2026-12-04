@@ -1,4 +1,9 @@
 {
+  "checks_executed": {
+    "check_data": true,
+    "check_zero_float": true,
+    "verify_fixtures": true
+  },
   "generated_csv_sha256": {
     "manual2/data/m1/companion_and_target_isotopes.csv": "3b6c4e062e7831d2d95e8b723ce4f81c6e060e650cf68200d237f0e628ab27b5",
     "manual2/data/m1/coord0_enclosure_ladder.csv": "38e066f969858c139518354cadceaa545ff5e16d58172c24eeff8ace630815cd",
@@ -7,7 +12,7 @@
     "manual2/data/m1/elements_period_p4_p5.csv": "24d7125b4d8f8c88c17bf36917af3c0a7cdf25144a1bafc705685425ae5292da",
     "manual2/data/m1/elements_period_p6.csv": "d0702b79b8b6b89ba7c78b62a48809fa81960708b36de6d8f0c67eccaefafeaa",
     "manual2/data/m1/elements_period_p7.csv": "c874bdb92db73137ba651d0580cbae197d1428ca0086cfba4788e1be496efcfd",
-    "manual2/data/m1/fixture_registry_live.csv": "74a8e8d4621c244eb1c041c2e4df5881f18fd5973f99d08f9ea45510080ec667",
+    "manual2/data/m1/fixture_registry_live.csv": "24cbfda9eec7f558ee0d8eee727f53ce1ea3a5951473805d0d8010ea07295ced",
     "manual2/data/m1/frg_heavy_and_superheavy_shells.csv": "52918038e70976ca7672bd1db184ab33a162fd9a6a5d9b7b51eae33c096a7a2e",
     "manual2/data/m1/nuclear_reaction_balances.csv": "3240ec35b48d8130f965791e6500cac94e639a5bd137e4b83fc260c39287bc38",
     "manual2/data/m1/primitives_support_table.csv": "3f38b37109687ba83072c09e9442766109bcdf73d3bf552d4f291874737e2c35",
@@ -16,20 +21,81 @@
     "manual2/data/qext/qext_isotope_anchors_1_118.csv": "cecd6e757fbb89420b57b988f0f3fd40447efcd5d6188770152f032214b02bb7",
     "manual2/data/qext/qext_precision_records.csv": "57a6346f21f0ba7ea5726be5f47dc56becd1aee520f60ac1984752aa759a57c0"
   },
+  "golden_fixture_stdout_sha256": {
+    "manual2/dec/01_matter1_primitives_and_parity.dec": "c9aa701937f932a51542bd7832d8d5cd1253faa8d105eedbf14419b4ce88de2b",
+    "manual2/dec/02_shell_tiers_and_coord0_seating.dec": "a398e94ec6cc0d515679712df55a0611e561d4d5bb8cbdcbf698c853a51084c5",
+    "manual2/dec/03_elements_1_118_balance_and_reactions.dec": "281ab1500452477db9e0f7e0e8036d39c6cb28ad232ca7bc7a835a09552b9bcd",
+    "manual2/dec/04_matter1_frg_and_qext_quarantine.dec": "0ee15c5ecc07ff29c76fb734116212faa6e2e2ebb865dbaec054c4c4a3aa8434",
+    "manual2/dec/05_coupled_pilots_and_countermodel.dec": "c9560b36b17d37e10168404be2729c6bceba393efdba376071fe6becca258489",
+    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec": "7404247e98cd63b833203e01125cb1a78a8aeb624a324b76faa4920abe3247c4"
+  },
+  "golden_fixtures_verified": [
+    "manual2/dec/01_matter1_primitives_and_parity.dec",
+    "manual2/dec/02_shell_tiers_and_coord0_seating.dec",
+    "manual2/dec/03_elements_1_118_balance_and_reactions.dec",
+    "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
+    "manual2/dec/05_coupled_pilots_and_countermodel.dec",
+    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec"
+  ],
+  "heavy_metals_json_sha256": {
+    "coupled_heavy.json": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
+    "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
+    "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
+    "protocol.json": "9c5a13e34e204e8b9143aa3b5352406a5ad06df9dad55d0de6de968690c81a1b",
+    "qext_observations.json": "8628bdfb90d3d172c78b38f15691c3110290d0d1c1bf3cc20267ac18ed5c945d",
+    "report.json": "728e6934d1d165657aea76c022af89764fbfdf99fadda82e66fd891c4aeb287a"
+  },
+  "negative_controls_rejected": [
+    "manual2/dec/negative_controls/nc01_hinge_div_trap.dec",
+    "manual2/dec/negative_controls/nc02_invalid_chain_bound.dec",
+    "manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec",
+    "manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec",
+    "manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec"
+  ],
+  "pure_math_audited_modules": [
+    "manual2/dec/calculus.dec",
+    "manual2/dec/roster_1_118.dec"
+  ],
   "qext_source_sha256": {
     "ame2020.txt": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+    "ame2020_heavy12_covariance.json": "c1df74293b148b1a6db1ba84b0ec1c2352c72f0a23843e1c796378de88618016",
     "dt_external_transitions.json": "30251fef71a7304b3b71830e6c5110398afe9d1604fde0f919cbf4bcfd489f1a",
     "hyperfine_target_inventory.json": "487f08751082a1fe528c46350b16153984a54d3c1ea3c517744b5008a5f64b42",
     "nubase2020.txt": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859"
   },
-  "schema": "aod.manual2.matter1.report.v1",
+  "schema": "aod.manual2.dec.engine.report.v2",
+  "status": "PASS",
+  "strict_num_audited_modules": [
+    "manual2/dec/01_matter1_primitives_and_parity.dec",
+    "manual2/dec/02_shell_tiers_and_coord0_seating.dec",
+    "manual2/dec/03_elements_1_118_balance_and_reactions.dec",
+    "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
+    "manual2/dec/05_coupled_pilots_and_countermodel.dec",
+    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+    "manual2/dec/calculus.dec",
+    "manual2/dec/cli.dec",
+    "manual2/dec/qext_quarantine.dec",
+    "manual2/dec/roster_1_118.dec",
+    "manual2/dec/negative_controls/nc01_hinge_div_trap.dec",
+    "manual2/dec/negative_controls/nc02_invalid_chain_bound.dec",
+    "manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec",
+    "manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec",
+    "manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec"
+  ],
   "summary": {
     "active_shell_tier_sum": 118,
+    "ame2020_heavy12_compatible_count": 8,
+    "ame2020_heavy12_incompatible_count": 4,
+    "ame2020_heavy12_psd_rank": 12,
     "companion_isotope_count": 10,
     "coord0_groups_m3_to_m11": 9,
+    "coord0_unfilled_c22_slots": 8,
     "even_n34_count": 92,
     "frg_shedding_positive_elements": 7,
     "frg_showcase_count": 14,
+    "heavy_alpha_chain_count": 5,
+    "heavy_passivity_committed_edges": 3084,
+    "heavy_section13_isotope_count": 23,
     "hold_gates": [
       "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
       "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION"
@@ -37,16 +103,12 @@
     "odd_n34_count": 26,
     "primary_element_count": 118,
     "qext_ame2020_matched_of_118": 118,
+    "qext_heavy_observation_count": 8,
     "qext_nubase2020_matched_of_118": 118,
     "rc052_exact_parity": true,
     "reaction_balance_count": 8
   },
-  "upstream_aod_commit": "793df4a3c78e2c72315840f44582f1b19f918bb2",
-  "zero_float_checked_modules": [
-    "manual2/engine/__init__.py",
-    "manual2/engine/calculus.py",
-    "manual2/engine/qext_quarantine.py",
-    "manual2/engine/roster_1_118.py",
-    "manual2/engine/verify_matter1.py"
-  ]
+  "upstream_aod_commit": "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a",
+  "upstream_aod_dec_commit": "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee",
+  "zero_float_json_checked_count": 9
 }

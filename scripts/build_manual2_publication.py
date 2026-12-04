@@ -91,6 +91,7 @@ def compute_manual2_sources_digest(root: Path) -> tuple[str, list[str]]:
     files.extend(sorted((root / "typst" / "manual2" / "appendices").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "figures").glob("*.typ")))
     files.extend(sorted((root / "manual2" / "data" / "m1").glob("*.csv")))
+    files.extend(sorted((root / "manual2" / "data" / "m1" / "heavy_metals").glob("*.json")))
     files.extend(sorted((root / "manual2" / "data" / "qext").glob("*.csv")))
 
     h = hashlib.sha256()

@@ -1,0 +1,348 @@
+{
+  "cases": [
+    {
+      "accumulated_burden_C": 198,
+      "cadence_ratio": "1/13",
+      "complete_state_sha256": "df7d2e32764fe104fc7f7f766ecc4c4b70870eb6fa556418f298ba3d0d12b977",
+      "conditional_path_probability": "1/5444517870735015415413993718908291383296",
+      "config": {
+        "a": 132,
+        "electron_count": 0,
+        "feedback": true,
+        "rounds": 1,
+        "seed": 20261111,
+        "z": 54
+      },
+      "constituent_count": 132,
+      "contact_records": 396,
+      "empirical_inputs_read": [],
+      "fold_proposal_sha256": "7ee41fbdd6d7e27b0205f08c1e0a5334232cc832a2cb7498bfe87781165ed559",
+      "inner_reclosures": 132,
+      "label": "Xe132-bare",
+      "node_divergence_sum": 0,
+      "nonzero_channel_divergences": [
+        {
+          "constituent_index": 53,
+          "divergence": 61
+        },
+        {
+          "constituent_index": 54,
+          "divergence": -198
+        },
+        {
+          "constituent_index": 55,
+          "divergence": 137
+        }
+      ],
+      "outer_commit": 108453,
+      "outer_return_id": "46a83688464570868a4d32b3b454c297466c63abae37f69f7c6d5614c83020fd",
+      "outward_occurrences_B": 6924,
+      "physical_frequency_hz": null,
+      "physical_half_life_seconds": null,
+      "reference_return_count": 13,
+      "reference_window": [
+        56925,
+        108453
+      ],
+      "rng_state_sha256": "09869805d4758e92d88cbe60ce81ba8a429bbe3127eeed2ab651ea049b5e1a59",
+      "signed_current_J": 76,
+      "structural_RD": 13849,
+      "trajectory_sha256": "acd7accf2aa44912af4b4f4793db84def6d499910d4b37f9b75d2a2f3da5bfb5"
+    },
+    {
+      "accumulated_burden_C": 268,
+      "cadence_ratio": "1/13",
+      "complete_state_sha256": "29a283be69c6df7d85bb2fcf3a36d2dc8a9eeb40da1e60d4cd8459fae6e30a1d",
+      "conditional_path_probability": "1/98079714615416886934934209737619787751599303819750539264",
+      "config": {
+        "a": 132,
+        "electron_count": 54,
+        "feedback": true,
+        "rounds": 1,
+        "seed": 20261111,
+        "z": 54
+      },
+      "constituent_count": 186,
+      "contact_records": 558,
+      "empirical_inputs_read": [],
+      "fold_proposal_sha256": "6bd59be1fa7445462be2c0bc9952e24a7a29ad2ed1b1894e069b2971ba393357",
+      "inner_reclosures": 186,
+      "label": "Xe132-neutral",
+      "node_divergence_sum": 0,
+      "nonzero_channel_divergences": [
+        {
+          "constituent_index": 0,
+          "divergence": -70
+        },
+        {
+          "constituent_index": 1,
+          "divergence": 61
+        },
+        {
+          "constituent_index": 53,
+          "divergence": 61
+        },
+        {
+          "constituent_index": 54,
+          "divergence": -198
+        },
+        {
+          "constituent_index": 55,
+          "divergence": 137
+        },
+        {
+          "constituent_index": 185,
+          "divergence": 9
+        }
+      ],
+      "outer_commit": 110829,
+      "outer_return_id": "2c3ace50806f414bf05098f6b4f98e05fcb7e2eb6d58b80a4db7f4172713f775",
+      "outward_occurrences_B": 7140,
+      "physical_frequency_hz": null,
+      "physical_half_life_seconds": null,
+      "reference_return_count": 13,
+      "reference_window": [
+        58869,
+        110829
+      ],
+      "rng_state_sha256": "899cab0e3fcf0d56ebf0b7daec4a4ddb8b4c50de6c568e33cf671a3185047163",
+      "signed_current_J": 128,
+      "structural_RD": 14281,
+      "trajectory_sha256": "c281b9bdbc2f0199a880052a155da304e493e815878554274d2698e84e00f631"
+    },
+    {
+      "accumulated_burden_C": 268,
+      "cadence_ratio": "1/16",
+      "complete_state_sha256": "88a270b665c4b641fc92013d3b1c524c3935c080859635e08b38c0d0f72718ce",
+      "conditional_path_probability": "1/497323236409786642155382248146820840100456150797347717440463976893159497012533375533056",
+      "config": {
+        "a": 206,
+        "electron_count": 82,
+        "feedback": true,
+        "rounds": 1,
+        "seed": 20261111,
+        "z": 82
+      },
+      "constituent_count": 288,
+      "contact_records": 864,
+      "empirical_inputs_read": [],
+      "fold_proposal_sha256": "539916dab682801e5a5b66b8b555f40a97dd735ae9f0e6366ae074d0d4fc9c6a",
+      "inner_reclosures": 288,
+      "label": "Pb206-neutral",
+      "node_divergence_sum": 0,
+      "nonzero_channel_divergences": [
+        {
+          "constituent_index": 0,
+          "divergence": -70
+        },
+        {
+          "constituent_index": 1,
+          "divergence": 61
+        },
+        {
+          "constituent_index": 81,
+          "divergence": -61
+        },
+        {
+          "constituent_index": 82,
+          "divergence": -76
+        },
+        {
+          "constituent_index": 83,
+          "divergence": 137
+        },
+        {
+          "constituent_index": 287,
+          "divergence": 9
+        }
+      ],
+      "outer_commit": 152037,
+      "outer_return_id": "5f430b72bf580148089c3854a5d5912a794cbb12135e319d0b0264b023883d05",
+      "outward_occurrences_B": 11220,
+      "physical_frequency_hz": null,
+      "physical_half_life_seconds": null,
+      "reference_return_count": 16,
+      "reference_window": [
+        91917,
+        152037
+      ],
+      "rng_state_sha256": "2be7eff1d60881b28f85202e70fb1ea9845a4adf065d36939e832a605ed8c835",
+      "signed_current_J": 250,
+      "structural_RD": 22441,
+      "trajectory_sha256": "451147943e6527e3c1c1579164b8cac7addb81669762d89e4d39d68c09a90203"
+    },
+    {
+      "accumulated_burden_C": 198,
+      "cadence_ratio": "1/16",
+      "complete_state_sha256": "c58d12d2e8f12f6b1cb67dbe19f3120e8416c72bc2f3239fe32faf7ee825064c",
+      "conditional_path_probability": "1/1645504557321206042154969182557350504982735865633579863348609024",
+      "config": {
+        "a": 210,
+        "electron_count": 0,
+        "feedback": true,
+        "rounds": 1,
+        "seed": 20261111,
+        "z": 84
+      },
+      "constituent_count": 210,
+      "contact_records": 630,
+      "empirical_inputs_read": [],
+      "fold_proposal_sha256": "1b27f4d927d69471ced5ab531e1a8392137f61a6ee70b9da93ad90d76507ba0e",
+      "inner_reclosures": 210,
+      "label": "Po210-bare",
+      "node_divergence_sum": 0,
+      "nonzero_channel_divergences": [
+        {
+          "constituent_index": 83,
+          "divergence": -61
+        },
+        {
+          "constituent_index": 84,
+          "divergence": -76
+        },
+        {
+          "constituent_index": 85,
+          "divergence": 137
+        }
+      ],
+      "outer_commit": 150405,
+      "outer_return_id": "6eac1eee4a03754d34356a06619483a52d7cfd2c4d50fc03ef547e76b141c988",
+      "outward_occurrences_B": 11088,
+      "physical_frequency_hz": null,
+      "physical_half_life_seconds": null,
+      "reference_return_count": 16,
+      "reference_window": [
+        90549,
+        150405
+      ],
+      "rng_state_sha256": "ac22716185e1ae705296b1e5928447cc15fe1c468e55a870bb94cfd2223e861d",
+      "signed_current_J": 198,
+      "structural_RD": 22177,
+      "trajectory_sha256": "345f79cdcd394d304c8c5eeff20ca7594b90e27c9a2f72e1781547bc91278a95"
+    },
+    {
+      "accumulated_burden_C": 268,
+      "cadence_ratio": "1/16",
+      "complete_state_sha256": "5007ddc57a3ddcc03cf673bc4e5bcbc07915e9ce5670384a2088677810272267",
+      "conditional_path_probability": "1/31828687130226345097944463881396533766429193651030253916189694521162207808802136034115584",
+      "config": {
+        "a": 210,
+        "electron_count": 84,
+        "feedback": true,
+        "rounds": 1,
+        "seed": 20261111,
+        "z": 84
+      },
+      "constituent_count": 294,
+      "contact_records": 882,
+      "empirical_inputs_read": [],
+      "fold_proposal_sha256": "8f20511c93caee455b8e0fa051c06f850fa219592c7fed9748836e2893a1ede4",
+      "inner_reclosures": 294,
+      "label": "Po210-neutral",
+      "node_divergence_sum": 0,
+      "nonzero_channel_divergences": [
+        {
+          "constituent_index": 0,
+          "divergence": -70
+        },
+        {
+          "constituent_index": 1,
+          "divergence": 61
+        },
+        {
+          "constituent_index": 83,
+          "divergence": -61
+        },
+        {
+          "constituent_index": 84,
+          "divergence": -76
+        },
+        {
+          "constituent_index": 85,
+          "divergence": 137
+        },
+        {
+          "constituent_index": 293,
+          "divergence": 9
+        }
+      ],
+      "outer_commit": 154101,
+      "outer_return_id": "03bb33cfae8eb56168eb69186f0f4c7f80a6541d8a02534698c7e23b9e9d5720",
+      "outward_occurrences_B": 11424,
+      "physical_frequency_hz": null,
+      "physical_half_life_seconds": null,
+      "reference_return_count": 16,
+      "reference_window": [
+        93573,
+        154101
+      ],
+      "rng_state_sha256": "12dd6dfa350a9dbc5e2b4428a695e4d3e2e36b4bd2db6d8567a6ece7647fe7e1",
+      "signed_current_J": 250,
+      "structural_RD": 22849,
+      "trajectory_sha256": "f39c80e4d60449f48a14766b1036f52de5e37c0c8863c510aa761348e3968107"
+    }
+  ],
+  "contrasts": {
+    "po210_electron_addition": {
+      "bare_B": 11088,
+      "bare_JC": [
+        198,
+        198
+      ],
+      "bare_outer_commit": 150405,
+      "delta_B": 336,
+      "delta_outer_commit": 3696,
+      "neutral_B": 11424,
+      "neutral_JC": [
+        250,
+        268
+      ],
+      "neutral_outer_commit": 154101
+    },
+    "po210_vs_pb206_scalar_collision_obstruction": {
+      "common_accumulated_burden_C": 268,
+      "common_signed_current_J": 250,
+      "pb206_B": 11220,
+      "pb206_outer_commit": 152037,
+      "pb206_trajectory_sha256": "451147943e6527e3c1c1579164b8cac7addb81669762d89e4d39d68c09a90203",
+      "po210_B": 11424,
+      "po210_outer_commit": 154101,
+      "po210_trajectory_sha256": "f39c80e4d60449f48a14766b1036f52de5e37c0c8863c510aa761348e3968107",
+      "scalar_summary_insufficient_for_species_identity": 1
+    },
+    "xe132_electron_addition": {
+      "bare_B": 6924,
+      "bare_JC": [
+        76,
+        198
+      ],
+      "bare_outer_commit": 108453,
+      "delta_B": 216,
+      "delta_outer_commit": 2376,
+      "neutral_B": 7140,
+      "neutral_JC": [
+        128,
+        268
+      ],
+      "neutral_outer_commit": 110829
+    }
+  },
+  "empirical_inputs_read": [],
+  "physical_prediction": false,
+  "producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67",
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "schema_version": 1,
+  "xe132_two_round_causal_controls": {
+    "baseline_outer_commit": 167275,
+    "baseline_path_probability": "110515/76012628620607291203217759142167293192901837290600420670368729051367121184104202211265318428249630591937619345539072",
+    "baseline_trajectory_sha256": "fa5fd729d3f6496209760c9d7134d42619195818f7428b4175aba931f7d24bd4",
+    "checkpoint_round_1_restored_equal": 1,
+    "feedback_off_outer_commit": 129737,
+    "feedback_off_path_probability": "1/9619630419041620901435312524449124464130795720328478190417063819395928166869436184427311097384012607618805661696",
+    "feedback_off_trajectory_sha256": "1cc0b21604ef645f6b8597a64f15aec6e2dbb5265d33b017230a87b964dd26d6",
+    "passive_observer_rng_equal": 1,
+    "passive_observer_trajectory_equal": 1,
+    "passive_trajectory_sha256": "fa5fd729d3f6496209760c9d7134d42619195818f7428b4175aba931f7d24bd4",
+    "same_round_0_prefix": 1
+  }
+}

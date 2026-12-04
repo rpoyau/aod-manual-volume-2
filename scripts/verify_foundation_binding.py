@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify or write the cryptographic SHA-256 foundation binding for imported Main files."""
+"""Verify or write the cryptographic SHA-256 foundation binding for frozen upstream Main & dec/ files."""
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-UPSTREAM_AOD_COMMIT = "793df4a3c78e2c72315840f44582f1b19f918bb2"
-UPSTREAM_AOD_DEC_COMMIT = "a49c896"
+UPSTREAM_AOD_COMMIT = "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a"
+UPSTREAM_AOD_DEC_COMMIT = "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee"
 
 
 def sha256_file(path: Path) -> str:
@@ -40,23 +40,52 @@ def collect_frozen_main_files(root: Path) -> list[Path]:
     return sorted(set(files), key=lambda p: p.relative_to(root).as_posix())
 
 
+def collect_frozen_dec_files(root: Path) -> list[Path]:
+    files: list[Path] = [
+        root / "dec" / "BOOTSTRAP_SEED.json",
+        root / "dec" / "bootstrap.sh",
+        root / "dec" / "README.md",
+        root / "dec" / "src" / "dec.dec",
+    ]
+    files.extend(sorted((root / "dec" / "stdlib").glob("*.dec")))
+    files.extend(sorted((root / "dec" / "tools").glob("dec_*.dec")))
+    return sorted(set(files), key=lambda p: p.relative_to(root).as_posix())
+
+
+def collect_frozen_upstream_files(root: Path) -> list[Path]:
+    return sorted(
+        set(collect_frozen_main_files(root) + collect_frozen_dec_files(root)),
+        key=lambda p: p.relative_to(root).as_posix(),
+    )
+
+
 def build_manifest(root: Path) -> dict:
-    files = collect_frozen_main_files(root)
+    main_files = collect_frozen_main_files(root)
+    dec_files = collect_frozen_dec_files(root)
+    all_files = collect_frozen_upstream_files(root)
     entries: dict[str, str] = {}
-    for p in files:
+    for p in all_files:
         if not p.is_file():
-            raise FileNotFoundError(f"Missing frozen Main file: {p}")
+            raise FileNotFoundError(f"Missing frozen upstream file: {p}")
         entries[p.relative_to(root).as_posix()] = sha256_file(p)
     reg = json.loads((root / "typst" / "lib" / "main_registry.json").read_text(encoding="utf-8"))
+    seed = json.loads((root / "dec" / "BOOTSTRAP_SEED.json").read_text(encoding="utf-8"))
+    if seed.get("origin_commit") != UPSTREAM_AOD_DEC_COMMIT:
+        raise ValueError(
+            f"dec/BOOTSTRAP_SEED.json origin_commit {seed.get('origin_commit')!r} != {UPSTREAM_AOD_DEC_COMMIT!r}"
+        )
     return {
-        "schema": "aod.manual2.foundation-binding.v1",
+        "schema": "aod.manual2.foundation-binding.v2",
         "upstream_aod_repository": "https://github.com/rpoyau/aod",
         "upstream_aod_commit": UPSTREAM_AOD_COMMIT,
         "upstream_aod_main_sources_sha256": reg["main_sources_sha256"],
         "upstream_aod_dec_repository": "https://github.com/rpoyau/aod-dec",
         "upstream_aod_dec_commit": UPSTREAM_AOD_DEC_COMMIT,
-        "frozen_main_file_count": len(entries),
-        "frozen_main_files_sha256": entries,
+        "bootstrap_seed_elf64_sha256": seed["seed_elf64_sha256"],
+        "frozen_main_file_count": len(main_files),
+        "frozen_dec_file_count": len(dec_files),
+        "frozen_upstream_file_count": len(entries),
+        "frozen_upstream_files_sha256": entries,
     }
 
 
@@ -82,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         committed = target.read_text(encoding="utf-8")
         if committed != rendered:
-            print("FOUNDATION BINDING MISMATCH: frozen Main files were modified or out of sync!", file=sys.stderr)
+            print("FOUNDATION BINDING MISMATCH: frozen upstream Main/dec files were modified or out of sync!", file=sys.stderr)
             return 1
 
     print(
@@ -90,7 +119,10 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "status": "PASS",
                 "upstream_aod_commit": manifest["upstream_aod_commit"],
+                "upstream_aod_dec_commit": manifest["upstream_aod_dec_commit"],
                 "frozen_main_file_count": manifest["frozen_main_file_count"],
+                "frozen_dec_file_count": manifest["frozen_dec_file_count"],
+                "frozen_upstream_file_count": manifest["frozen_upstream_file_count"],
                 "main_sources_sha256": manifest["upstream_aod_main_sources_sha256"],
             },
             indent=2,

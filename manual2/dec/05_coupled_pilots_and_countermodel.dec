@@ -1,0 +1,28 @@
+# Fixture 05: Coupled Light/Heavy Preparation Pilots & Section 11 Common-Gain Countermodel (`manual2/dec/05_coupled_pilots_and_countermodel.dec`).
+
+use local::calculus:
+    m2_verify_coupled_pilots_and_countermodel
+
+dec main() -> ():
+    let cp = m2_verify_coupled_pilots_and_countermodel()
+    assert cp.h1_delta_ko == 779 and cp.h2_delta_ko == 44 and cp.h3_delta_ko == 44
+    assert cp.h_neutral_2r.mean_ko == (20593 / 2)
+    assert cp.h_neutral_2r.var_j == 162
+    assert cp.h_neutral_2r.var_ko == (301401 / 4)
+    assert cp.h_neutral_2r.cov_j_ko == (4941 / 2)
+    assert cp.po210_neut.signed_j == 250 and cp.po210_neut.burden_c == 268
+    assert cp.pb206_neut.signed_j == 250 and cp.pb206_neut.burden_c == 268
+    assert cp.po210_neut.branch_b == 11424 and cp.pb206_neut.branch_b == 11220
+    assert cp.po210_neut.outer_commit == 154101 and cp.pb206_neut.outer_commit == 152037
+    assert cp.xe132_2r_on.outer_commit == 167275 and cp.xe132_2r_off.outer_commit == 129737
+    assert cp.dh_bridge_ratio == (3 / 22) and cp.th_bridge_ratio == (3 / 35)
+    emit cp.h_neutral_2r.mean_ko
+    emit cp.h_neutral_2r.var_j
+    emit cp.h_neutral_2r.var_ko
+    emit cp.h_neutral_2r.cov_j_ko
+    emit cp.po210_neut.outer_commit
+    emit cp.pb206_neut.outer_commit
+    emit cp.xe132_2r_on.outer_commit
+    emit cp.xe132_2r_off.outer_commit
+    emit cp.dh_bridge_ratio
+    emit cp.th_bridge_ratio

@@ -1,0 +1,1632 @@
+# Pure-Math Manual Volume II Calculus Engine (`manual2/dec/calculus.dec`).
+# ZERO `aod::sys` imports; ZERO `dec::stdlib::{text,json,csv}` imports; sole scalar primitive `num`.
+
+use dec::stdlib::cluster_sadar:
+    PI_12, RD_12, PI_33, RD_33, PI_34, RD_34,
+    HeavyMetalRegime, HeavyMetalFrgRecord, SingleControlReosAudit, Po210BoundaryDecayAudit,
+    coord0_gamma_m, eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
+    eval_heavy_metal_frg_awareness, eval_single_control_reos, eval_po210_boundary_decay_balance
+use dec::stdlib::q4:
+    q4_flip_axis, q4_hamming
+use local::roster_1_118:
+    M2PrimitiveSpec, M2ShellTierSpec, M2PeriodBoundSpec, M2ElementSpec,
+    M2CompanionSpec, M2ReactionTerm, M2ReactionSpec, M2HeavyIsoSpec, M2AlphaChainSpec,
+    m2_primitive_specs, m2_shell_tier_specs, m2_period_bound_specs, m2_coord0_ring_name,
+    m2_elements_1_118, m2_companion_specs, m2_reaction_specs, m2_heavy23_specs, m2_heavy_alpha_chains,
+    m2_ori_h1_3r, m2_ori_h2_3r, m2_ori_h3_3r,
+    m2_ori_xe132_bare_1r, m2_ori_xe132_neut_1r, m2_ori_pb206_neut_1r,
+    m2_ori_po210_bare_1r, m2_ori_po210_neut_1r, m2_ori_xe132_neut_2r
+
+const M2_C3_FIBRE: num = 3
+const M2_C6_DROP: num = 6
+const M2_BEAT_34_12: num = 1233 / 9344
+const M2_BEAT_33_12: num = 549 / 1820
+
+const M2_REGIME_BASE_C6_PAIRED: num = 1
+const M2_REGIME_BASE_C6_UNPAIRED_34: num = 2
+const M2_REGIME_FRG_PAIRED_CLOCK: num = 3
+const M2_REGIME_FRG_UNPAIRED_34: num = 4
+const M2_REGIME_EXPOSE_TOP: num = 5
+const M2_REGIME_EXCESS_BURDEN_SHED: num = 6
+const M2_REGIME_OPEN_VALENCE_OVERLOAD: num = 7
+
+struct M2PrimitiveEval:
+    spec: M2PrimitiveSpec
+    q_pow_p: num
+    pi_support: num
+    rd_single_hinge: num
+    c6_clipped_rho: num
+    c6_pressure_sup: num
+    c6_overhang_sup: num
+
+struct M2PrimitivesAudit:
+    rows: [M2PrimitiveEval]
+    c6_drop: num
+    beat_34_12: num
+    beat_33_12: num
+    rotor_endo_slots: num
+    rotor_exo_slots: num
+    rotor_endo_frac: num
+    rotor_exo_frac: num
+    open_duon_pi: num
+    open_duon_rd: num
+    h1_rd_core: num
+    h2_rd_core: num
+    h3_rd_core: num
+    he4_rd_core: num
+
+struct M2ShellTierEval:
+    spec: M2ShellTierSpec
+    harmonic_odd_sum: num
+    cumulative_active_z: num
+
+struct M2Coord0RungEval:
+    group_m: num
+    enclosure_l: num
+    enclosure_name: [num]
+    ring_capacity: num
+    gamma_prev: num
+    gamma_m: num
+    z_start: num
+    z_end_active: num
+
+struct M2DualShellAudit:
+    tiers: [M2ShellTierEval]
+    coord0_rungs: [M2Coord0RungEval]
+    active_tier_sum: num
+    period_width_sum: num
+    og_outer_s: num
+    unfilled_c22_slots: num
+
+struct M2Coord0Seat:
+    group_m: num
+    outer_l: num
+    inner_filled: num
+    outer_s: num
+    open_gates: num
+
+struct M2PeriodSeat:
+    period: num
+    seat: num
+    cap: num
+    band_label: [num]
+
+struct M2NuclideEval:
+    z_num: num
+    symbol: [num]
+    element_name: [num]
+    mass_a: num
+    period: num
+    p_seat: num
+    p_cap: num
+    m1_shell_band: [num]
+    n_33: num
+    n_34: num
+    n_12: num
+    excess_34: num
+    u_33: num
+    u_34: num
+    u_12: num
+    paired_34_pairs: num
+    paired_34_standing: num
+    pi_core: num
+    pi_bound: num
+    pi_total: num
+    rd_unfolded_sum: num
+    rd_core_min: num
+    rd_core_tree: num
+    coord0_m: num
+    coord0_l: num
+    inner_filled_12: num
+    outer_s: num
+    open_gates: num
+    t_val_0: num
+    t_val_x: num
+    frg_screening: num
+    frg_co_beat: num
+    valence_s1_s2: num
+    hyperfine_34_contrast: num
+    gate_density: num
+    reos_lambda: num
+    p_load_frg: num
+    c_close_frg: num
+    delta_close_frg: num
+    x_shedding_frg: num
+    sheddic_route_code: num
+    frg_op: num
+    closure_regime_code: num
+    anchor_role: [num]
+    native_coupling_note: [num]
+    ext_spectroscopic_tag: [num]
+
+struct M2RosterSummary:
+    elements: [M2NuclideEval]
+    companions: [M2NuclideEval]
+    frg_showcase: [M2NuclideEval]
+    showcase_ids: [[num]]
+    even_n34_count: num
+    odd_n34_count: num
+    positive_shed_zs: [num]
+
+struct M2ReactionEval:
+    spec: M2ReactionSpec
+    lhs_33: num
+    lhs_34: num
+    lhs_12: num
+    rhs_33: num
+    rhs_34: num
+    rhs_12: num
+    baryon_num: num
+    net_charge: num
+    open_duon_pi: num
+    open_duon_rd: num
+    res_33: num
+    res_34: num
+    res_12: num
+
+struct M2AlphaStoichEval:
+    spec: M2AlphaChainSpec
+    parent_x_shed: num
+    parent_expose: num
+    daughter_x_shed: num
+    nuc_res_33: num
+    nuc_res_34: num
+    atom_res_33: num
+    atom_res_34: num
+    atom_res_12: num
+
+struct M2Heavy23RowEval:
+    spec: M2HeavyIsoSpec
+    frg: HeavyMetalFrgRecord
+    pi_core_c0: num
+    support_sum_u: num
+    ref_symbol: [num]
+    ref_a: num
+    ref_support_u: num
+    delta_a: num
+    ref_is_surplus: num
+    t_val_minus_1: num
+    s12_minus_1: num
+    exposed_rung: num
+    retained_rungs: num
+    regime_code: num
+
+struct M2PassivityTraceState:
+    edges: [num]
+    sensor_in: num
+    sensor_out: num
+    sensor_bips: num
+
+struct M2CarrierWalkState:
+    v: num
+    anc: num
+    prev_inside: num
+    visited_sensor: num
+    start_v: num
+    phase_legs: num
+    leg_stage: num
+    outbound_trit: num
+    edges: [num]
+    sensor_in: num
+    sensor_out: num
+    sensor_bips: num
+
+struct M2PassivityReplayAudit:
+    edge_count: num
+    trace_equal: num
+    sensor_bips: num
+    sensor_inward: num
+    sensor_outward: num
+    signed_net_outward: num
+
+struct M2CrossSpeciesDiff:
+    pair_id: [num]
+    index_1: num
+    index_2: num
+    density_1: num
+    density_2: num
+    density_slope: num
+    has_shed_slope: num
+    shedding_slope: num
+
+struct M2HeavySection13Summary:
+    rows_23: [M2Heavy23RowEval]
+    reos_7: [SingleControlReosAudit]
+    reos_ids: [[num]]
+    cross_diffs_4: [M2CrossSpeciesDiff]
+    alpha_chains_5: [M2AlphaStoichEval]
+    po210_decay: Po210BoundaryDecayAudit
+    yb176_yb174_shift: num
+    pb208_pb206_shift: num
+    u238_pu239_shared_u: num
+    u238_t_rec: num
+    pu239_t_rec: num
+    stabilized_count: num
+    expose_top_count: num
+    overload_open_count: num
+    passivity: M2PassivityReplayAudit
+
+struct M2NodeChanState:
+    rd_i: num
+    resp: num
+    rcd: num
+    prev_refl: num
+    last_refl: num
+    div_acc: num
+
+struct M2PendingContact:
+    c_end: num
+    rcv: num
+    snd: num
+    lag: num
+    refl0: num
+
+struct M2CoupledDivEntry:
+    idx: num
+    div_val: num
+
+struct M2CoupledRoundState:
+    nodes: [M2NodeChanState]
+    cursor: num
+    ori_pos: num
+    path_prob: num
+    inner_reclosures: num
+    contact_count: num
+    signed_j: num
+    burden_c: num
+    round0_commits: [num]
+
+struct M2CoupledPrepOut:
+    z_num: num
+    a_mass: num
+    e_cnt: num
+    rounds: num
+    feedback: num
+    observer: num
+    branch_b: num
+    structural_rd: num
+    signed_j: num
+    burden_c: num
+    outer_commit: num
+    inner_reclosures: num
+    contact_count: num
+    ref_lo: num
+    ref_hi: num
+    ref_return_count: num
+    has_observation: num
+    cadence_q: num
+    path_prob: num
+    round0_commits: [num]
+    nz_divs: [M2CoupledDivEntry]
+
+struct M2LightEnsembleMoments:
+    path_count: num
+    total_prob: num
+    mean_j: num
+    mean_c: num
+    mean_ko: num
+    mean_ni: num
+    var_j: num
+    var_ko: num
+    cov_j_ko: num
+
+struct M2CoupledSummary:
+    h_neutral_2r: M2LightEnsembleMoments
+    h1_delta_ko: num
+    h2_delta_ko: num
+    h3_delta_ko: num
+    h1_fb_on_ko: num
+    h1_fb_off_ko: num
+    h1_fb_on_prob: num
+    h1_fb_off_prob: num
+    xe132_bare: M2CoupledPrepOut
+    xe132_neut: M2CoupledPrepOut
+    pb206_neut: M2CoupledPrepOut
+    po210_bare: M2CoupledPrepOut
+    po210_neut: M2CoupledPrepOut
+    xe132_2r_on: M2CoupledPrepOut
+    xe132_2r_off: M2CoupledPrepOut
+    xe132_2r_passive: M2CoupledPrepOut
+    q_h_3r: num
+    q_d_3r: num
+    q_t_3r: num
+    dh_bridge_ratio: num
+    th_bridge_ratio: num
+
+# ============================================================================
+# Section 1: Pure Integer & Rational Algebra Helpers
+# ============================================================================
+
+dec m2_min(a: num, b: num) -> num:
+    select(a <= b, a, b)
+
+dec m2_max(a: num, b: num) -> num:
+    select(a >= b, a, b)
+
+dec m2_is_int(x: num) -> num:
+    (not has_hinge(x)) and (den_part(x) == 1)
+
+dec m2_pow_loop(base: num, rem: num, acc: num) -> num:
+    select(rem <= 0, acc, m2_pow_loop(base, rem - 1, acc * base))
+
+dec m2_pow_int(base: num, exp: num) -> num:
+    assert m2_is_int(base) and m2_is_int(exp) and exp >= 0
+    m2_pow_loop(base, exp, 1)
+
+dec m2_support_pi(p: num, q: num) -> num:
+    assert m2_is_int(p) and m2_is_int(q) and p >= 1 and q >= 1
+    m2_pow_int(q, p) + q
+
+dec m2_single_hinge_rd(pi_v: num) -> num:
+    assert m2_is_int(pi_v) and pi_v >= 1
+    (2 * pi_v) + 1
+
+dec m2_bare_beat_contrast(rd_core: num, rd_shell: num) -> num:
+    assert m2_is_int(rd_core) and m2_is_int(rd_shell)
+    assert rd_core > rd_shell and rd_shell >= 1
+    (rd_core / (rd_core - rd_shell)) - (rd_core / (rd_core + rd_shell))
+
+dec m2_sum_nums_loop(xs: [num], idx: num, n: num, acc: num) -> num:
+    select(idx >= n, acc, m2_sum_nums_loop(xs, idx + 1, n, acc + xs[idx]))
+
+dec m2_sum_nums(xs: [num]) -> num:
+    m2_sum_nums_loop(xs, 0, len(xs), 0)
+
+dec m2_closure_regime_name(code: num) -> [num]:
+    select(
+        code == M2_REGIME_BASE_C6_PAIRED,
+        "BASE_C6_PAIRED_CORE",
+        select(
+            code == M2_REGIME_BASE_C6_UNPAIRED_34,
+            "BASE_C6_UNPAIRED_34",
+            select(
+                code == M2_REGIME_FRG_PAIRED_CLOCK,
+                "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+                select(
+                    code == M2_REGIME_FRG_UNPAIRED_34,
+                    "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+                    select(
+                        code == M2_REGIME_EXPOSE_TOP,
+                        "CEILING_SATURATED_EXPOSE_TOP_SHEDDING",
+                        select(
+                            code == M2_REGIME_EXCESS_BURDEN_SHED,
+                            "EXCESS_BURDEN_SHEDDING_ACTIVE",
+                            "CORE_34_EXCESS_OVERLOAD_OPEN_VALENCE",
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+# ============================================================================
+# Section 2: Support Primitives, C_6 Drop, Chiral Beats & Tau-Rotor Split (1a)
+# ============================================================================
+
+dec m2_eval_primitive_one(sp: M2PrimitiveSpec) -> M2PrimitiveEval:
+    let qp = m2_pow_int(sp.q_base, sp.p_order)
+    let pi_v = m2_support_pi(sp.p_order, sp.q_base)
+    let rd_v = m2_single_hinge_rd(pi_v)
+    let c6_clip = m2_min(rd_v, 6)
+    let p_c6 = (sp.p_order + sp.q_base) * c6_clip
+    let q_c6 = (sp.p_order + sp.q_base) * m2_max(0, rd_v - 6)
+    M2PrimitiveEval(sp, qp, pi_v, rd_v, c6_clip, p_c6, q_c6)
+
+dec m2_eval_primitives_loop(specs: [M2PrimitiveSpec], idx: num, n: num, acc: [M2PrimitiveEval]) -> [M2PrimitiveEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_primitives_loop(specs, idx + 1, n, push(acc, m2_eval_primitive_one(specs[idx]))),
+    )
+
+dec m2_eval_primitives_table() -> [M2PrimitiveEval]:
+    let specs = m2_primitive_specs()
+    let empty_p: [M2PrimitiveEval] = []
+    let rows = m2_eval_primitives_loop(specs, 0, len(specs), empty_p)
+    assert len(rows) == 5
+    assert rows[0].pi_support == PI_12 and rows[0].rd_single_hinge == RD_12 and rows[0].c6_pressure_sup == 18 and rows[0].c6_overhang_sup == 9
+    assert rows[1].pi_support == 2 and rows[1].rd_single_hinge == 5 and rows[1].c6_pressure_sup == 20 and rows[1].c6_overhang_sup == 0
+    assert rows[2].pi_support == 10 and rows[2].rd_single_hinge == 21 and rows[2].c6_pressure_sup == 30 and rows[2].c6_overhang_sup == 75
+    assert rows[3].pi_support == PI_33 and rows[3].rd_single_hinge == RD_33 and rows[3].c6_pressure_sup == 36 and rows[3].c6_overhang_sup == 330
+    assert rows[4].pi_support == PI_34 and rows[4].rd_single_hinge == RD_34 and rows[4].c6_pressure_sup == 42 and rows[4].c6_overhang_sup == 917
+    rows
+
+dec m2_verify_primitives_and_tau_split() -> M2PrimitivesAudit:
+    let rows = m2_eval_primitives_table()
+    let p_34_c6 = rows[4].c6_pressure_sup
+    let p_33_c6 = rows[3].c6_pressure_sup
+    let c6_drop = p_34_c6 - p_33_c6
+    assert p_34_c6 == 42 and p_33_c6 == 36 and c6_drop == M2_C6_DROP
+    let b34 = m2_bare_beat_contrast(RD_34, RD_12)
+    let b33 = m2_bare_beat_contrast(RD_33, RD_12)
+    assert b34 == M2_BEAT_34_12 and b33 == M2_BEAT_33_12
+    let td = eval_tetratrion_decay_and_hdt(6, 93956542 / 100000, 93827209 / 100000, 510999 / 1000000)
+    assert td.c6_pressure_drop == 6
+    assert td.open_duon_pi_budget == 34 and td.open_duon_rd_budget == 67
+    assert td.rotor_endo_slots == 19 and td.rotor_exo_slots == 31
+    assert td.visible_seated_frac == (19 / 50) and td.open_duon_frac == (31 / 50)
+    assert td.matches_tau_rc027 == 1
+    let h1_c = eval_coord0_cluster(1, 0, 1, 6, 1)
+    let h2_c = eval_coord0_cluster(1, 1, 1, 6, 1)
+    let h3_c = eval_coord0_cluster(1, 2, 1, 6, 1)
+    let he4_c = eval_coord0_cluster(2, 2, 2, 6, 1)
+    assert h1_c.rd_core == 61 and h1_c.beat_contrast == M2_BEAT_33_12
+    assert h2_c.rd_core == 99 and td.deut_rd_core == 99 and td.deut_beta_active == 0
+    assert h3_c.rd_core == 167 and td.trit_rd_core == 167 and td.trit_beta_active == 1 and td.trit_decay_dpi == 38
+    assert he4_c.rd_core == 197 and he4_c.paired_34_standing == 36
+    M2PrimitivesAudit(
+        rows,
+        c6_drop,
+        b34,
+        b33,
+        td.rotor_endo_slots,
+        td.rotor_exo_slots,
+        td.visible_seated_frac,
+        td.open_duon_frac,
+        td.open_duon_pi_budget,
+        td.open_duon_rd_budget,
+        h1_c.rd_core,
+        h2_c.rd_core,
+        h3_c.rd_core,
+        he4_c.rd_core,
+    )
+
+# ============================================================================
+# Section 3: Dual Shell Capacities — Choice M1-Shell & Main Coord-0 (1b)
+# ============================================================================
+
+dec m2_harmonic_odd_sum_loop(ell: num, n_qn: num, acc: num) -> num:
+    select(ell >= n_qn, acc, m2_harmonic_odd_sum_loop(ell + 1, n_qn, acc + (2 * ((2 * ell) + 1))))
+
+dec m2_eval_shell_tiers_loop(specs: [M2ShellTierSpec], idx: num, n: num, running_z: num, acc: [M2ShellTierEval]) -> [M2ShellTierEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_shell_tier_step(specs, idx, n, running_z, acc),
+    )
+
+dec m2_eval_shell_tier_step(specs: [M2ShellTierSpec], idx: num, n: num, running_z: num, acc: [M2ShellTierEval]) -> [M2ShellTierEval]:
+    let sp = specs[idx]
+    let odd_s = m2_harmonic_odd_sum_loop(0, sp.n_index, 0)
+    assert odd_s == (2 * sp.n_index * sp.n_index) and odd_s == sp.native_2n2
+    let next_z = running_z + sp.active_cap
+    m2_eval_shell_tiers_loop(specs, idx + 1, n, next_z, push(acc, M2ShellTierEval(sp, odd_s, next_z)))
+
+dec m2_eval_coord0_rungs_loop(m: num, max_m: num, running_z: num, acc: [M2Coord0RungEval]) -> [M2Coord0RungEval]:
+    select(
+        m > max_m,
+        acc,
+        m2_eval_coord0_rung_step(m, max_m, running_z, acc),
+    )
+
+dec m2_eval_coord0_rung_step(m: num, max_m: num, running_z: num, acc: [M2Coord0RungEval]) -> [M2Coord0RungEval]:
+    let l_ring = 2 * m
+    let z_start = running_z + 1
+    let next_run = running_z + l_ring
+    let gm = coord0_gamma_m(m)
+    assert gm == ((m * (m + 1)) - 6) and next_run == gm
+    let z_end = m2_min(gm, 118)
+    let row = M2Coord0RungEval(m, l_ring, m2_coord0_ring_name(l_ring), l_ring, gm - l_ring, gm, z_start, z_end)
+    m2_eval_coord0_rungs_loop(m + 1, max_m, next_run, push(acc, row))
+
+dec m2_verify_dual_shell_capacities() -> M2DualShellAudit:
+    let t_specs = m2_shell_tier_specs()
+    let empty_t: [M2ShellTierEval] = []
+    let tiers = m2_eval_shell_tiers_loop(t_specs, 0, len(t_specs), 0, empty_t)
+    assert len(tiers) == 7
+    let active_sum = tiers[6].cumulative_active_z
+    assert active_sum == 118
+    assert m2_sum_nums([2, 8, 18, 32, 32, 18, 8]) == 118
+    let p_sum = m2_sum_nums([2, 8, 8, 18, 18, 32, 32])
+    assert p_sum == 118
+    let empty_c: [M2Coord0RungEval] = []
+    let rungs = m2_eval_coord0_rungs_loop(3, 11, 0, empty_c)
+    assert len(rungs) == 9
+    assert rungs[0].gamma_m == 6 and rungs[1].gamma_m == 14 and rungs[2].gamma_m == 24
+    assert rungs[3].gamma_m == 36 and rungs[4].gamma_m == 50 and rungs[5].gamma_m == 66
+    assert rungs[6].gamma_m == 84 and rungs[7].gamma_m == 104 and rungs[8].gamma_m == 126
+    let og_s = 118 - coord0_gamma_m(10)
+    let unfilled_c22 = coord0_gamma_m(11) - 118
+    assert og_s == 14 and unfilled_c22 == 8
+    M2DualShellAudit(tiers, rungs, active_sum, p_sum, og_s, unfilled_c22)
+
+# ============================================================================
+# Section 4: Choice M1-Chain Gate & Elements 1..118 + Companions Evaluator (1c)
+# ============================================================================
+
+dec m2_verify_chain_bound(n_33: num, n_34: num, rd_core_cand: num) -> num:
+    assert m2_is_int(n_33) and m2_is_int(n_34) and m2_is_int(rd_core_cand)
+    assert n_33 >= 1 and n_34 >= 0
+    let baryons = n_33 + n_34
+    let pi_core = (n_33 * PI_33) + (n_34 * PI_34)
+    let rd_min = select(baryons == 1, (2 * pi_core) + 1, pi_core + 1)
+    let rd_max = select(baryons == 1, (2 * pi_core) + 1, pi_core + (baryons - 1))
+    assert rd_core_cand >= rd_min and rd_core_cand <= rd_max
+    rd_core_cand
+
+dec m2_locate_coord0_m_loop(z_num: num, m: num) -> num:
+    assert m <= 12
+    select(coord0_gamma_m(m) >= z_num, m, m2_locate_coord0_m_loop(z_num, m + 1))
+
+dec m2_coord0_seat_for_z(z_num: num) -> M2Coord0Seat:
+    assert m2_is_int(z_num) and z_num >= 1
+    let m = m2_locate_coord0_m_loop(z_num, 3)
+    let inner_f = coord0_gamma_m(m - 1)
+    let out_l = 2 * m
+    let out_s = z_num - inner_f
+    let open_g = out_l - out_s
+    M2Coord0Seat(m, out_l, inner_f, out_s, open_g)
+
+dec m2_period_seat_loop(bounds: [M2PeriodBoundSpec], z_num: num, idx: num, n: num) -> M2PeriodSeat:
+    assert idx < n
+    let b = bounds[idx]
+    select(
+        z_num >= b.z_lo and z_num <= b.z_hi,
+        M2PeriodSeat(b.period, (z_num - b.z_lo) + 1, (b.z_hi - b.z_lo) + 1, b.band_label),
+        m2_period_seat_loop(bounds, z_num, idx + 1, n),
+    )
+
+dec m2_period_seat_for_z(z_num: num) -> M2PeriodSeat:
+    let bounds = m2_period_bound_specs()
+    m2_period_seat_loop(bounds, z_num, 0, len(bounds))
+
+dec m2_eval_nuclide_metrics(z_num: num, symbol: [num], element_name: [num], mass_a: num, n_12: num, period: num, role: [num], native_note: [num], ext_tag: [num]) -> M2NuclideEval:
+    let n_33 = z_num
+    let n_34 = mass_a - z_num
+    assert n_33 >= 1 and n_34 >= 0 and n_12 >= 0
+    let pi_core = (n_33 * PI_33) + (n_34 * PI_34)
+    let pi_bound = n_12 * PI_12
+    let pi_total = pi_core + pi_bound
+    let rd_unfolded = (n_33 * RD_33) + (n_34 * RD_34) + (n_12 * RD_12)
+    let baryons = n_33 + n_34
+    let rd_min = select(baryons == 1, (2 * pi_core) + 1, pi_core + 1)
+    let rd_tree = select(baryons == 1, rd_min, pi_core + (baryons - 1))
+    let _chk_min = m2_verify_chain_bound(n_33, n_34, rd_min)
+    let _chk_tree = m2_verify_chain_bound(n_33, n_34, rd_tree)
+    let u_33 = n_33 % 2
+    let u_34 = n_34 % 2
+    let u_12 = n_12 % 2
+    let p34_pairs = n_34 // 2
+    let seat = m2_coord0_seat_for_z(z_num)
+    let p_info = m2_period_seat_for_z(z_num)
+    assert p_info.period == period
+    let rho_gate = seat.outer_s / seat.outer_l
+    let adm_dwell = select(seat.open_gates >= 1, 1, 0)
+    let p_gate_12 = M2_C3_FIBRE * m2_min(RD_12, seat.outer_l)
+    let kappa_ring = seat.outer_l / (seat.outer_l + RD_12)
+    let is_base_c6 = seat.inner_filled == 0
+    let t_val_0 = select(is_base_c6, n_12 * p_gate_12, n_33 * p_gate_12)
+    let c_val_cross = select(
+        is_base_c6,
+        -(kappa_ring * (m2_max(0, seat.outer_s - 1) * p_gate_12)),
+        -((seat.inner_filled * p_gate_12) + (kappa_ring * ((seat.outer_s - 1) * p_gate_12))),
+    )
+    let t_val_x = t_val_0 + c_val_cross
+    let rg8_resid = (t_val_x - t_val_0) - c_val_cross
+    assert rg8_resid == 0 and t_val_x > 0
+    let frg_scr = t_val_x / t_val_0
+    let frg_co = t_val_x / (t_val_x + p_gate_12)
+    let val_s12 = (3 / 4) * frg_co
+    let hyp_34 = select(u_34 == 1, frg_scr * M2_BEAT_34_12, 0)
+    let reos_lam = select(
+        is_base_c6,
+        seat.open_gates / seat.outer_l,
+        (1 - rho_gate) / (seat.outer_l - (2 * (seat.group_m - 1))),
+    )
+    let p_load = select(
+        is_base_c6,
+        (M2_C6_DROP * m2_max(0, n_34 - n_33)) + ((1 - adm_dwell) * 18),
+        (M2_C6_DROP * (n_34 - n_33)) + ((1 - adm_dwell) * (p_gate_12 * seat.outer_l)),
+    )
+    let c_close_ref = select(is_base_c6, 18, M2_C6_DROP * seat.inner_filled)
+    let d_close = p_load - c_close_ref
+    let x_shed = m2_max(0, d_close)
+    let frg_op = select(is_base_c6, select(seat.outer_s > 1, 1, 0), select(t_val_x != t_val_0, 1, 0))
+    let _stdlib_chk = select(
+        (not is_base_c6) and (n_34 >= n_33) and (n_12 == n_33),
+        m2_check_stdlib_frg_match(n_33, n_34, n_12, frg_scr, val_s12, hyp_34, d_close, x_shed),
+        1,
+    )
+    let p34_stand = (2 * p34_pairs) * (M2_C3_FIBRE * m2_min(RD_34, seat.outer_l))
+    let route_code = select(x_shed > 0, select(adm_dwell == 0, 1, 2), 0)
+    let reg_code = select(
+        x_shed > 0,
+        select(adm_dwell == 0 and (not is_base_c6), M2_REGIME_EXPOSE_TOP, M2_REGIME_EXCESS_BURDEN_SHED),
+        select(
+            is_base_c6,
+            select(u_34 == 1, M2_REGIME_BASE_C6_UNPAIRED_34, M2_REGIME_BASE_C6_PAIRED),
+            select(u_34 == 1, M2_REGIME_FRG_UNPAIRED_34, M2_REGIME_FRG_PAIRED_CLOCK),
+        ),
+    )
+    M2NuclideEval(
+        z_num,
+        symbol,
+        element_name,
+        mass_a,
+        period,
+        p_info.seat,
+        p_info.cap,
+        p_info.band_label,
+        n_33,
+        n_34,
+        n_12,
+        n_34 - n_33,
+        u_33,
+        u_34,
+        u_12,
+        p34_pairs,
+        p34_stand,
+        pi_core,
+        pi_bound,
+        pi_total,
+        rd_unfolded,
+        rd_min,
+        rd_tree,
+        seat.group_m,
+        seat.outer_l,
+        seat.inner_filled,
+        seat.outer_s,
+        seat.open_gates,
+        t_val_0,
+        t_val_x,
+        frg_scr,
+        frg_co,
+        val_s12,
+        hyp_34,
+        rho_gate,
+        reos_lam,
+        p_load,
+        c_close_ref,
+        d_close,
+        x_shed,
+        route_code,
+        frg_op,
+        reg_code,
+        role,
+        native_note,
+        ext_tag,
+    )
+
+dec m2_check_stdlib_frg_match(n_33: num, n_34: num, n_12: num, scr: num, s12: num, hyp: num, d_cl: num, x_sh: num) -> num:
+    let cs = eval_heavy_metal_frg_awareness(n_33, n_34, n_12)
+    assert cs.frg_screening_ratio == scr and cs.valence_s1_s2_duad == s12
+    assert cs.unpaired_34_contrast == hyp and cs.delta_close_frg == d_cl and cs.x_shedding == x_sh
+    assert cs.single_edge_op == 1 and cs.frg_op == 1
+    1
+
+dec m2_eval_elements_loop(specs: [M2ElementSpec], idx: num, n: num, acc: [M2NuclideEval]) -> [M2NuclideEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_element_step(specs, idx, n, acc),
+    )
+
+dec m2_eval_element_step(specs: [M2ElementSpec], idx: num, n: num, acc: [M2NuclideEval]) -> [M2NuclideEval]:
+    let sp = specs[idx]
+    assert sp.z_num == (idx + 1)
+    let ev = m2_eval_nuclide_metrics(
+        sp.z_num,
+        sp.symbol,
+        sp.element_name,
+        sp.anchor_a,
+        sp.z_num,
+        sp.period,
+        sp.anchor_role,
+        sp.native_coupling_note,
+        sp.ext_spectroscopic_tag,
+    )
+    m2_eval_elements_loop(specs, idx + 1, n, push(acc, ev))
+
+dec m2_eval_companions_loop(specs: [M2CompanionSpec], elems: [M2NuclideEval], idx: num, n: num, acc: [M2NuclideEval]) -> [M2NuclideEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_companion_step(specs, elems, idx, n, acc),
+    )
+
+dec m2_eval_companion_step(specs: [M2CompanionSpec], elems: [M2NuclideEval], idx: num, n: num, acc: [M2NuclideEval]) -> [M2NuclideEval]:
+    let cp = specs[idx]
+    let p_num = elems[cp.z_num - 1].period
+    let ev = m2_eval_nuclide_metrics(
+        cp.z_num,
+        cp.symbol,
+        cp.element_name,
+        cp.mass_a,
+        cp.n_12,
+        p_num,
+        cp.record_role,
+        cp.native_note,
+        cp.qext_gate,
+    )
+    m2_eval_companions_loop(specs, elems, idx + 1, n, push(acc, ev))
+
+struct M2ElemStatAcc:
+    even_cnt: num
+    odd_cnt: num
+    shed_zs: [num]
+
+dec m2_scan_elem_stats_loop(elems: [M2NuclideEval], idx: num, n: num, acc: M2ElemStatAcc) -> M2ElemStatAcc:
+    select(
+        idx >= n,
+        acc,
+        m2_scan_elem_stats_loop(
+            elems,
+            idx + 1,
+            n,
+            M2ElemStatAcc(
+                acc.even_cnt + select(elems[idx].u_34 == 0, 1, 0),
+                acc.odd_cnt + select(elems[idx].u_34 == 1, 1, 0),
+                select(elems[idx].x_shedding_frg > 0, push(acc.shed_zs, elems[idx].z_num), acc.shed_zs),
+            ),
+        ),
+    )
+
+dec m2_verify_elements_and_companions() -> M2RosterSummary:
+    let e_specs = m2_elements_1_118()
+    let empty_e: [M2NuclideEval] = []
+    let elems = m2_eval_elements_loop(e_specs, 0, len(e_specs), empty_e)
+    assert len(elems) == 118
+    let empty_z: [num] = []
+    let stats = m2_scan_elem_stats_loop(elems, 0, 118, M2ElemStatAcc(0, 0, empty_z))
+    assert stats.even_cnt == 92 and stats.odd_cnt == 26
+    assert stats.shed_zs == [14, 24, 36, 50, 66, 84, 104]
+    let c_specs = m2_companion_specs()
+    let empty_c: [M2NuclideEval] = []
+    let comps = m2_eval_companions_loop(c_specs, elems, 0, len(c_specs), empty_c)
+    assert len(comps) == 10
+    let yb171 = comps[3]
+    let pb207 = comps[6]
+    let yb174 = elems[69]
+    let pb208 = elems[81]
+    let po210 = elems[83]
+    let rf267 = elems[103]
+    let fl289 = elems[113]
+    let og294 = elems[117]
+    assert yb174.t_val_0 == 1890 and yb174.t_val_x == 54 and yb174.frg_screening == (1 / 35) and yb174.delta_close_frg == -192
+    assert yb171.hyperfine_34_contrast == (1233 / 327040) and yb171.delta_close_frg == -210
+    assert pb208.t_val_0 == 2214 and pb208.t_val_x == 162 and pb208.frg_screening == (3 / 41) and pb208.reos_lambda == (1 / 18) and pb208.delta_close_frg == -132
+    assert pb207.hyperfine_34_contrast == (3699 / 383104) and pb207.delta_close_frg == -138
+    assert po210.t_val_0 == 2268 and po210.t_val_x == 180 and po210.delta_close_frg == 342 and po210.x_shedding_frg == 342
+    assert rf267.delta_close_frg == 390 and rf267.x_shedding_frg == 390
+    assert fl289.hyperfine_34_contrast == (2877 / 687952) and fl289.x_shedding_frg == 0
+    assert og294.frg_screening == (74 / 1829) and og294.reos_lambda == (2 / 11) and og294.delta_close_frg == -276
+    let showcase = [
+        elems[5],
+        elems[19],
+        elems[25],
+        elems[49],
+        elems[54],
+        yb174,
+        yb171,
+        pb208,
+        pb207,
+        po210,
+        elems[91],
+        rf267,
+        fl289,
+        og294,
+    ]
+    let sc_ids = [
+        "C-12", "Ca-40", "Fe-56", "Sn-120", "Cs-133", "Yb-174", "Yb-171",
+        "Pb-208", "Pb-207", "Po-210", "U-238", "Rf-267", "Fl-289", "Og-294",
+    ]
+    assert len(showcase) == 14 and len(sc_ids) == 14
+    M2RosterSummary(elems, comps, showcase, sc_ids, stats.even_cnt, stats.odd_cnt, stats.shed_zs)
+
+# ============================================================================
+# Section 5: 8 Carrier Reaction Balances & 5 Heavy Alpha Decay Chains (1d)
+# ============================================================================
+
+struct M2Tuple3:
+    t33: num
+    t34: num
+    t12: num
+
+dec m2_sum_rxn_terms_loop(terms: [M2ReactionTerm], idx: num, n: num, acc: M2Tuple3) -> M2Tuple3:
+    select(
+        idx >= n,
+        acc,
+        m2_sum_rxn_terms_loop(
+            terms,
+            idx + 1,
+            n,
+            M2Tuple3(
+                acc.t33 + (terms[idx].coeff * terms[idx].n_33),
+                acc.t34 + (terms[idx].coeff * terms[idx].n_34),
+                acc.t12 + (terms[idx].coeff * terms[idx].n_12),
+            ),
+        ),
+    )
+
+dec m2_eval_reaction_one(rxn: M2ReactionSpec) -> M2ReactionEval:
+    let lhs = m2_sum_rxn_terms_loop(rxn.lhs_terms, 0, len(rxn.lhs_terms), M2Tuple3(0, 0, 0))
+    let rhs = m2_sum_rxn_terms_loop(rxn.rhs_terms, 0, len(rxn.rhs_terms), M2Tuple3(0, 0, 0))
+    let kb = rxn.beta_minus_steps
+    let r33 = (lhs.t33 + kb) - rhs.t33
+    let r34 = (lhs.t34 - kb) - rhs.t34
+    let r12 = (lhs.t12 + kb) - rhs.t12
+    let bar_l = lhs.t33 + lhs.t34
+    let bar_r = rhs.t33 + rhs.t34
+    let chg_l = lhs.t33 - lhs.t12
+    let chg_r = rhs.t33 - rhs.t12
+    assert r33 == 0 and r34 == 0 and r12 == 0
+    assert bar_l == bar_r and chg_l == chg_r
+    let pi_l = (lhs.t33 * PI_33) + (lhs.t34 * PI_34) + (lhs.t12 * PI_12)
+    let pi_r = (rhs.t33 * PI_33) + (rhs.t34 * PI_34) + (rhs.t12 * PI_12)
+    let rd_l = (lhs.t33 * RD_33) + (lhs.t34 * RD_34) + (lhs.t12 * RD_12)
+    let rd_r = (rhs.t33 * RD_33) + (rhs.t34 * RD_34) + (rhs.t12 * RD_12)
+    let od_pi = pi_l - pi_r
+    let od_rd = rd_l - rd_r
+    assert od_pi == (34 * kb) and od_pi == (kb * (PI_34 - PI_33 - PI_12))
+    assert od_rd == (67 * kb) and od_rd == (kb * (RD_34 - RD_33 - RD_12))
+    M2ReactionEval(rxn, lhs.t33, lhs.t34, lhs.t12, rhs.t33, rhs.t34, rhs.t12, bar_l, chg_l, od_pi, od_rd, r33, r34, r12)
+
+dec m2_eval_reactions_loop(specs: [M2ReactionSpec], idx: num, n: num, acc: [M2ReactionEval]) -> [M2ReactionEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_reactions_loop(specs, idx + 1, n, push(acc, m2_eval_reaction_one(specs[idx]))),
+    )
+
+dec m2_verify_reaction_balances() -> [M2ReactionEval]:
+    let specs = m2_reaction_specs()
+    let empty_r: [M2ReactionEval] = []
+    let rows = m2_eval_reactions_loop(specs, 0, len(specs), empty_r)
+    assert len(rows) == 8
+    assert rows[0].open_duon_pi == 34 and rows[0].open_duon_rd == 67
+    assert rows[1].open_duon_pi == 34 and rows[1].open_duon_rd == 67
+    assert rows[5].open_duon_pi == 0 and rows[6].open_duon_pi == 204 and rows[6].open_duon_rd == 402
+    rows
+
+dec m2_eval_alpha_chain_one(ch: M2AlphaChainSpec) -> M2AlphaStoichEval:
+    let pn = ch.pa - ch.pz
+    let dn = ch.da - ch.dz
+    let p_frg = eval_heavy_metal_frg_awareness(ch.pz, pn, ch.pz)
+    let d_frg = eval_heavy_metal_frg_awareness(ch.dz, dn, ch.dz)
+    let nuc_r33 = ch.pz - ch.dz - 2
+    let nuc_r34 = pn - dn - 2
+    let atom_r33 = ch.pz - ch.dz - 2 - 0
+    let atom_r34 = pn - dn - 2 - 0
+    let atom_r12 = ch.pz - ch.dz - 0 - 2
+    assert nuc_r33 == 0 and nuc_r34 == 0
+    assert atom_r33 == 0 and atom_r34 == 0 and atom_r12 == 0
+    let p_exp = select(p_frg.expose_top_rung > 0, 1, 0)
+    M2AlphaStoichEval(ch, p_frg.x_shedding, p_exp, d_frg.x_shedding, nuc_r33, nuc_r34, atom_r33, atom_r34, atom_r12)
+
+dec m2_eval_alpha_chains_loop(specs: [M2AlphaChainSpec], idx: num, n: num, acc: [M2AlphaStoichEval]) -> [M2AlphaStoichEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_alpha_chains_loop(specs, idx + 1, n, push(acc, m2_eval_alpha_chain_one(specs[idx]))),
+    )
+
+dec m2_verify_heavy_alpha_chains() -> [M2AlphaStoichEval]:
+    let po_bal = eval_po210_boundary_decay_balance()
+    assert po_bal.atom_balance_ok == 1 and po_bal.parent_x_shedding == 342 and po_bal.daughter_x_shedding == 0
+    let specs = m2_heavy_alpha_chains()
+    let empty_a: [M2AlphaStoichEval] = []
+    let out = m2_eval_alpha_chains_loop(specs, 0, len(specs), empty_a)
+    assert len(out) == 5
+    out
+
+# ============================================================================
+# Section 6: Multi-Gate Heavy-Metal FRG, U(Z,A,s), REOS & Q_4 Passivity (1e)
+# ============================================================================
+
+dec m2_verify_heavy_decl_gate(decl_z: num, decl_a: num, cand_z: num, cand_a: num) -> num:
+    assert m2_is_int(decl_z) and m2_is_int(decl_a) and m2_is_int(cand_z) and m2_is_int(cand_a)
+    assert decl_z == cand_z and decl_a == cand_a
+    1
+
+dec m2_eval_heavy23_one(sp: M2HeavyIsoSpec, elems: [M2NuclideEval]) -> M2Heavy23RowEval:
+    let _dg = m2_verify_heavy_decl_gate(sp.z_num, sp.a_mass, sp.n_33, sp.n_33 + sp.n_34)
+    let frg = eval_heavy_metal_frg_awareness(sp.n_33, sp.n_34, sp.n_12)
+    assert frg.rg8_identity_residual == 0
+    assert frg.single_edge_op == 1 and frg.grouped_all_returns_active == 1 and frg.frg_op == 1
+    let pi_c0 = (sp.n_33 * PI_33) + (sp.n_34 * PI_34)
+    assert frg.rd_core_coord0 == (pi_c0 + 1)
+    let sup_u = frg.rd_core_coord0 + (4 * frg.outer_seats_s)
+    let ref_elem = elems[sp.z_num - 1]
+    assert ref_elem.coord0_m == frg.group_m and ref_elem.coord0_l == frg.outer_enclosure_l and ref_elem.outer_s == frg.outer_seats_s
+    let ref_u = (ref_elem.pi_core + 1) + (4 * ref_elem.outer_s)
+    let delta_a = sp.a_mass - ref_elem.mass_a
+    assert sup_u == (ref_u + (68 * delta_a))
+    let p_gate_12 = M2_C3_FIBRE * m2_min(RD_12, frg.outer_enclosure_l)
+    let kappa_ring = frg.outer_enclosure_l / (frg.outer_enclosure_l + RD_12)
+    let single_w = select(frg.outer_seats_s >= 2, -(kappa_ring * p_gate_12), -p_gate_12)
+    let t_minus_1 = frg.t_val_recurrent - single_w
+    let s12_minus_1 = (3 / 4) * (t_minus_1 / (t_minus_1 + p_gate_12))
+    assert s12_minus_1 != frg.valence_s1_s2_duad
+    let tot_rungs = frg.group_m - 2
+    let exp_rung = frg.expose_top_rung
+    let ret_rungs = select(exp_rung > 0, tot_rungs - 1, tot_rungs)
+    let reg_code = select(
+        frg.regime == HeavyMetalRegime::CeilingSaturatedExposeTopShedding,
+        M2_REGIME_EXPOSE_TOP,
+        select(
+            frg.regime == HeavyMetalRegime::Core34ExcessOverloadOpenValence,
+            M2_REGIME_OPEN_VALENCE_OVERLOAD,
+            select(
+                frg.regime == HeavyMetalRegime::FrgStabilizedUnpaired34Hyperfine,
+                M2_REGIME_FRG_UNPAIRED_34,
+                M2_REGIME_FRG_PAIRED_CLOCK,
+            ),
+        ),
+    )
+    M2Heavy23RowEval(
+        sp,
+        frg,
+        pi_c0,
+        sup_u,
+        ref_elem.symbol,
+        ref_elem.mass_a,
+        ref_u,
+        delta_a,
+        select(ref_elem.x_shedding_frg > 0, 1, 0),
+        t_minus_1,
+        s12_minus_1,
+        exp_rung,
+        ret_rungs,
+        reg_code,
+    )
+
+dec m2_eval_heavy23_loop(specs: [M2HeavyIsoSpec], elems: [M2NuclideEval], idx: num, n: num, acc: [M2Heavy23RowEval]) -> [M2Heavy23RowEval]:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_heavy23_loop(specs, elems, idx + 1, n, push(acc, m2_eval_heavy23_one(specs[idx], elems))),
+    )
+
+dec m2_passivity_carrier_step(st: M2CarrierWalkState, iso_idx: num, cid: num, k: num, chi_mu: num, trace_en: num) -> M2CarrierWalkState:
+    let slot = (cid + k) % 3
+    let edge_bit = select(slot >= st.anc, slot + 1, slot)
+    let v_next = q4_flip_axis(st.v, edge_bit)
+    let r_mod = k % 3
+    let step_trit = select(r_mod == 1, 1, select(r_mod == 2, 0, -1))
+    let chi_tag = select(chi_mu > 0, 1, 0)
+    let word = (((((((iso_idx * 16) + k) * 32 + cid) * 16 + st.v) * 4 + edge_bit) * 16 + v_next) * 4 + (step_trit + 1)) * 2 + chi_tag
+    let next_edges = push(st.edges, word)
+    select(
+        trace_en == 0,
+        M2CarrierWalkState(v_next, edge_bit, st.prev_inside, st.visited_sensor, st.start_v, st.phase_legs, st.leg_stage, st.outbound_trit, next_edges, st.sensor_in, st.sensor_out, st.sensor_bips),
+        m2_passivity_carrier_trace_update(st, v_next, edge_bit, step_trit, next_edges),
+    )
+
+dec m2_passivity_carrier_trace_update(st: M2CarrierWalkState, v_next: num, edge_bit: num, step_trit: num, next_edges: [num]) -> M2CarrierWalkState:
+    let was_in = st.prev_inside
+    let now_in = select(q4_hamming(v_next) >= 2, 1, 0)
+    let d_in = select((was_in == 0) and (now_in == 1), 1, 0)
+    let d_out = select((was_in == 1) and (now_in == 0), 1, 0)
+    let vis1 = select((st.visited_sensor == 1) or (now_in == 1), 1, 0)
+    let is_pol = step_trit != 0
+    let p_legs1 = st.phase_legs + select(is_pol, 1, 0)
+    let out_t1 = select(is_pol and (st.leg_stage == 0), step_trit, st.outbound_trit)
+    let l_stg1 = select(
+        is_pol,
+        select(st.leg_stage == 0, 1, select((st.leg_stage == 2) and (step_trit == -st.outbound_trit), 3, st.leg_stage)),
+        select(st.leg_stage == 1, 2, st.leg_stage),
+    )
+    let closed_now = (v_next == st.start_v) and is_pol and (l_stg1 == 3) and (p_legs1 >= 2)
+    let bips_add = select(closed_now and (vis1 == 1), 1, 0)
+    M2CarrierWalkState(
+        v_next,
+        edge_bit,
+        now_in,
+        select(closed_now, now_in, vis1),
+        st.start_v,
+        select(closed_now, 0, p_legs1),
+        select(closed_now, 0, l_stg1),
+        select(closed_now, 0, out_t1),
+        next_edges,
+        st.sensor_in + d_in,
+        st.sensor_out + d_out,
+        st.sensor_bips + bips_add,
+    )
+
+dec m2_passivity_k_loop(st: M2CarrierWalkState, iso_idx: num, cid: num, k: num, chi_mu: num, trace_en: num) -> M2CarrierWalkState:
+    select(
+        k > 12,
+        st,
+        m2_passivity_k_loop(m2_passivity_carrier_step(st, iso_idx, cid, k, chi_mu, trace_en), iso_idx, cid, k + 1, chi_mu, trace_en),
+    )
+
+dec m2_passivity_cid_loop(acc: M2PassivityTraceState, iso_idx: num, z_val: num, a_val: num, cid: num, carrier_n: num, trace_en: num) -> M2PassivityTraceState:
+    select(
+        cid >= carrier_n,
+        acc,
+        m2_passivity_cid_next(acc, iso_idx, z_val, a_val, cid, carrier_n, trace_en),
+    )
+
+dec m2_passivity_cid_next(acc: M2PassivityTraceState, iso_idx: num, z_val: num, a_val: num, cid: num, carrier_n: num, trace_en: num) -> M2PassivityTraceState:
+    let v0 = (z_val + a_val + cid) % 16
+    let anc0 = (z_val + cid) % 4
+    let chi0 = select((cid % 2) == 0, 1, -1)
+    let in0 = select(q4_hamming(v0) >= 2, 1, 0)
+    let init_c = M2CarrierWalkState(v0, anc0, in0, in0, v0, 0, 0, 0, acc.edges, acc.sensor_in, acc.sensor_out, acc.sensor_bips)
+    let fin_c = m2_passivity_k_loop(init_c, iso_idx, cid, 1, chi0, trace_en)
+    m2_passivity_cid_loop(
+        M2PassivityTraceState(fin_c.edges, fin_c.sensor_in, fin_c.sensor_out, fin_c.sensor_bips),
+        iso_idx,
+        z_val,
+        a_val,
+        cid + 1,
+        carrier_n,
+        trace_en,
+    )
+
+dec m2_passivity_iso_loop(rows: [M2Heavy23RowEval], idx: num, n: num, trace_en: num, acc: M2PassivityTraceState) -> M2PassivityTraceState:
+    select(
+        idx >= n,
+        acc,
+        m2_passivity_iso_loop(
+            rows,
+            idx + 1,
+            n,
+            trace_en,
+            m2_passivity_cid_loop(
+                acc,
+                idx,
+                rows[idx].spec.z_num,
+                rows[idx].spec.a_mass,
+                0,
+                rows[idx].frg.outer_seats_s + (rows[idx].spec.n_34 % 2),
+                trace_en,
+            ),
+        ),
+    )
+
+dec m2_eval_heavy_passivity_replay(rows_23: [M2Heavy23RowEval]) -> M2PassivityReplayAudit:
+    let empty_w: [num] = []
+    let on_st = m2_passivity_iso_loop(rows_23, 0, len(rows_23), 1, M2PassivityTraceState(empty_w, 0, 0, 0))
+    let off_st = m2_passivity_iso_loop(rows_23, 0, len(rows_23), 0, M2PassivityTraceState(empty_w, 0, 0, 0))
+    let eq_ok = select(on_st.edges == off_st.edges, 1, 0)
+    let ecnt = len(on_st.edges)
+    let s_net = on_st.sensor_out - on_st.sensor_in
+    assert eq_ok == 1 and ecnt == 3084
+    assert on_st.sensor_bips == 306 and on_st.sensor_in == 541 and on_st.sensor_out == 542 and s_net == 1
+    assert off_st.sensor_bips == 0 and off_st.sensor_in == 0 and off_st.sensor_out == 0
+    M2PassivityReplayAudit(ecnt, eq_ok, on_st.sensor_bips, on_st.sensor_in, on_st.sensor_out, s_net)
+
+struct M2RegimeCountAcc:
+    stab: num
+    exp_top: num
+    ovl: num
+
+dec m2_count_heavy_regimes_loop(rows: [M2Heavy23RowEval], idx: num, n: num, acc: M2RegimeCountAcc) -> M2RegimeCountAcc:
+    select(
+        idx >= n,
+        acc,
+        m2_count_heavy_regimes_loop(
+            rows,
+            idx + 1,
+            n,
+            M2RegimeCountAcc(
+                acc.stab + select(rows[idx].regime_code == M2_REGIME_FRG_PAIRED_CLOCK or rows[idx].regime_code == M2_REGIME_FRG_UNPAIRED_34, 1, 0),
+                acc.exp_top + select(rows[idx].regime_code == M2_REGIME_EXPOSE_TOP, 1, 0),
+                acc.ovl + select(rows[idx].regime_code == M2_REGIME_OPEN_VALENCE_OVERLOAD, 1, 0),
+            ),
+        ),
+    )
+
+dec m2_verify_heavy_section13(elems: [M2NuclideEval]) -> M2HeavySection13Summary:
+    let specs = m2_heavy23_specs()
+    let empty_h: [M2Heavy23RowEval] = []
+    let rows = m2_eval_heavy23_loop(specs, elems, 0, len(specs), empty_h)
+    assert len(rows) == 23
+    let rcnt = m2_count_heavy_regimes_loop(rows, 0, 23, M2RegimeCountAcc(0, 0, 0))
+    assert rcnt.stab == 20 and rcnt.exp_top == 2 and rcnt.ovl == 1
+    let xe132 = rows[0]
+    let yb174 = rows[2]
+    let yb176 = rows[3]
+    let pb206 = rows[7]
+    let pb208 = rows[9]
+    let po210 = rows[11]
+    let ra226 = rows[13]
+    let u238 = rows[16]
+    let pu239 = rows[17]
+    let rf267 = rows[18]
+    let og294 = rows[21]
+    let pb231_ovl = rows[22]
+    assert pb231_ovl.regime_code == M2_REGIME_OPEN_VALENCE_OVERLOAD
+    assert pb231_ovl.frg.open_valence_gates == 2 and pb231_ovl.frg.x_shedding == 6 and pb231_ovl.exposed_rung == 0
+    assert u238.support_sum_u == 12721 and pu239.support_sum_u == 12721
+    assert u238.frg.t_val_recurrent == (2484 / 29) and pu239.frg.t_val_recurrent == (2970 / 29)
+    let yb_shift = yb176.frg.cond_core_co_beat - yb174.frg.cond_core_co_beat
+    let pb_shift = pb208.frg.cond_core_co_beat - pb206.frg.cond_core_co_beat
+    assert yb_shift == (102 / 7129823) and pb_shift == (102 / 10028023)
+    assert yb174.frg.unpaired_34_contrast == 0 and yb176.frg.unpaired_34_contrast == 0
+    let reos_xe = eval_single_control_reos(54, 78, 54, 18)
+    let reos_yb = eval_single_control_reos(70, 104, 70, 20)
+    let reos_pb = eval_single_control_reos(82, 126, 82, 20)
+    let reos_po = eval_single_control_reos(84, 126, 84, 20)
+    let reos_pu = eval_single_control_reos(94, 145, 94, 22)
+    let reos_rf = eval_single_control_reos(104, 163, 104, 22)
+    let reos_og = eval_single_control_reos(118, 176, 118, 24)
+    assert reos_xe.reos_lambda_rho == (1 / 72) and reos_xe.reos_lambda_shedding == 0
+    assert reos_yb.reos_lambda_rho == (1 / 90) and reos_yb.reos_lambda_shedding == 0
+    assert reos_pb.reos_lambda_rho == (2 / 45) and reos_pb.reos_lambda_shedding == 0
+    assert reos_po.reos_lambda_rho == (1 / 20) and reos_po.reos_lambda_shedding == 171
+    assert reos_pu.reos_lambda_rho == (1 / 44) and reos_pu.reos_lambda_shedding == 0
+    assert reos_rf.reos_lambda_rho == (1 / 22) and reos_rf.reos_lambda_shedding == 195
+    assert reos_og.reos_lambda_rho == (7 / 264) and reos_og.reos_lambda_shedding == 0
+    let reos_list = [reos_xe, reos_yb, reos_pb, reos_po, reos_pu, reos_rf, reos_og]
+    let reos_ids = ["Xe_132", "Yb_174", "Pb_208", "Po_210", "Pu_239", "Rf_267", "Og_294"]
+    let cd1 = M2CrossSpeciesDiff("Xe_132_to_Yb_174_fixed_s4_cross_species", 16, 18, xe132.frg.rho_gate_outer, yb174.frg.rho_gate_outer, -(yb174.frg.rho_gate_outer - xe132.frg.rho_gate_outer) / 2, 0, 0)
+    let cd2 = M2CrossSpeciesDiff("Yb_174_to_Ra_226_fixed_s4_cross_species", 18, 20, yb174.frg.rho_gate_outer, ra226.frg.rho_gate_outer, -(ra226.frg.rho_gate_outer - yb174.frg.rho_gate_outer) / 2, 0, 0)
+    let cd3 = M2CrossSpeciesDiff("Yb_174_to_Pb_208_C18_cross_species", 4, 16, yb174.frg.rho_gate_outer, pb208.frg.rho_gate_outer, -(pb208.frg.rho_gate_outer - yb174.frg.rho_gate_outer) / 12, 1, 0)
+    let cd4 = M2CrossSpeciesDiff("Pb_208_to_Po_210_C18_cross_species", 16, 18, pb208.frg.rho_gate_outer, po210.frg.rho_gate_outer, -(po210.frg.rho_gate_outer - pb208.frg.rho_gate_outer) / 2, 1, -(po210.frg.x_shedding - pb208.frg.x_shedding) / 2)
+    assert cd1.density_slope == (1 / 72) and cd2.density_slope == (1 / 90)
+    assert cd3.density_slope == (-1 / 18) and cd4.density_slope == (-1 / 18) and cd4.shedding_slope == -171
+    let po_bal = eval_po210_boundary_decay_balance()
+    let chains = m2_verify_heavy_alpha_chains()
+    let pass_aud = m2_eval_heavy_passivity_replay(rows)
+    M2HeavySection13Summary(
+        rows,
+        reos_list,
+        reos_ids,
+        [cd1, cd2, cd3, cd4],
+        chains,
+        po_bal,
+        yb_shift,
+        pb_shift,
+        u238.support_sum_u,
+        u238.frg.t_val_recurrent,
+        pu239.frg.t_val_recurrent,
+        rcnt.stab,
+        rcnt.exp_top,
+        rcnt.ovl,
+        pass_aud,
+    )
+
+# ============================================================================
+# Section 7: Coupled Light & Heavy Recurrence Engine + Section 11 Bridge (1f)
+# ============================================================================
+
+dec m2_decode_ori(x: num) -> num:
+    select(x == 1 or x == 43, 1, m2_decode_ori_neg(x))
+
+dec m2_decode_ori_neg(x: num) -> num:
+    assert x == -1 or x == 45
+    -1
+
+dec m2_build_rds_loop(z_rem: num, n_rem: num, e_rem: num, acc: [num]) -> [num]:
+    select(
+        z_rem > 0,
+        m2_build_rds_loop(z_rem - 1, n_rem, e_rem, push(acc, RD_33)),
+        select(
+            n_rem > 0,
+            m2_build_rds_loop(0, n_rem - 1, e_rem, push(acc, RD_34)),
+            select(
+                e_rem > 0,
+                m2_build_rds_loop(0, 0, e_rem - 1, push(acc, RD_12)),
+                acc,
+            ),
+        ),
+    )
+
+struct M2FormInitOut:
+    nodes: [M2NodeChanState]
+    cursor: num
+    contacts: num
+
+dec m2_init_nodes_loop(rds: [num], idx: num, k_tot: num, cur: num, c_cnt: num, acc: [M2NodeChanState]) -> M2FormInitOut:
+    select(
+        idx >= k_tot,
+        M2FormInitOut(acc, cur, c_cnt),
+        m2_init_node_step(rds, idx, k_tot, cur, c_cnt, acc),
+    )
+
+dec m2_init_node_step(rds: [num], idx: num, k_tot: num, cur: num, c_cnt: num, acc: [M2NodeChanState]) -> M2FormInitOut:
+    let snd = select(idx == 0, k_tot - 1, idx - 1)
+    let has_edge = k_tot > 1
+    let snd_rd = rds[snd]
+    let next_cur = select(has_edge, cur + (2 * (snd_rd + 1)), cur)
+    let init_rcd = select(has_edge, snd_rd, 0)
+    let next_cnt = c_cnt + select(has_edge, 2, 0)
+    let nd = M2NodeChanState(rds[idx], 0, init_rcd, 0, 0, 0)
+    m2_init_nodes_loop(rds, idx + 1, k_tot, next_cur, next_cnt, push(acc, nd))
+
+struct M2RoundRetOut:
+    commits: [num]
+    orients: [num]
+    max_commit: num
+    ori_pos: num
+    path_prob: num
+
+dec m2_round_returns_loop(nodes: [M2NodeChanState], idx: num, k_tot: num, r_start: num, fb_active: num, ori_vec: [num], ori_pos: num, prob_acc: num, max_c: num, c_acc: [num], o_acc: [num]) -> M2RoundRetOut:
+    select(
+        idx >= k_tot,
+        M2RoundRetOut(c_acc, o_acc, max_c, ori_pos, prob_acc),
+        m2_round_return_step(nodes, idx, k_tot, r_start, fb_active, ori_vec, ori_pos, prob_acc, max_c, c_acc, o_acc),
+    )
+
+dec m2_round_return_step(nodes: [M2NodeChanState], idx: num, k_tot: num, r_start: num, fb_active: num, ori_vec: [num], ori_pos: num, prob_acc: num, max_c: num, c_acc: [num], o_acc: [num]) -> M2RoundRetOut:
+    let nd = nodes[idx]
+    let resp = select(fb_active, nd.resp, 0)
+    let w_pos = 1 + m2_max(0, resp)
+    let w_neg = 1 + m2_max(0, -resp)
+    let tot_w = w_pos + w_neg
+    let ori = m2_decode_ori(ori_vec[ori_pos])
+    let step_p = select(ori == 1, w_pos / tot_w, w_neg / tot_w)
+    let pace = nd.rd_i + select(fb_active, nd.rcd + m2_max(0, resp), 0)
+    let c_cut = r_start + (nd.rd_i * pace)
+    m2_round_returns_loop(
+        nodes,
+        idx + 1,
+        k_tot,
+        r_start,
+        fb_active,
+        ori_vec,
+        ori_pos + 1,
+        prob_acc * step_p,
+        m2_max(max_c, c_cut),
+        push(c_acc, c_cut),
+        push(o_acc, ori),
+    )
+
+dec m2_pending_lt(a: M2PendingContact, b: M2PendingContact) -> num:
+    select(a.c_end != b.c_end, a.c_end < b.c_end, a.rcv < b.rcv)
+
+dec m2_insert_pending_loop(xs: [M2PendingContact], item: M2PendingContact, idx: num, n: num, inserted: num, acc: [M2PendingContact]) -> [M2PendingContact]:
+    select(
+        idx >= n,
+        select(inserted, acc, push(acc, item)),
+        select(
+            (not inserted) and m2_pending_lt(item, xs[idx]),
+            m2_insert_pending_loop(xs, item, idx + 1, n, 1, push(push(acc, item), xs[idx])),
+            m2_insert_pending_loop(xs, item, idx + 1, n, inserted, push(acc, xs[idx])),
+        ),
+    )
+
+dec m2_build_sorted_pending_loop(nodes: [M2NodeChanState], commits: [num], rcv: num, k_tot: num, acc: [M2PendingContact]) -> [M2PendingContact]:
+    select(
+        rcv >= k_tot,
+        acc,
+        m2_build_sorted_pending_step(nodes, commits, rcv, k_tot, acc),
+    )
+
+dec m2_build_sorted_pending_step(nodes: [M2NodeChanState], commits: [num], rcv: num, k_tot: num, acc: [M2PendingContact]) -> [M2PendingContact]:
+    let snd = select(rcv == 0, k_tot - 1, rcv - 1)
+    let emitted = commits[snd]
+    let lag = select(commits[rcv] <= emitted, 1, 0) - 1
+    let refl0 = m2_max(0, lag)
+    let c_end = (emitted + 1) + nodes[snd].rd_i + refl0
+    let item = M2PendingContact(c_end, rcv, snd, lag, refl0)
+    let empty_p: [M2PendingContact] = []
+    let next_acc = m2_insert_pending_loop(acc, item, 0, len(acc), 0, empty_p)
+    m2_build_sorted_pending_loop(nodes, commits, rcv + 1, k_tot, next_acc)
+
+dec m2_settle_pending_loop(pend: [M2PendingContact], idx: num, n: num, orients: [num], st: M2CoupledRoundState) -> M2CoupledRoundState:
+    select(
+        idx >= n,
+        st,
+        m2_settle_pending_step(pend, idx, n, orients, st),
+    )
+
+dec m2_settle_pending_step(pend: [M2PendingContact], idx: num, n: num, orients: [num], st: M2CoupledRoundState) -> M2CoupledRoundState:
+    let ev = pend[idx]
+    let r_nd = st.nodes[ev.rcv]
+    let s_nd0 = st.nodes[ev.snd]
+    let dur = s_nd0.rd_i + r_nd.last_refl + ev.refl0
+    let resp = orients[ev.snd] * dur * ev.lag
+    let new_r = M2NodeChanState(r_nd.rd_i, resp, dur, r_nd.last_refl, ev.refl0, r_nd.div_acc + resp)
+    let nodes1 = set_at(st.nodes, ev.rcv, new_r)
+    let s_nd1 = nodes1[ev.snd]
+    let new_s = M2NodeChanState(s_nd1.rd_i, s_nd1.resp, s_nd1.rcd, s_nd1.prev_refl, s_nd1.last_refl, s_nd1.div_acc - resp)
+    let nodes2 = set_at(nodes1, ev.snd, new_s)
+    let next_st = M2CoupledRoundState(
+        nodes2,
+        m2_max(st.cursor, ev.c_end + 1),
+        st.ori_pos,
+        st.path_prob,
+        st.inner_reclosures,
+        st.contact_count + 1,
+        st.signed_j + resp,
+        st.burden_c + abs(resp),
+        st.round0_commits,
+    )
+    m2_settle_pending_loop(pend, idx + 1, n, orients, next_st)
+
+dec m2_coupled_rounds_loop(r: num, rounds: num, k_tot: num, feedback: num, ori_vec: [num], st: M2CoupledRoundState) -> M2CoupledRoundState:
+    select(
+        r >= rounds,
+        st,
+        m2_coupled_round_step(r, rounds, k_tot, feedback, ori_vec, st),
+    )
+
+dec m2_coupled_round_step(r: num, rounds: num, k_tot: num, feedback: num, ori_vec: [num], st: M2CoupledRoundState) -> M2CoupledRoundState:
+    let fb_active = select((feedback == 1) or (r == 0), 1, 0)
+    let empty_n: [num] = []
+    let rr = m2_round_returns_loop(st.nodes, 0, k_tot, st.cursor, fb_active, ori_vec, st.ori_pos, st.path_prob, 0, empty_n, empty_n)
+    let r0_c = select(r == 0, rr.commits, st.round0_commits)
+    let mid_st = M2CoupledRoundState(
+        st.nodes,
+        rr.max_commit + 1,
+        rr.ori_pos,
+        rr.path_prob,
+        st.inner_reclosures + k_tot,
+        st.contact_count,
+        st.signed_j,
+        st.burden_c,
+        r0_c,
+    )
+    let empty_p: [M2PendingContact] = []
+    let after_st = select(
+        k_tot > 1,
+        m2_settle_pending_loop(m2_build_sorted_pending_loop(mid_st.nodes, rr.commits, 0, k_tot, empty_p), 0, k_tot, rr.orients, mid_st),
+        mid_st,
+    )
+    m2_coupled_rounds_loop(r + 1, rounds, k_tot, feedback, ori_vec, after_st)
+
+struct M2RefScanOut:
+    ref_count: num
+    outer_contact_count: num
+
+dec m2_scan_ref_returns_loop(ref_start: num, hi: num, ref_cnt: num, oc_cnt: num) -> M2RefScanOut:
+    let ref_sq = RD_33 * RD_33
+    select(
+        (ref_start + ref_sq) > hi,
+        M2RefScanOut(ref_cnt, oc_cnt),
+        m2_scan_ref_returns_loop(
+            ref_start + ref_sq + 1,
+            hi,
+            ref_cnt + 1,
+            oc_cnt + select(((ref_start + ref_sq) + 1 + RD_33) <= hi, 1, 0),
+        ),
+    )
+
+struct M2DivScanOut:
+    div_sum: num
+    nz: [M2CoupledDivEntry]
+
+dec m2_collect_nz_divs_loop(nodes: [M2NodeChanState], idx: num, k_tot: num, sum_acc: num, nz_acc: [M2CoupledDivEntry]) -> M2DivScanOut:
+    select(
+        idx >= k_tot,
+        M2DivScanOut(sum_acc, nz_acc),
+        m2_collect_nz_divs_loop(
+            nodes,
+            idx + 1,
+            k_tot,
+            sum_acc + nodes[idx].div_acc,
+            select(nodes[idx].div_acc != 0, push(nz_acc, M2CoupledDivEntry(idx, nodes[idx].div_acc)), nz_acc),
+        ),
+    )
+
+dec m2_eval_coupled_prep(z_num: num, a_mass: num, e_cnt: num, rounds: num, feedback: num, observer: num, ori_vec: [num]) -> M2CoupledPrepOut:
+    let n_cnt = a_mass - z_num
+    assert z_num >= 1 and n_cnt >= 0 and e_cnt >= 0 and rounds >= 1
+    let k_tot = a_mass + e_cnt
+    assert len(ori_vec) == (k_tot * rounds)
+    let branch_b = (30 * z_num) + (68 * n_cnt) + (4 * e_cnt)
+    let struct_rd = (2 * branch_b) + 1
+    let empty_r: [num] = []
+    let rds = m2_build_rds_loop(z_num, n_cnt, e_cnt, empty_r)
+    let empty_nd: [M2NodeChanState] = []
+    let form = m2_init_nodes_loop(rds, 0, k_tot, 1004 + (2 * struct_rd), 0, empty_nd)
+    let exec_start = form.cursor
+    let init_st = M2CoupledRoundState(form.nodes, exec_start, 0, 1, 0, form.contacts, 0, 0, empty_r)
+    let fin_st = m2_coupled_rounds_loop(0, rounds, k_tot, feedback, ori_vec, init_st)
+    let outer_commit = (fin_st.cursor + 1) + struct_rd
+    let ref_lo = exec_start - 1
+    let ref_hi = outer_commit
+    let ref_scan = m2_scan_ref_returns_loop(ref_lo + 1, ref_hi, 0, 0)
+    let has_obs = select((observer == 1) and (ref_scan.outer_contact_count >= 2), 1, 0)
+    let cad_q = select(has_obs == 1, 1 / ref_scan.ref_count, 0)
+    let empty_dv: [M2CoupledDivEntry] = []
+    let dv = m2_collect_nz_divs_loop(fin_st.nodes, 0, k_tot, 0, empty_dv)
+    assert dv.div_sum == 0
+    M2CoupledPrepOut(
+        z_num,
+        a_mass,
+        e_cnt,
+        rounds,
+        feedback,
+        observer,
+        branch_b,
+        struct_rd,
+        fin_st.signed_j,
+        fin_st.burden_c,
+        outer_commit,
+        fin_st.inner_reclosures,
+        fin_st.contact_count,
+        ref_lo,
+        ref_hi,
+        ref_scan.ref_count,
+        has_obs,
+        cad_q,
+        fin_st.path_prob,
+        fin_st.round0_commits,
+        dv.nz,
+    )
+
+dec m2_decode_mask_orients_loop(mask: num, bit_idx: num, n_bits: num, acc: [num]) -> [num]:
+    select(
+        bit_idx >= n_bits,
+        acc,
+        m2_decode_mask_orients_loop(
+            mask,
+            bit_idx + 1,
+            n_bits,
+            push(acc, select(((mask // m2_pow_int(2, (n_bits - 1) - bit_idx)) % 2) == 0, 1, -1)),
+        ),
+    )
+
+struct M2EnsPass1Acc:
+    tot_p: num
+    mean_j: num
+    mean_c: num
+    mean_ko: num
+    mean_ni: num
+    outs: [M2CoupledPrepOut]
+
+dec m2_light_ens_pass1_loop(z_num: num, a_mass: num, e_cnt: num, rounds: num, n_bits: num, mask: num, path_cnt: num, acc: M2EnsPass1Acc) -> M2EnsPass1Acc:
+    select(
+        mask >= path_cnt,
+        acc,
+        m2_light_ens_pass1_step(z_num, a_mass, e_cnt, rounds, n_bits, mask, path_cnt, acc),
+    )
+
+dec m2_light_ens_pass1_step(z_num: num, a_mass: num, e_cnt: num, rounds: num, n_bits: num, mask: num, path_cnt: num, acc: M2EnsPass1Acc) -> M2EnsPass1Acc:
+    let empty_o: [num] = []
+    let ovec = m2_decode_mask_orients_loop(mask, 0, n_bits, empty_o)
+    let res = m2_eval_coupled_prep(z_num, a_mass, e_cnt, rounds, 1, 1, ovec)
+    let p = res.path_prob
+    m2_light_ens_pass1_loop(
+        z_num,
+        a_mass,
+        e_cnt,
+        rounds,
+        n_bits,
+        mask + 1,
+        path_cnt,
+        M2EnsPass1Acc(
+            acc.tot_p + p,
+            acc.mean_j + (p * res.signed_j),
+            acc.mean_c + (p * res.burden_c),
+            acc.mean_ko + (p * res.outer_commit),
+            acc.mean_ni + (p * res.inner_reclosures),
+            push(acc.outs, res),
+        ),
+    )
+
+struct M2EnsPass2Acc:
+    var_j: num
+    var_ko: num
+    cov_j_ko: num
+
+dec m2_light_ens_pass2_loop(outs: [M2CoupledPrepOut], idx: num, n: num, mj: num, mko: num, acc: M2EnsPass2Acc) -> M2EnsPass2Acc:
+    select(
+        idx >= n,
+        acc,
+        m2_light_ens_pass2_step(outs, idx, n, mj, mko, acc),
+    )
+
+dec m2_light_ens_pass2_step(outs: [M2CoupledPrepOut], idx: num, n: num, mj: num, mko: num, acc: M2EnsPass2Acc) -> M2EnsPass2Acc:
+    let r = outs[idx]
+    let dj = r.signed_j - mj
+    let dko = r.outer_commit - mko
+    let p = r.path_prob
+    m2_light_ens_pass2_loop(
+        outs,
+        idx + 1,
+        n,
+        mj,
+        mko,
+        M2EnsPass2Acc(
+            acc.var_j + (p * dj * dj),
+            acc.var_ko + (p * dko * dko),
+            acc.cov_j_ko + (p * dj * dko),
+        ),
+    )
+
+dec m2_eval_light_ensemble(z_num: num, a_mass: num, e_cnt: num, rounds: num) -> M2LightEnsembleMoments:
+    let n_bits = (a_mass + e_cnt) * rounds
+    let path_cnt = m2_pow_int(2, n_bits)
+    let empty_outs: [M2CoupledPrepOut] = []
+    let p1 = m2_light_ens_pass1_loop(z_num, a_mass, e_cnt, rounds, n_bits, 0, path_cnt, M2EnsPass1Acc(0, 0, 0, 0, 0, empty_outs))
+    assert p1.tot_p == 1
+    let p2 = m2_light_ens_pass2_loop(p1.outs, 0, path_cnt, p1.mean_j, p1.mean_ko, M2EnsPass2Acc(0, 0, 0))
+    M2LightEnsembleMoments(path_cnt, p1.tot_p, p1.mean_j, p1.mean_c, p1.mean_ko, p1.mean_ni, p2.var_j, p2.var_ko, p2.cov_j_ko)
+
+dec m2_bridge_freq(nu_cs: num, q_i: num, q_cs: num, z_i: num, lam: num) -> num:
+    assert lam >= 0 and q_cs > 0
+    nu_cs * (q_i / q_cs) * (1 + (lam * ((55 - z_i) / 54)))
+
+dec m2_verify_coupled_pilots_and_countermodel() -> M2CoupledSummary:
+    let h1_e0 = m2_eval_light_ensemble(1, 1, 0, 1)
+    let h1_e1 = m2_eval_light_ensemble(1, 1, 1, 1)
+    let h2_e0 = m2_eval_light_ensemble(1, 2, 0, 1)
+    let h2_e1 = m2_eval_light_ensemble(1, 2, 1, 1)
+    let h3_e0 = m2_eval_light_ensemble(1, 3, 0, 1)
+    let h3_e1 = m2_eval_light_ensemble(1, 3, 1, 1)
+    assert h1_e0.mean_ko == 4910 and h1_e1.mean_ko == 5689 and (h1_e1.mean_ko - h1_e0.mean_ko) == 779
+    assert h2_e0.mean_ko == 29261 and h2_e1.mean_ko == 29305 and (h2_e1.mean_ko - h2_e0.mean_ko) == 44
+    assert h3_e0.mean_ko == 40357 and h3_e1.mean_ko == 40401 and (h3_e1.mean_ko - h3_e0.mean_ko) == 44
+    let h_fb = m2_eval_light_ensemble(1, 1, 1, 2)
+    assert h_fb.path_count == 16 and h_fb.total_prob == 1
+    assert h_fb.mean_j == 0 and h_fb.mean_c == 18 and h_fb.mean_ko == (20593 / 2) and h_fb.mean_ni == 4
+    assert h_fb.var_j == 162 and h_fb.var_ko == (301401 / 4) and h_fb.cov_j_ko == (4941 / 2)
+    let h1_on = m2_eval_coupled_prep(1, 1, 1, 2, 1, 1, [1, -1, 1, 1])
+    let h1_off = m2_eval_coupled_prep(1, 1, 1, 2, 0, 1, [1, -1, 1, 1])
+    assert h1_on.outer_commit == 10571 and h1_on.path_prob == (5 / 44)
+    assert h1_off.outer_commit == 9473 and h1_off.path_prob == (1 / 16)
+    assert h1_on.round0_commits == h1_off.round0_commits
+    let xe_b = m2_eval_coupled_prep(54, 132, 0, 1, 1, 1, m2_ori_xe132_bare_1r())
+    let xe_n = m2_eval_coupled_prep(54, 132, 54, 1, 1, 1, m2_ori_xe132_neut_1r())
+    let pb_n = m2_eval_coupled_prep(82, 206, 82, 1, 1, 1, m2_ori_pb206_neut_1r())
+    let po_b = m2_eval_coupled_prep(84, 210, 0, 1, 1, 1, m2_ori_po210_bare_1r())
+    let po_n = m2_eval_coupled_prep(84, 210, 84, 1, 1, 1, m2_ori_po210_neut_1r())
+    assert xe_b.branch_b == 6924 and xe_b.structural_rd == 13849 and xe_b.signed_j == 76 and xe_b.burden_c == 198 and xe_b.outer_commit == 108453 and xe_b.cadence_q == (1 / 13)
+    assert xe_n.branch_b == 7140 and xe_n.structural_rd == 14281 and xe_n.signed_j == 128 and xe_n.burden_c == 268 and xe_n.outer_commit == 110829 and xe_n.cadence_q == (1 / 13)
+    assert (xe_n.branch_b - xe_b.branch_b) == 216 and (xe_n.outer_commit - xe_b.outer_commit) == 2376
+    assert po_b.branch_b == 11088 and po_b.structural_rd == 22177 and po_b.signed_j == 198 and po_b.burden_c == 198 and po_b.outer_commit == 150405 and po_b.cadence_q == (1 / 16)
+    assert po_n.branch_b == 11424 and po_n.structural_rd == 22849 and po_n.outer_commit == 154101 and po_n.cadence_q == (1 / 16)
+    assert pb_n.branch_b == 11220 and pb_n.structural_rd == 22441 and pb_n.outer_commit == 152037 and pb_n.cadence_q == (1 / 16)
+    assert po_n.signed_j == 250 and po_n.burden_c == 268 and pb_n.signed_j == 250 and pb_n.burden_c == 268
+    assert po_n.branch_b != pb_n.branch_b and po_n.outer_commit != pb_n.outer_commit
+    let xe2_on = m2_eval_coupled_prep(54, 132, 54, 2, 1, 1, m2_ori_xe132_neut_2r())
+    let xe2_off = m2_eval_coupled_prep(54, 132, 54, 2, 0, 1, m2_ori_xe132_neut_2r())
+    let xe2_pas = m2_eval_coupled_prep(54, 132, 54, 2, 1, 0, m2_ori_xe132_neut_2r())
+    assert xe2_on.outer_commit == 167275 and xe2_off.outer_commit == 129737
+    assert xe2_on.round0_commits == xe2_off.round0_commits
+    assert xe2_pas.outer_commit == xe2_on.outer_commit and xe2_pas.signed_j == xe2_on.signed_j and xe2_pas.burden_c == xe2_on.burden_c
+    assert xe2_pas.path_prob == xe2_on.path_prob and xe2_on.has_observation == 1 and xe2_pas.has_observation == 0
+    let h1_3r = m2_eval_coupled_prep(1, 1, 1, 3, 1, 1, m2_ori_h1_3r())
+    let h2_3r = m2_eval_coupled_prep(1, 2, 1, 3, 1, 1, m2_ori_h2_3r())
+    let h3_3r = m2_eval_coupled_prep(1, 3, 1, 3, 1, 1, m2_ori_h3_3r())
+    assert h1_3r.cadence_q == (1 / 3) and h2_3r.cadence_q == (1 / 22) and h3_3r.cadence_q == (1 / 35)
+    let nu_cs = 9192631770
+    let q_cs = 1 / 21
+    let dh_0 = m2_bridge_freq(nu_cs, h2_3r.cadence_q, q_cs, 1, 0) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 0)
+    let dh_1 = m2_bridge_freq(nu_cs, h2_3r.cadence_q, q_cs, 1, 1) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 1)
+    let dh_q = m2_bridge_freq(nu_cs, h2_3r.cadence_q, q_cs, 1, 7 / 3) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 7 / 3)
+    let th_0 = m2_bridge_freq(nu_cs, h3_3r.cadence_q, q_cs, 1, 0) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 0)
+    let th_1 = m2_bridge_freq(nu_cs, h3_3r.cadence_q, q_cs, 1, 1) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 1)
+    let th_q = m2_bridge_freq(nu_cs, h3_3r.cadence_q, q_cs, 1, 7 / 3) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 7 / 3)
+    assert dh_0 == (3 / 22) and dh_1 == (3 / 22) and dh_q == (3 / 22)
+    assert th_0 == (3 / 35) and th_1 == (3 / 35) and th_q == (3 / 35)
+    M2CoupledSummary(
+        h_fb,
+        h1_e1.mean_ko - h1_e0.mean_ko,
+        h2_e1.mean_ko - h2_e0.mean_ko,
+        h3_e1.mean_ko - h3_e0.mean_ko,
+        h1_on.outer_commit,
+        h1_off.outer_commit,
+        h1_on.path_prob,
+        h1_off.path_prob,
+        xe_b,
+        xe_n,
+        pb_n,
+        po_b,
+        po_n,
+        xe2_on,
+        xe2_off,
+        xe2_pas,
+        h1_3r.cadence_q,
+        h2_3r.cadence_q,
+        h3_3r.cadence_q,
+        dh_0,
+        th_0,
+    )
+
+# ============================================================================
+# Section 8: Pure-Math Quarantine Gate Predicates (Zero Float, Zero `sqrt`)
+# ============================================================================
+
+dec m2_half_last_digit_compatible(var_q: num, quoted_sigma: num, quantum: num) -> num:
+    assert (not has_hinge(var_q)) and (not has_hinge(quoted_sigma)) and (not has_hinge(quantum))
+    assert var_q >= 0 and quoted_sigma >= 0 and quantum > 0
+    let half_q = quantum / 2
+    let lo = m2_max(0, quoted_sigma - half_q)
+    let hi = quoted_sigma + half_q
+    select((var_q >= (lo * lo)) and (var_q <= (hi * hi)), 1, 0)
+
+dec m2_assert_half_last_digit_gate(var_q: num, quoted_sigma: num, quantum: num) -> num:
+    let ok = m2_half_last_digit_compatible(var_q, quoted_sigma, quantum)
+    assert ok == 1
+    1
+
+dec m2_assert_qext_residual_gate(lambda_y_bound: num, has_numeric_residual: num) -> num:
+    assert (lambda_y_bound == 0 or lambda_y_bound == 1) and (has_numeric_residual == 0 or has_numeric_residual == 1)
+    assert select(lambda_y_bound == 0, has_numeric_residual == 0, 1)
+    1

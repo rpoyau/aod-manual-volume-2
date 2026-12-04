@@ -40,6 +40,44 @@
   )
 }
 
+#let _manual2-heavy-json-path-re = regex("^/manual2/data/m1/heavy_metals/[a-z0-9_]+\\.json$")
+
+#let manual2-heavy-json(json-path) = {
+  if type(json-path) != str or json-path.match(_manual2-heavy-json-path-re) == none {
+    panic("Disallowed JSON path in manual2-heavy-json: " + repr(json-path))
+  }
+  json(json-path)
+}
+
+#let manual2-fmt-rat-pair(pair) = {
+  let n = str(pair.at(0)).replace("-", "\u{2212}")
+  let d = str(pair.at(1))
+  if d == "1" { n } else { n + "/" + d }
+}
+
+#let manual2-booktabs-table(
+  columns: (),
+  align: (),
+  headers: (),
+  rows: (),
+  size: 7.0pt,
+  inset: (x: 2.2pt, y: 2.3pt),
+) = {
+  let eff-raw-size = calc.max(5.8pt, size * 0.88)
+  let eff-leading = if size <= 7.5pt { 0.40em } else { 0.44em }
+  set text(size: size)
+  show raw: set text(size: eff-raw-size)
+  set par(justify: false, leading: eff-leading)
+  table(
+    columns: columns,
+    align: align,
+    inset: inset,
+    ..(if headers.len() > 0 { (table.header(toprule, ..headers, midrule),) } else { (toprule,) }),
+    ..rows.flatten(),
+    bottomrule,
+  )
+}
+
 // Explicit AF Downstream Modelling Choice block (Choice D discipline, AF3)
 #let aod-choice(choice-id, scope-text, body) = {
   block(

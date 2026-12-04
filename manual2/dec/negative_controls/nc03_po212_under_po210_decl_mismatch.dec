@@ -1,0 +1,8 @@
+# Negative Control 03: Fail-closed `Po_210` (84,210) declaration gate rejecting `Po-212` A=212 (`manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec`).
+
+use manual2::dec::calculus:
+    m2_verify_heavy_decl_gate
+
+dec main() -> ():
+    let bad = m2_verify_heavy_decl_gate(84, 210, 84, 212)
+    emit bad

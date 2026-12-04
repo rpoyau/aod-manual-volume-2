@@ -1,0 +1,9 @@
+# Negative Control 02: Fail-closed `Choice M1-Chain` bound violation `RD_core < Pi_core + 1` (`manual2/dec/negative_controls/nc02_invalid_chain_bound.dec`).
+
+use manual2::dec::calculus:
+    m2_verify_chain_bound
+
+dec main() -> ():
+    # He-4 has n_33=2, n_34=2 -> Pi_core = 196, minimum admissible RD_core = 197; 196 must fail closed.
+    let bad = m2_verify_chain_bound(2, 2, 196)
+    emit bad

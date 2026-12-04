@@ -1,9 +1,9 @@
-"""Foundation binding, Stage 4 Rust oracle, Pure-Wave v3 Dec, and deterministic PDF parity tests."""
+"""Surface hygiene, foundation binding, pure-num self-hosted dec / manual2-engine parity, and zero-raster PDF tests."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -12,8 +12,74 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _ensure_dec_bin(root: Path) -> Path:
+    env_bin = os.environ.get("AOD_DEC_BIN")
+    if env_bin and Path(env_bin).is_file():
+        return Path(env_bin)
+    built = root / "_build" / "bin" / "dec"
+    if built.is_file() and os.access(built, os.X_OK):
+        return built
+    seed_elf = Path("/tmp/dec-seed-linux-x86_64")
+    if seed_elf.is_file():
+        proc = subprocess.run(
+            ["/bin/sh", str(root / "dec" / "bootstrap.sh"), str(seed_elf), str(built)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            raise AssertionError(f"dec/bootstrap.sh failed:\n{proc.stderr}")
+        return built
+    tmp_dec = Path("/tmp/dec_bin")
+    if tmp_dec.is_file() and os.access(tmp_dec, os.X_OK):
+        built.parent.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run([str(tmp_dec), str(root / "dec" / "src" / "dec.dec"), str(built)], cwd=root, capture_output=True, text=True)
+        if proc.returncode == 0 and built.is_file():
+            built.chmod(0o755)
+            return built
+        return tmp_dec
+    raise AssertionError("Self-hosted dec binary not found at _build/bin/dec, /tmp/dec-seed-linux-x86_64, or /tmp/dec_bin")
+
+
+def _ensure_built_dec_target(dec_bin: Path, root: Path, src_rel: str, out_name: str) -> Path:
+    out_bin = root / "_build" / "bin" / out_name
+    src_path = root / src_rel
+    dec_sources = list((root / "dec").rglob("*.dec")) + list((root / "manual2" / "dec").glob("*.dec"))
+    newest_src = max(p.stat().st_mtime for p in dec_sources if p.is_file())
+    if not out_bin.is_file() or out_bin.stat().st_mtime < newest_src:
+        out_bin.parent.mkdir(parents=True, exist_ok=True)
+        proc = subprocess.run(
+            [str(dec_bin), "build", str(src_path), "-o", str(out_bin)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0 or not out_bin.is_file():
+            raise AssertionError(f"dec build failed for {src_rel}:\n{proc.stdout}\n{proc.stderr}")
+        out_bin.chmod(0o755)
+    return out_bin
+
+
 class TestPublicationAndParity(unittest.TestCase):
-    def test_frozen_main_foundation_binding_passes_and_catches_tampering(self) -> None:
+    def test_01_zero_rust_and_zero_python_engine_surface(self) -> None:
+        self.assertFalse((ROOT / "crates").exists(), "Retired crates/ directory must not exist")
+        self.assertFalse((ROOT / "manual2" / "engine").exists(), "Retired manual2/engine/ directory must not exist")
+
+        rs_files = [
+            p.relative_to(ROOT).as_posix()
+            for p in ROOT.rglob("*.rs")
+            if ".git" not in p.parts and "_build" not in p.parts and "build" not in p.parts
+        ]
+        self.assertEqual(rs_files, [], f"Forbidden .rs files in repository: {rs_files}")
+
+        py_in_dec_or_m2 = [
+            p.relative_to(ROOT).as_posix()
+            for sub in ("dec", "manual2")
+            for p in (ROOT / sub).rglob("*.py")
+        ]
+        self.assertEqual(py_in_dec_or_m2, [], f"Forbidden .py files inside dec/ or manual2/: {py_in_dec_or_m2}")
+
+    def test_02_frozen_upstream_foundation_binding_passes(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "verify_foundation_binding.py"), "--check"],
             cwd=ROOT,
@@ -22,45 +88,83 @@ class TestPublicationAndParity(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
+        self.assertEqual(data["status"], "PASS")
+        self.assertEqual(data["upstream_aod_commit"], "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a")
+        self.assertEqual(data["upstream_aod_dec_commit"], "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee")
         self.assertEqual(data["frozen_main_file_count"], 60)
+        self.assertEqual(data["frozen_dec_file_count"], 18)
+        self.assertEqual(data["frozen_upstream_file_count"], 78)
 
-    def test_stage4_rust_oracle_matches_committed_csvs(self) -> None:
-        if shutil.which("cargo") is None:
-            self.skipTest("cargo not installed")
-        proc = subprocess.run(
-            [
-                "cargo",
-                "run",
-                "--manifest-path",
-                str(ROOT / "crates" / "aod-matter1" / "Cargo.toml"),
-                "--offline",
-                "--",
-                "--root",
-                str(ROOT),
-                "--check-zero-float",
-            ],
-            cwd=ROOT,
-            env={**dict(__import__("os").environ), "CARGO_TARGET_DIR": str(ROOT / "_build" / "cargo-target")},
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        rep = json.loads(proc.stdout)
-        self.assertEqual(rep["primary_elements_verified"], 118)
-        self.assertEqual(rep["status"], "PASS")
+    def test_03_pure_num_dec_audits_and_manual2_engine_double_run_determinism(self) -> None:
+        dec_bin = _ensure_dec_bin(ROOT)
+        dec_fmt = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_fmt.dec", "dec_fmt")
+        dec_audit = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_audit.dec", "dec_audit")
+        engine_bin = _ensure_built_dec_target(dec_bin, ROOT, "manual2/dec/cli.dec", "manual2-engine")
 
-    def test_pure_wave_v3_dec_fixtures_pass(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "verify_dec_fixtures.py")],
+        pos_dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
+        self.assertGreaterEqual(len(pos_dec_files), 10)
+
+        fmt_proc = subprocess.run(
+            [str(dec_fmt), "check", *[str(p) for p in pos_dec_files]],
             cwd=ROOT,
             capture_output=True,
             text=True,
         )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        rep = json.loads(proc.stdout)
-        self.assertEqual(len(rep["checked_files"]), 4)
+        self.assertEqual(fmt_proc.returncode, 0, f"dec_fmt check failed:\n{fmt_proc.stdout}\n{fmt_proc.stderr}")
 
-    def test_paired_typst_build_is_deterministic(self) -> None:
+        for p in pos_dec_files:
+            aud_proc = subprocess.run([str(dec_audit), str(p), "strict_num"], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(aud_proc.returncode, 0, f"dec_audit strict_num failed on {p}:\n{aud_proc.stderr}")
+
+        for pure_name in ("roster_1_118.dec", "calculus.dec"):
+            pm_proc = subprocess.run(
+                [str(dec_audit), str(ROOT / "manual2" / "dec" / pure_name), "pure_math"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(pm_proc.returncode, 0, f"dec_audit pure_math failed on {pure_name}:\n{pm_proc.stderr}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+            r1 = tmp_p / "run1.json"
+            r2 = tmp_p / "run2.json"
+            for idx, out_r in ((1, r1), (2, r2)):
+                wdir = tmp_p / f"work{idx}"
+                wdir.mkdir(parents=True, exist_ok=True)
+                p = subprocess.run(
+                    [
+                        str(engine_bin),
+                        "--check-data",
+                        "--verify-fixtures",
+                        "--check-zero-float",
+                        "--stage2-bin",
+                        str(dec_bin),
+                        "--work-dir",
+                        str(wdir),
+                        "--report",
+                        str(out_r),
+                    ],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(p.returncode, 0, f"manual2-engine failed:\n{p.stdout}\n{p.stderr}")
+            b1 = r1.read_bytes()
+            b2 = r2.read_bytes()
+            self.assertEqual(b1, b2, "manual2-engine double-run report was not byte-for-byte deterministic")
+            rep = json.loads(b1.decode("utf-8"))
+            self.assertEqual(rep["schema"], "aod.manual2.dec.engine.report.v2")
+
+        committed_rep = json.loads(
+            (ROOT / "manual2" / "data" / "m1" / "matter1_engine_report.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(committed_rep["schema"], "aod.manual2.dec.engine.report.v2")
+
+    def test_04_paired_typst_double_build_and_zero_raster_pdf_audit(self) -> None:
+        dec_bin = _ensure_dec_bin(ROOT)
+        dec_audit_pdf = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_audit_pdf.dec", "dec_audit_pdf")
+
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
             p1 = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "build_manual2_publication.py"), "--outdir", tmp1],
@@ -80,6 +184,18 @@ class TestPublicationAndParity(unittest.TestCase):
             r2 = json.loads(p2.stdout)
             self.assertEqual(r1["main_pdf_sha256"], r2["main_pdf_sha256"])
             self.assertEqual(r1["manual2_pdf_sha256"], r2["manual2_pdf_sha256"])
+
+            pdf_aud = subprocess.run(
+                [str(dec_audit_pdf), str(Path(tmp1) / "manual2.pdf"), str(Path(tmp2) / "manual2.pdf")],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(pdf_aud.returncode, 0, pdf_aud.stderr)
+            aud_json = json.loads(pdf_aud.stdout.strip().splitlines()[0])
+            self.assertEqual(aud_json["raster_violations"], 0)
+            self.assertTrue(aud_json["deterministic_match"])
+            self.assertEqual(aud_json["status"], "PASS")
 
 
 if __name__ == "__main__":

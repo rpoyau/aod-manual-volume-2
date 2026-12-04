@@ -236,8 +236,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "three_panel_timeseries_and_stackplot",
-      "generator_script": "manual/scripts/generate_cycle_shedding_fixture.py",
-      "generator_script_sha256": "593f5023461e0b999398d3d99c7074f4b750740d3c26cac03d8423df5ece8326",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "wavelet_shedding_simulation.csv",
@@ -275,8 +275,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "3d_trajectory_and_delta3_histograms",
-      "generator_script": "manual/scripts/aod_3d_coordinate_phase_delta3.py",
-      "generator_script_sha256": "55ab9a657321282f0560cc031f5baf41087072560840551a932a503ae63e412d",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/brownian/brownian_sample_track.csv",
@@ -322,8 +322,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "errorbar_comparison_plot",
-      "generator_script": "manual/scripts/generate_higgs_trace_figures.py",
-      "generator_script_sha256": "7c162117d7771ef45219b476ade7b5cde72a6242d4f16a6f6adec04fa41a94f3",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/higgs/higgs_external_lhc_mass_comparison_after_freeze.csv",
@@ -361,8 +361,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "six_stage_trace_flow_schematic",
-      "generator_script": "manual/scripts/generate_higgs_trace_figures.py",
-      "generator_script_sha256": "7c162117d7771ef45219b476ade7b5cde72a6242d4f16a6f6adec04fa41a94f3",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/higgs/higgs_trace_internal_candidates_selection.csv",
@@ -404,8 +404,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "signed_bar_chart",
-      "generator_script": "manual/scripts/generate_higgs_trace_figures.py",
-      "generator_script_sha256": "7c162117d7771ef45219b476ade7b5cde72a6242d4f16a6f6adec04fa41a94f3",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/higgs/higgs_trace_internal_candidates_selection.csv",
@@ -594,8 +594,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "bar_chart",
-      "generator_script": "manual/scripts/score_sparc_field_dynamics.py",
-      "generator_script_sha256": "568804a535858031a0a6886748e6ef4da357bfb86ffd8d045ef1b1c4ac6f5b89",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/derived/sparc_declaration_controls.csv",
@@ -633,8 +633,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "two_series_line_plot",
-      "generator_script": "manual/scripts/score_sparc_field_dynamics.py",
-      "generator_script_sha256": "568804a535858031a0a6886748e6ef4da357bfb86ffd8d045ef1b1c4ac6f5b89",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/derived/sparc_five_galaxy_per_bin.csv",
@@ -672,8 +672,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "residual_line_plot",
-      "generator_script": "manual/scripts/score_sparc_field_dynamics.py",
-      "generator_script_sha256": "568804a535858031a0a6886748e6ef4da357bfb86ffd8d045ef1b1c4ac6f5b89",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/derived/sparc_five_galaxy_per_bin.csv",
@@ -711,8 +711,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "two_series_line_plot",
-      "generator_script": "manual/scripts/score_sparc_field_dynamics.py",
-      "generator_script_sha256": "568804a535858031a0a6886748e6ef4da357bfb86ffd8d045ef1b1c4ac6f5b89",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/derived/sparc_five_galaxy_per_bin.csv",
@@ -910,8 +910,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "five_panel_3d_step_strip_bar_plot",
-      "generator_script": "manual/scripts/aod_run_tumble_3d_trace.py",
-      "generator_script_sha256": "601f6c6718248219e7f7c3ecc2c52ede0704941822eebc6453bd5af08a6efdd7",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/run_tumble/run_tumble_trace_20_ticks.csv",
@@ -1025,8 +1025,8 @@
       ],
       "provenance_class": "DATA_BACKED_VERIFIED",
       "figure_subtype": "grouped_count_gate_card",
-      "generator_script": "manual/scripts/generate_k4_input_gate_figure.py",
-      "generator_script_sha256": "3f4f514d7f424919ac1c68b13782b8a511ecb30d73589ad2895773ed818f66cc",
+      "generator_script": "dec/engine/sectors.dec",
+      "generator_script_sha256": "c5d76907d7d8fbc37c7314ee04dd6f76a8ad2f9abe88e3dff5e0ff8b986c3314",
       "data_sources": [
         {
           "path": "manual/data/lensing/k4_3d_timeflow_input_gate.csv",
@@ -1945,9 +1945,9 @@
       "target_typst_component": "typst/lib/figures/manual/registry_engine_coverage_atlas.typ",
       "target_exported_pdf": "latex/manual/figures/generated/registry-engine-coverage-atlas.pdf",
       "conversion_status": "AUTHORED_NATIVE_VECTOR",
-      "typst_component_sha256": "3a99491f1a9ccfd5fa07a4e7284a92f4bb5bd5afc5c96155a3dfb6d4d2753f31",
-      "exported_pdf_sha256": "db55b9d01f973222fb62577d1b43087c0f6e1dba58cb27f523e9242ba721b8ee",
-      "exported_pdf_bytes": 32382,
+      "typst_component_sha256": "960d1dc0896bbe15c80bba023c9698e0a741bbe13bab439bab889cc6ceea1c87",
+      "exported_pdf_sha256": "7e21a67c4ebdf66438a51eb9530d9c87202d94448c91f5d7d631c37102bd56bf",
+      "exported_pdf_bytes": 32374,
       "exported_page_points": [
         425.197,
         266.457
@@ -2414,8 +2414,8 @@
       "surface": "manual",
       "typst_section": "typst/manual/sections/02_hydrogen_facing_shell_tests.typ",
       "label": "fig:manual-heavy-metals-frg-awareness",
-      "caption_sha256": "bcc1f05a08ba395aa6167e227ba25ce92acea66a8922d70acbd0357a5271e4f8",
-      "caption_excerpt": "Live CSV-driven multi-$1\":\"2$ heavy-metal FRG screening, outer $sans(\"C\")_(18)$ gate density, REOS compressibility $lambda_(kappa)$, and top",
+      "caption_sha256": "89e6e3fd72fd1d269780066cf7e1446ab5c9f6b88a7a6abb600eeed3164ba51f",
+      "caption_excerpt": "Live CSV-driven multi-$1\":\"2$ heavy-metal FRG screening, outer $sans(\"C\")_(16) slash sans(\"C\")_(18)$ gate density, matched two-execution REO",
       "raster_path": null,
       "raster_sha256": null,
       "raster_bytes": null,
@@ -2427,16 +2427,16 @@
       "data_sources": [
         {
           "path": "manual/data/boundary_sadar/heavy_metals_frg_awareness_shells.csv",
-          "sha256": "3e84b851f4c743c844ddd221165aa1661f73759a0cae33a477a84fba36aa29dc"
+          "sha256": "52609215c3ec9dd6bc21932f4dcffba0c17409ad7e471be92e03c9cf33658579"
         }
       ],
-      "provenance_notes": "Phase 7 authored live CSV-driven vector atlas reading heavy_metals_frg_awareness_shells.csv (RC-052, D0), evaluating Yb-174/171 (Z=70), Pb-208/207 (Z=82), and Po-210 (Z=84=Gamma_9) multi-1:2 FRG screening, REOS shadow price, and Awareness operativity while holding Matter I full nuclear chain witnesses.",
+      "provenance_notes": "Phase 8 live CSV-driven vector atlas reading heavy_metals_frg_awareness_shells.csv (RC-052, D0), evaluating Xe-132 (C_16, 1404/25), Yb-174/171/176 (Z=70), Pb-208/207/206 (Z=82), and Po-210 (Z=84=Gamma_9) rational RG8 screening, single-edge operativity, matched REOS, and (82,124,82)+(2,2,0)+(0,0,2) boundary balance.",
       "target_typst_component": "typst/lib/figures/manual/heavy_metals_frg_awareness_atlas.typ",
       "target_exported_pdf": "latex/manual/figures/generated/heavy-metals-frg-awareness-atlas.pdf",
       "conversion_status": "AUTHORED_NATIVE_VECTOR",
-      "typst_component_sha256": "8e79b54ef9bd965dfa9704507dcf247c38d781075bf21ac5fa5651783afd46c1",
-      "exported_pdf_sha256": "9a5e3ec1fa65268555947be0cb9c83b24ab7758a2b8664a3b5bc2c9e18032dc0",
-      "exported_pdf_bytes": 50416,
+      "typst_component_sha256": "6270d4eb0d377cb9e211cac74c41ce1d8d40be0db448e5634eee0c533112a5f1",
+      "exported_pdf_sha256": "0302d3783fc4595ad294731a68be9efb70dc74c00e27756526b20a9f19f54e41",
+      "exported_pdf_bytes": 49558,
       "exported_page_points": [
         425.197,
         306.142

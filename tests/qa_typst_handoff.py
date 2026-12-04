@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Offline Typst QA handoff harness for aod-manual-volume-2 (adapted from uow-typst).
 
-Verifies all 6 manuscript contracts both as a CLI (--root . --json) and via pytest/unittest
+Verifies all 7 manuscript contracts both as a CLI (--root . --json) and via pytest/unittest
 in normal and optimized (-O) Python:
   1. build_gitignore_hygiene (build/ and _build/ ignored, zero tracked build artifacts)
   2. zero_todo_residue (zero TODO/TBD/FIXME/XXX in typst/manual2/**/*.typ)
-  3. citation_key_parity (all #aod-cite(...) keys exist in manual2/refs.bib)
-  4. label_reference_integrity (zero duplicate <label> and zero dangling internal/Main refs)
-  5. schema_macro_lock (typst/lib/aod_schema.typ untouched & never shadowed in manual2 sections)
-  6. typst_compile_and_query (compiles typst/manual2/main.typ into tempdir & queries headings/tables)
+  3. zero_raster_in_manual2 (zero #image( or .png/.jpg/.jpeg references in typst/manual2/**/*.typ)
+  4. citation_key_parity (all #aod-cite(...) keys exist in manual2/refs.bib; 18/18 cited)
+  5. label_reference_integrity (zero duplicate <label> and zero dangling internal/Main refs)
+  6. schema_macro_lock (typst/lib/aod_schema.typ untouched & never shadowed in manual2 sections)
+  7. typst_compile_and_query (compiles typst/manual2/main.typ into tempdir & queries headings/tables)
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 RESIDUE_RE = re.compile(r"\b(TODO|TBD|FIXME|XXX)\b")
+RASTER_CALL_RE = re.compile(r"#image\s*\(|\.(?:png|jpe?g)\b", re.IGNORECASE)
 BIB_KEY_RE = re.compile(r"@\w+\s*\{\s*([^,\s]+)\s*,")
 CITE_CALL_RE = re.compile(r'#aod-cite\(\s*"([^"]+)"')
 LABEL_DEF_RE = re.compile(r"<([A-Za-z0-9_:\-]+)>")
@@ -77,9 +79,30 @@ def check_zero_todo_residue(root: Path) -> dict:
     return {"ok": True, "checked_typ_files": len(typ_files)}
 
 
+def check_zero_raster_in_manual2(root: Path) -> dict:
+    typ_files = sorted((root / "typst" / "manual2").rglob("*.typ"))
+    raster_assets = [
+        p.relative_to(root).as_posix()
+        for p in sorted((root / "typst" / "manual2").rglob("*"))
+        if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp"}
+    ]
+    if raster_assets:
+        raise AssertionError(f"Forbidden raster files under typst/manual2/: {raster_assets}")
+    for p in typ_files:
+        for lineno, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.split("//", 1)[0]
+            m = RASTER_CALL_RE.search(code)
+            if m:
+                raise AssertionError(f"Forbidden raster reference {m.group(0)!r} in {p}:{lineno}")
+    return {"ok": True, "checked_typ_files": len(typ_files), "raster_files": 0}
+
+
 def check_citation_key_parity(root: Path) -> dict:
     bib_raw = (root / "manual2" / "refs.bib").read_text(encoding="utf-8")
-    bib_keys = set(BIB_KEY_RE.findall(bib_raw))
+    bib_keys_list = BIB_KEY_RE.findall(bib_raw)
+    bib_keys = set(bib_keys_list)
+    if len(bib_keys_list) != len(bib_keys):
+        raise AssertionError("Duplicate BibTeX keys found in manual2/refs.bib")
     cited: set[str] = set()
     for p in sorted((root / "typst" / "manual2").rglob("*.typ")):
         for grp in CITE_CALL_RE.findall(p.read_text(encoding="utf-8")):
@@ -99,7 +122,8 @@ def check_label_reference_integrity(root: Path) -> dict:
 
     for p in sorted((root / "typst" / "manual2").rglob("*.typ")):
         src = p.read_text(encoding="utf-8")
-        for lbl in LABEL_DEF_RE.findall(src):
+        no_raw_or_str = re.sub(r'`[^`]*`|"(?:\\.|[^"\\])*"', "", src)
+        for lbl in LABEL_DEF_RE.findall(no_raw_or_str):
             if lbl not in ("aod-ref-meta", "aod-ref-entry", "aod-ref-use", "aod-mainref-use", "aod-cite-use", "aod-bib-entry"):
                 labels.append(lbl)
         internal_refs.update(INTERNAL_REF_RE.findall(src))
@@ -174,6 +198,10 @@ def check_typst_compile_and_query(root: Path, require_typst: bool = False) -> di
         if proc.returncode != 0 or not out_pdf.is_file():
             raise AssertionError(f"typst compile failed:\n{proc.stderr}")
 
+        pdf_bytes = out_pdf.read_bytes()
+        if b"/Subtype /Image" in pdf_bytes or b"/Subtype/Image" in pdf_bytes:
+            raise AssertionError("Forbidden raster /Subtype /Image stream found in compiled manual2.pdf")
+
         q_cmd = [
             typst_bin,
             "query",
@@ -190,17 +218,18 @@ def check_typst_compile_and_query(root: Path, require_typst: bool = False) -> di
         if q_proc.returncode != 0:
             raise AssertionError(f"typst query heading failed:\n{q_proc.stderr}")
         headings = json.loads(q_proc.stdout)
-        if len(headings) < 12:
-            raise AssertionError(f"Expected >= 12 headings in Manual II, got {len(headings)}")
+        if len(headings) < 20:
+            raise AssertionError(f"Expected >= 20 headings in Manual II, got {len(headings)}")
 
     return {"ok": True, "skipped": False, "headings": len(headings)}
 
 
 def run_all_checks(root: Path, require_typst: bool = False) -> dict:
     return {
-        "schema": "uow.typst.qa_handoff.v1",
+        "schema": "uow.typst.qa_handoff.v2",
         "build_gitignore_hygiene": check_build_gitignore_hygiene(root),
         "zero_todo_residue": check_zero_todo_residue(root),
+        "zero_raster_in_manual2": check_zero_raster_in_manual2(root),
         "citation_key_parity": check_citation_key_parity(root),
         "label_reference_integrity": check_label_reference_integrity(root),
         "schema_macro_lock": check_schema_macro_lock(root),
@@ -217,15 +246,21 @@ class TestTypstHandoffQA(unittest.TestCase):
         res = check_zero_todo_residue(ROOT)
         self.assertTrue(res["ok"])
 
+    def test_02b_zero_raster_in_manual2(self) -> None:
+        res = check_zero_raster_in_manual2(ROOT)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["raster_files"], 0)
+
     def test_03_citation_key_parity(self) -> None:
         res = check_citation_key_parity(ROOT)
         self.assertTrue(res["ok"])
-        self.assertEqual(res["cited_keys"], 15)
+        self.assertEqual(res["bib_entries"], 18)
+        self.assertEqual(res["cited_keys"], 18)
 
     def test_04_label_reference_integrity(self) -> None:
         res = check_label_reference_integrity(ROOT)
         self.assertTrue(res["ok"])
-        self.assertGreaterEqual(res["main_refs"], 25)
+        self.assertGreaterEqual(res["main_refs"], 35)
 
     def test_05_schema_macro_lock(self) -> None:
         res = check_schema_macro_lock(ROOT)

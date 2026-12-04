@@ -1,29 +1,29 @@
 #import "../preamble.typ": *
 
-= Computational Intelligence Execution Engine <manual2:ci-engine>
+= Self-Hosted Pure-`num` `dec` Execution Engine <manual2:ci-engine>
 
 #aod-paragraph[Setup.]
-In the automated verification and publication pipeline, the 118-element roster is never maintained as hand-edited prose tables. Every numerical and structural cell in this volume is generated and cross-verified by two independent exact $bb(Z) slash bb(Q)$ oracles plus four executable Pure-Wave v3 #raw(".dec") programs prior to Typst #raw("0.15.1") compilation (#figref("fig:manual2-qext-pipeline")).
+Manual Volume II maintains a strict distinction between *D.E.C.*—the 9-column *Declared Edge Computation* manual ledger container of the paired treatise—and #raw("dec")—the executable, sole-primitive #raw("num") self-hosted compiler and verification engine (#raw("dec/src/dec.dec")) that compiles directly to static libc-free `x86_64-linux` ELF64 machine code with *zero* Rust crates (#raw("crates/") absent) and *zero* Python scientific engines (#raw("manual2/engine/") absent). Every numerical and structural cell in this volume is cross-verified by #raw("manual2-engine") prior to Typst #raw("0.15.1") compilation (#figref("fig:manual2-qext-pipeline")).
 
-#aod-paragraph[Derivation & Three-Gate Verification Architecture.]
-Each CI run executes three mandatory computational invariants across all 118 primary rows, 10 companion/target rows, and 8 reaction records:
-1. *Deterministic balance & dual-oracle parity:*
-   - *Stage 2 Python (#raw("manual2/engine/verify_matter1.py")):* Evaluates all support polynomials, 3-channel parities, Coord-0 $Gamma_m$ and #raw("Choice M1-Shell") capacities, multi-shell FRG / REOS rationals, and reaction balances using exact #raw("int") and #raw("fractions.Fraction"), guarded by a #raw("tokenize") + #raw("ast") zero-float scanner in both standard (#raw("python3")) and optimized (#raw("python3 -O")) interpreter modes.
-   - *Stage 4 Rust (#raw("crates/aod-matter1")):* Independently parses the committed CSV manifests and recomputes every row from scratch under #raw("#![forbid(unsafe_code)]"), zero external crates, and an exact #raw("i128") Stein-GCD rational type (#raw("Rat")), asserting debug-versus-release report identity.
-2. *Strict channel typing & Pure-Wave v3 #raw(".dec") auditing (#raw("manual2/dec/*.dec")):*
-   - Nuclear core carriers ($3":"3$ and $3":"4$) and boundary-link carriers ($1":"2$) occupy distinct typed struct fields in #raw("01_matter1_primitives_and_parity.dec") through #raw("04_matter1_frg_and_qext_quarantine.dec").
-   - When #raw("aodc") (#raw("rpoyau/aod-dec")) is present, #raw("scripts/verify_dec_fixtures.py") executes canonical AST formatting (#raw("aodc fmt --check")), static type/firewall checking (#raw("aodc check")), the 6-hook native #raw("00_8") live-walk auditor (#raw("aodc audit-dec")), and golden output replay (#raw("aodc test manual2/dec")).
-3. *One-way $Qext (nu ; cal(T))$ quarantine compliance:*
-   - External values (#raw("AME2020") binding energies and atomic masses, #raw("NUBASE2020") half-lives, #raw("BIPM") $""^(133) upright("Cs")$, and #raw("Hellwig") $""^1 upright("H")$) live exclusively under #raw("manual2/data/qext/") and enter Pure-Wave Dec solely inside a terminal #raw("quarantine Q_ext:") sink (#raw("Effect::QExt")), which forbids #raw("return") escape or feedback into native calculations (#appref("manual2:app:dec-rust"), #appref("manual2:app:qext")).
+#aod-paragraph[Derivation & Four-Gate Verification Architecture.]
+Each CI and clean-room verification run enforces four deterministic gates across all 118 primary anchors, 10 companion/target nuclides, 8 reaction balances, 23 heavy FRG configurations, 5 coupled heavy trajectories, 12 `AME2020` covariance nuclides, and 8 heavy $Qext$ records:
+1. *Cold-start fixed-point bootstrap (#raw("./dec/bootstrap.sh")):*
+   - Verifies the external Stage-0 ELF64 seed against #raw("dec/BOOTSTRAP_SEED.json") (#raw("rpoyau/aod-dec@539e4dce1eaa2cd974ec277a186f02bebf9ec4ee")), compiles #raw("dec/src/dec.dec") through `stage1 -> stage2 -> stage3`, and asserts static libc-free linkage plus exact cryptographic fixed point `SHA256(stage2) == SHA256(stage3)` before emitting #raw("_build/bin/dec").
+2. *Canonical formatting & 6-hook surface firewall (#raw("dec_fmt.dec"), #raw("dec_audit.dec")):*
+   - Compiled directly by #raw("_build/bin/dec"), #raw("dec_fmt check") enforces idempotent canonical source formatting, #raw("dec_audit strict_num") rejects IEEE-754 floating-point tokens and non-#raw("num") primitive aliases across every positive #raw("manual2/dec/*.dec") module, and #raw("dec_audit pure_math") certifies that #raw("manual2/dec/roster_1_118.dec") and #raw("manual2/dec/calculus.dec") import zero #raw("aod::sys") syscalls, zero #raw("dec::stdlib::text") I/O helpers, and zero #raw("qext_quarantine") bindings.
+3. *Deterministic pure-#raw("num") #raw("manual2-engine") (#raw("manual2/dec/cli.dec")):*
+   - Compiled via #raw("_build/bin/dec build manual2/dec/cli.dec -o _build/bin/manual2-engine"), the native ELF64 binary recomputes all support polynomials, 3-channel parities, Coord-0 $Gamma_m$ and #raw("Choice M1-Shell") capacities, multi-shell FRG / REOS rationals, single-edge operativity ($op("Op")_(e^*) = 1$), coupled heavy collisions, `AME2020` covariance gates, standalone fixture programs (#raw("01_*.dec") through #raw("06_*.dec")), and hostile negative controls (#raw("manual2/dec/negative_controls/nc01..nc05.dec")), asserting byte-identical double-run JSON reports (#raw("aod.manual2.dec.engine.report.v2")).
+4. *One-way $Qext (nu ; cal(T))$ quarantine & zero-raster PDF audit (#raw("dec_audit_pdf.dec")):*
+   - External masses, covariances, half-lives, and optical/hyperfine shifts reside strictly under #raw("manual2/data/qext/") and #raw("qext_observations.json"), isolated inside #raw("manual2/dec/qext_quarantine.dec") (#appref("manual2:app:dec-rust"), #appref("manual2:app:qext")). Paired `main.pdf` and `manual2.pdf` builds are verified for double-build byte equality and zero `/Subtype /Image` raster objects on `manual2.pdf` via #raw("dec_audit_pdf.dec").
 
 #figure(
   kind: image, [
 #include "../figures/fig_04_qext_quarantine_pipeline.typ"
   ],
-  caption: [Computational Intelligence execution pipeline enforcing dual S2/S4 zero-float verification, 6-hook Pure-Wave v3 #raw(".dec") auditing, live CSV Typst compilation, and the one-way $Qext$ firewall.],
+  caption: [Self-hosted pure-#raw("num") #raw("dec") verification pipeline enforcing `stage2 == stage3` bootstrap, `strict_num` / `pure_math` surface firewalls, #raw("manual2-engine") double-run parity, zero-raster Typst compilation, and the one-way $Qext$ sink.],
 ) <fig:manual2-qext-pipeline>
 
 #aod-paragraph[Falsification.]
-Any divergence between Stage 2 Python (#raw("normal") or #raw("-O")), Stage 4 Rust (#raw("debug") or #raw("release")), committed CSV SHA-256 digests, or #raw("typst/lib/main_registry.json") Main peer hashes fails the CI build immediately.
+Any `stage2 != stage3` bootstrap mismatch, any `.rs` source in the repository or `.py` file inside `dec/` or `manual2/`, any failure of a positive fixture or unexpected pass of a hostile `nc01..nc05.dec` negative control, any CSV/JSON SHA-256 drift, or any raster image stream inside `manual2.pdf` fails the build immediately.
 
 #aod-provenance[#mainsection("main:subsec:spine-audit")\; #mainsection("main:subsec:fusion-closure-audit")\; #mainsection("main:subsec:fractal-field-ring-gate-audit")\; #mainsection("main:subsec:external-comparison-quarantine")\; #maintable("main:tab:main-audit-falsification-matrix").]

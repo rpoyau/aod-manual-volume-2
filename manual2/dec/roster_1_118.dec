@@ -1,0 +1,508 @@
+# Pure-Math Manual Volume II Roster (`manual2/dec/roster_1_118.dec`).
+# ZERO `aod::sys` imports; ZERO `dec::stdlib::{text,json,csv}` imports; sole scalar primitive `num`.
+
+struct M2PrimitiveSpec:
+    clause: [num]
+    p_order: num
+    q_base: num
+    hinge_symbol: [num]
+    hinge_val: num
+    sector_role: [num]
+
+struct M2ShellTierSpec:
+    tier_index: num
+    shell_code_short: [num]
+    n_index: num
+    native_2n2: num
+    active_cap: num
+    native_subring: [num]
+    active_subring: [num]
+    closure_form: [num]
+    ext_subshell_tag: [num]
+
+struct M2PeriodBoundSpec:
+    period: num
+    z_lo: num
+    z_hi: num
+    band_label: [num]
+
+struct M2ElementSpec:
+    z_num: num
+    symbol: [num]
+    element_name: [num]
+    anchor_a: num
+    period: num
+    anchor_role: [num]
+    native_coupling_note: [num]
+    ext_spectroscopic_tag: [num]
+
+struct M2CompanionSpec:
+    isotope_id: [num]
+    z_num: num
+    symbol: [num]
+    element_name: [num]
+    mass_a: num
+    n_12: num
+    record_role: [num]
+    native_note: [num]
+    qext_gate: [num]
+
+struct M2ReactionTerm:
+    coeff: num
+    label: [num]
+    n_33: num
+    n_34: num
+    n_12: num
+
+struct M2ReactionSpec:
+    reaction_id: [num]
+    formula: [num]
+    lhs_terms: [M2ReactionTerm]
+    rhs_terms: [M2ReactionTerm]
+    beta_minus_steps: num
+    shed_channel: [num]
+    native_note: [num]
+
+struct M2HeavyIsoSpec:
+    iso_id: [num]
+    z_num: num
+    a_mass: num
+    n_33: num
+    n_34: num
+    n_12: num
+    role: [num]
+
+struct M2AlphaChainSpec:
+    chain_id: [num]
+    parent_id: [num]
+    pz: num
+    pa: num
+    daughter_id: [num]
+    dz: num
+    da: num
+
+struct M2FixtureRegistryRow:
+    record_id: [num]
+    support_class: [num]
+    active_scope: [num]
+    required_calculation: [num]
+    artifact: [num]
+
+dec m2_primitive_specs() -> [M2PrimitiveSpec]:
+    [
+        M2PrimitiveSpec("1:2", 1, 2, "H_mu^[2]", 1, "Dimonon (lepton / boundary-link carrier)"),
+        M2PrimitiveSpec("3:1", 3, 1, "H_mu^[1]", 1, "Reference unit-base clause"),
+        M2PrimitiveSpec("3:2", 3, 2, "H_mu^[1]", 1, "Ditrion intermediate clause"),
+        M2PrimitiveSpec("3:3", 3, 3, "H_mu^[1]", 1, "Tritrion (proton core carrier)"),
+        M2PrimitiveSpec("3:4", 3, 4, "H_mu^cyc", 1, "Tetratrion (neutron core carrier)"),
+    ]
+
+dec m2_shell_tier_specs() -> [M2ShellTierSpec]:
+    [
+        M2ShellTierSpec(1, "K", 1, 2, 2, "E2 (2)", "E2 (2)", "Minimal Dimonon pair handoff", "1s"),
+        M2ShellTierSpec(2, "L", 2, 8, 8, "E2 + C6 (2+6)", "E2 + C6 (2+6)", "E2 Duad + C6 Hexon closure", "2s, 2p"),
+        M2ShellTierSpec(3, "M", 3, 18, 18, "E2 + C6 + C10 (2+6+10)", "E2 + C6 + C10 (2+6+10)", "E2 + C6 Hexon + C10 Decon", "3s, 3p, 3d"),
+        M2ShellTierSpec(4, "N", 4, 32, 32, "E2 + C6 + C10 + C14 (2+6+10+14)", "E2 + C6 + C10 + C14 (2+6+10+14)", "Concentric 4-subring gate closure", "4s, 4p, 4d, 4f"),
+        M2ShellTierSpec(5, "O", 5, 50, 32, "E2 + C6 + C10 + C14 + C18", "E2 + C6 + C10 + C14 (2+6+10+14)*", "Lifted multi-hinge active 32-seat return", "5s, 5p, 5d, 5f"),
+        M2ShellTierSpec(6, "P", 6, 72, 18, "E2..C22", "E2 + C6 + C10 (2+6+10)*", "Actinide / transactinide active 18-seat boundary", "6s, 6p, 6d"),
+        M2ShellTierSpec(7, "Q", 7, 98, 8, "E2..C26", "E2 + C6 (2+6)*", "Terminal Z=118 active 8-seat boundary", "7s, 7p"),
+    ]
+
+dec m2_period_bound_specs() -> [M2PeriodBoundSpec]:
+    [
+        M2PeriodBoundSpec(1, 1, 2, "E2 (K)"),
+        M2PeriodBoundSpec(2, 3, 10, "E2 + C6 (L)"),
+        M2PeriodBoundSpec(3, 11, 18, "E2 + C6 (M)"),
+        M2PeriodBoundSpec(4, 19, 36, "E2 + C10 + C6 (N/M)"),
+        M2PeriodBoundSpec(5, 37, 54, "E2 + C10 + C6 (O/N)"),
+        M2PeriodBoundSpec(6, 55, 86, "E2 + C14 + C10 + C6 (P/N/O)"),
+        M2PeriodBoundSpec(7, 87, 118, "E2 + C14 + C10 + C6 (Q/O/P)"),
+    ]
+
+dec m2_coord0_ring_name(l_ring: num) -> [num]:
+    select(
+        l_ring == 6,
+        "hexon",
+        select(
+            l_ring == 8,
+            "octon",
+            select(
+                l_ring == 10,
+                "decon",
+                select(
+                    l_ring == 12,
+                    "dodecon",
+                    select(
+                        l_ring == 14,
+                        "tetradecon",
+                        select(
+                            l_ring == 16,
+                            "hexadecon",
+                            select(
+                                l_ring == 18,
+                                "octadecon",
+                                select(l_ring == 20, "icosigon", "docosigon"),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+dec m2_elements_p1_p3() -> [M2ElementSpec]:
+    [
+        M2ElementSpec(1, "H", "Hydrogen", 1, 1, "minimal_baseline", "Minimal S1 shell baseline; Lyman 2->1 delta P^D_hat = 3/4", "1s1"),
+        M2ElementSpec(2, "He", "Helium", 4, 1, "closed_alpha_core", "Closed Duad-paired alpha core (2,2,2); null chiral propagation", "1s2"),
+        M2ElementSpec(3, "Li", "Lithium", 7, 2, "alkali_open_seat", "Outer 1:2 carrier on open E2 seat above K closure", "[He] 2s1"),
+        M2ElementSpec(4, "Be", "Beryllium", 9, 2, "odd_34_beat", "Active core-shell beat from unpaired 3:4 hinge (n_34=5)", "[He] 2s2"),
+        M2ElementSpec(5, "B", "Boron", 11, 2, "hexon_entry", "First C6 hexon sub-enclosure entry; asymmetric Q4 incidence", "[He] 2s2 2p1"),
+        M2ElementSpec(6, "C", "Carbon", 12, 2, "tri_alpha_closure", "Tri-alpha 3x(2,2,2) core closure; filled Coord-0 C6 spine", "[He] 2s2 2p2"),
+        M2ElementSpec(7, "N", "Nitrogen", 14, 2, "odd_odd_half_hexon", "Odd-odd (1,1,1) parity; 3-channel C6 half-occupancy", "[He] 2s2 2p3"),
+        M2ElementSpec(8, "O", "Oxygen", 16, 2, "tetra_alpha_core", "Tetra-alpha 4x(2,2,2) balanced core; paired n_34=8", "[He] 2s2 2p4"),
+        M2ElementSpec(9, "F", "Fluorine", 19, 2, "single_hole_hexon", "Single open seat in L-tier C6 sub-enclosure", "[He] 2s2 2p5"),
+        M2ElementSpec(10, "Ne", "Neon", 20, 2, "l_tier_closure", "Complete L-tier (E2+C6=8) closure; zero valence handoff", "[He] 2s2 2p6"),
+        M2ElementSpec(11, "Na", "Sodium", 23, 3, "alkali_open_seat", "Single outer 1:2 return above closed L-tier", "[Ne] 3s1"),
+        M2ElementSpec(12, "Mg", "Magnesium", 24, 3, "hexa_alpha_core", "Hexa-alpha 6x(2,2,2) core; paired E2 outer sub-seat", "[Ne] 3s2"),
+        M2ElementSpec(13, "Al", "Aluminium", 27, 3, "hexon_entry", "Period-3 C6 sub-enclosure entry; boundary impedance step", "[Ne] 3s2 3p1"),
+        M2ElementSpec(14, "Si", "Silicon", 28, 3, "hepta_alpha_spine", "Hepta-alpha 7x(2,2,2) core; filled Coord-0 C8 octon spine", "[Ne] 3s2 3p2"),
+        M2ElementSpec(15, "P", "Phosphorus", 31, 3, "half_hexon_balance", "3-channel C6 directional balance on Coord-0 C10 entry", "[Ne] 3s2 3p3"),
+        M2ElementSpec(16, "S", "Sulfur", 32, 3, "octa_alpha_core", "Octa-alpha 8x(2,2,2) core; paired n_34=16 standing load", "[Ne] 3s2 3p4"),
+        M2ElementSpec(17, "Cl", "Chlorine", 35, 3, "single_hole_hexon", "Single open seat in Period-3 C6 sub-enclosure", "[Ne] 3s2 3p5"),
+        M2ElementSpec(18, "Ar", "Argon", 40, 3, "p3_noble_gate", "Period-3 (E2+C6) boundary gate closure; excess n_34-n_33=4", "[Ne] 3s2 3p6"),
+    ]
+
+dec m2_elements_p4_p5() -> [M2ElementSpec]:
+    [
+        M2ElementSpec(19, "K", "Potassium", 39, 4, "alkali_open_seat", "Period-4 E2 outer 1:2 carrier; expanded radial window", "[Ar] 4s1"),
+        M2ElementSpec(20, "Ca", "Calcium", 40, 4, "deca_alpha_anchor", "Deca-alpha 10x(2,2,2) symmetric core (Z=20, N=20)", "[Ar] 4s2 | magic Z=20,N=20"),
+        M2ElementSpec(21, "Sc", "Scandium", 45, 4, "decon_entry", "Initiates C10 decon inner-tier reflection ladder", "[Ar] 3d1 4s2"),
+        M2ElementSpec(22, "Ti", "Titanium", 48, 4, "period_rung", "Dual-seat C10 inner support; paired n_34=26", "[Ar] 3d2 4s2"),
+        M2ElementSpec(23, "V", "Vanadium", 51, 4, "period_rung", "3-seat C10 inner support; odd-Z paired-N core", "[Ar] 3d3 4s2"),
+        M2ElementSpec(24, "Cr", "Chromium", 52, 4, "decon_half_bypass", "Filled Coord-0 C10 spine (Gamma_5=24); half-decon bypass", "[Ar] 3d5 4s1"),
+        M2ElementSpec(25, "Mn", "Manganese", 55, 4, "period_rung", "5-seat C10 isotropic inner support; paired n_34=30", "[Ar] 3d5 4s2"),
+        M2ElementSpec(26, "Fe", "Iron", 56, 4, "nuclear_peak_binding_ref", "Nuclear contact-equilibrium reference (X_shedding=0, N-Z=4)", "[Ar] 3d6 4s2 | peak binding ref"),
+        M2ElementSpec(27, "Co", "Cobalt", 59, 4, "period_rung", "7-seat C10 inner current; unpaired 3:3/1:2 channels", "[Ar] 3d7 4s2"),
+        M2ElementSpec(28, "Ni", "Nickel", 58, 4, "closed_proton_subcore", "Tightly bound Z=28 core; N-Z=2 minimal excess", "[Ar] 3d8 4s2 | magic Z=28"),
+        M2ElementSpec(29, "Cu", "Copper", 63, 4, "closed_decon_bypass", "Full C10 inner decon with single open E2 conduction seat", "[Ar] 3d10 4s1"),
+        M2ElementSpec(30, "Zn", "Zinc", 64, 4, "decon_subclosure", "Closed C10 + E2 sub-tier; paired (0,0,0) parity", "[Ar] 3d10 4s2"),
+        M2ElementSpec(31, "Ga", "Gallium", 69, 4, "hexon_entry", "Re-opens Period-4 outer C6 boundary channel", "[Ar] 3d10 4s2 4p1"),
+        M2ElementSpec(32, "Ge", "Germanium", 74, 4, "period_rung", "4-valence tetrahedral lattice contact balance", "[Ar] 3d10 4s2 4p2"),
+        M2ElementSpec(33, "As", "Arsenic", 75, 4, "period_rung", "Half-filled outer C6 3-channel contact impedance", "[Ar] 3d10 4s2 4p3"),
+        M2ElementSpec(34, "Se", "Selenium", 80, 4, "period_rung", "Paired outer C6 chain-forming interface", "[Ar] 3d10 4s2 4p4"),
+        M2ElementSpec(35, "Br", "Bromine", 79, 4, "single_hole_hexon", "Single outer C6 vacancy; high boundary receptivity", "[Ar] 3d10 4s2 4p5"),
+        M2ElementSpec(36, "Kr", "Krypton", 84, 4, "p4_noble_gate", "Filled Coord-0 C12 spine (Gamma_6=36) & Period-4 gate closure", "[Ar] 3d10 4s2 4p6"),
+        M2ElementSpec(37, "Rb", "Rubidium", 85, 5, "alkali_open_seat", "Period-5 E2 outer 1:2 carrier above Gamma_6=36", "[Kr] 5s1"),
+        M2ElementSpec(38, "Sr", "Strontium", 88, 5, "closed_neutron_core", "Paired E2 outer shell on N=50 Tetratrion core", "[Kr] 5s2 | magic N=50"),
+        M2ElementSpec(39, "Y", "Yttrium", 89, 5, "decon_entry", "Initiates Period-5 C10 decon ladder on N=50 core", "[Kr] 4d1 5s2 | magic N=50"),
+        M2ElementSpec(40, "Zr", "Zirconium", 90, 5, "closed_neutron_core", "Paired (0,0,0) refractory core at N=50", "[Kr] 4d2 5s2 | magic N=50"),
+        M2ElementSpec(41, "Nb", "Niobium", 93, 5, "period_rung", "Cooperative C10-E2 boundary conduction seating", "[Kr] 4d4 5s1"),
+        M2ElementSpec(42, "Mo", "Molybdenum", 98, 5, "period_rung", "Half-seated C10 + E2 high-cohesion core", "[Kr] 4d5 5s1"),
+        M2ElementSpec(43, "Tc", "Technetium", 98, 5, "no_stable_ground_closure", "Odd-odd (1,1,1) unresolvable hinge mismatch; continuous shedding", "[Kr] 4d5 5s2 | no stable isotope"),
+        M2ElementSpec(44, "Ru", "Ruthenium", 102, 5, "period_rung", "Multi-seat C10 catalytic boundary interface", "[Kr] 4d7 5s1"),
+        M2ElementSpec(45, "Rh", "Rhodium", 103, 5, "period_rung", "High-density C10 boundary return channel", "[Kr] 4d8 5s1"),
+        M2ElementSpec(46, "Pd", "Palladium", 106, 5, "closed_decon_drawn", "Fully drawn inner C10 decon closure with empty outer E2", "[Kr] 4d10"),
+        M2ElementSpec(47, "Ag", "Silver", 107, 5, "closed_decon_bypass", "Closed C10 decon + single free 1:2 conduction seat", "[Kr] 4d10 5s1"),
+        M2ElementSpec(48, "Cd", "Cadmium", 114, 5, "decon_subclosure", "Closed Period-5 C10 + E2 sub-tier; paired (0,0,0)", "[Kr] 4d10 5s2"),
+        M2ElementSpec(49, "In", "Indium", 115, 5, "hexon_entry", "Period-5 outer C6 boundary entry", "[Kr] 4d10 5s2 5p1"),
+        M2ElementSpec(50, "Sn", "Tin", 120, 5, "magic_z50_proton_shell", "Filled Coord-0 C14 spine (Gamma_7=50); maximal stable closure family", "[Kr] 4d10 5s2 5p2 | magic Z=50"),
+        M2ElementSpec(51, "Sb", "Antimony", 121, 5, "period_rung", "Half-filled outer C6 directional contact bridge", "[Kr] 4d10 5s2 5p3"),
+        M2ElementSpec(52, "Te", "Tellurium", 130, 5, "period_rung", "Paired outer C6 chalcogenide interface (N-Z=26)", "[Kr] 4d10 5s2 5p4"),
+        M2ElementSpec(53, "I", "Iodine", 127, 5, "single_hole_hexon", "Single outer C6 vacancy; large polarizable boundary", "[Kr] 4d10 5s2 5p5"),
+        M2ElementSpec(54, "Xe", "Xenon", 132, 5, "p5_noble_gate", "Period-5 gate closure (Z=54) on Coord-0 C16 (4/16)", "[Kr] 4d10 5s2 5p6"),
+    ]
+
+dec m2_elements_p6() -> [M2ElementSpec]:
+    [
+        M2ElementSpec(55, "Cs", "Caesium", 133, 6, "primary_metrological_anchor", "Ground hyperfine (1,0,1) nuclear-lepton beat binds SI clock anchor", "[Xe] 6s1 | BIPM Cs-133 anchor"),
+        M2ElementSpec(56, "Ba", "Barium", 138, 6, "closed_neutron_core", "Paired E2 shell on N=82 Tetratrion core", "[Xe] 6s2 | magic N=82"),
+        M2ElementSpec(57, "La", "Lanthanum", 139, 6, "tetradec_entry", "Initiates C14 inner-fold series on N=82 core", "[Xe] 5d1 6s2 | magic N=82"),
+        M2ElementSpec(58, "Ce", "Cerium", 140, 6, "closed_neutron_core", "Multi-tier C14/C10 seating on paired N=82 core", "[Xe] 4f1 5d1 6s2 | magic N=82"),
+        M2ElementSpec(59, "Pr", "Praseodymium", 141, 6, "closed_neutron_core", "3-seat C14 inner fold on N=82 backbone", "[Xe] 4f3 6s2 | magic N=82"),
+        M2ElementSpec(60, "Nd", "Neodymium", 142, 6, "closed_neutron_core", "4-seat C14 polarized inner array on N=82 core", "[Xe] 4f4 6s2 | magic N=82"),
+        M2ElementSpec(61, "Pm", "Promethium", 145, 6, "no_stable_isotope_fold", "Unfavorable inner-fold core packing; mandatory beta-shedding", "[Xe] 4f5 6s2 | no stable isotope"),
+        M2ElementSpec(62, "Sm", "Samarium", 152, 6, "period_rung", "6-seat C14 multi-channel chiral seating", "[Xe] 4f6 6s2"),
+        M2ElementSpec(63, "Eu", "Europium", 153, 6, "half_tetradec_fold", "Half-filled 7-seat C14 inner fold + closed E2", "[Xe] 4f7 6s2"),
+        M2ElementSpec(64, "Gd", "Gadolinium", 158, 6, "half_tetradec_fold", "7-seat C14 + 1-seat C10 multi-tier alignment", "[Xe] 4f7 5d1 6s2"),
+        M2ElementSpec(65, "Tb", "Terbium", 159, 6, "period_rung", "9-seat C14 inner fold; strong boundary strain coupling", "[Xe] 4f9 6s2"),
+        M2ElementSpec(66, "Dy", "Dysprosium", 164, 6, "coord0_c16_spine", "Filled Coord-0 C16 spine (Gamma_8=66); asymmetric inner field", "[Xe] 4f10 6s2"),
+        M2ElementSpec(67, "Ho", "Holmium", 165, 6, "period_rung", "11-seat C14 high-moment inner fold above Gamma_8=66", "[Xe] 4f11 6s2"),
+        M2ElementSpec(68, "Er", "Erbium", 166, 6, "period_rung", "12-seat C14 resonant duad window (2/18 on Coord-0 C18)", "[Xe] 4f12 6s2 | 1.5 um telecom"),
+        M2ElementSpec(69, "Tm", "Thulium", 169, 6, "period_rung", "Single vacancy in 14-seat C14 inner manifold", "[Xe] 4f13 6s2"),
+        M2ElementSpec(70, "Yb", "Ytterbium", 174, 6, "isotope_benchmark_anchor", "RC-052 FRG clock shell (s=4/18, sigma=1/35, zero odd-3:4 beat)", "[Xe] 4f14 6s2 | Yb-174/176 ref"),
+        M2ElementSpec(71, "Lu", "Lutetium", 175, 6, "tetradec_complete", "Completed 14-seat C14 fold; resumes Period-6 C10 decon", "[Xe] 4f14 5d1 6s2"),
+        M2ElementSpec(72, "Hf", "Hafnium", 180, 6, "period_rung", "Rigid 2-seat C10 post-fold core; high 3:4 capture cross-section", "[Xe] 4f14 5d2 6s2"),
+        M2ElementSpec(73, "Ta", "Tantalum", 181, 6, "period_rung", "3-seat C10 refractory boundary core", "[Xe] 4f14 5d3 6s2"),
+        M2ElementSpec(74, "W", "Tungsten", 184, 6, "period_rung", "Peak inter-boundary cohesive lock on C10 ladder", "[Xe] 4f14 5d4 6s2"),
+        M2ElementSpec(75, "Re", "Rhenium", 187, 6, "period_rung", "Balanced 5-seat C10 half-decon core", "[Xe] 4f14 5d5 6s2"),
+        M2ElementSpec(76, "Os", "Osmium", 192, 6, "period_rung", "Maximal mass-density boundary packing (s=10/18 on C18)", "[Xe] 4f14 5d6 6s2"),
+        M2ElementSpec(77, "Ir", "Iridium", 193, 6, "period_rung", "High-impedance boundary closure resistance", "[Xe] 4f14 5d7 6s2"),
+        M2ElementSpec(78, "Pt", "Platinum", 195, 6, "odd_34_beat", "Active odd-n_34 (117) core-shell beat; catalytic interface", "[Xe] 4f14 5d9 6s1"),
+        M2ElementSpec(79, "Au", "Gold", 197, 6, "closed_decon_bypass", "Closed C10 decon + contracted outer E2 single channel", "[Xe] 4f14 5d10 6s1 | rel. contraction"),
+        M2ElementSpec(80, "Hg", "Mercury", 202, 6, "decon_subclosure", "Closed C10 + E2 sub-tier; weak inter-atomic contact", "[Xe] 4f14 5d10 6s2"),
+        M2ElementSpec(81, "Tl", "Thallium", 205, 6, "hexon_entry", "Period-6 outer C6 entry (s=15/18 on Coord-0 C18)", "[Xe] 4f14 5d10 6s2 6p1"),
+        M2ElementSpec(82, "Pb", "Lead", 208, 6, "doubly_magic_super_anchor", "RC-052 doubly-paired FRG sink (s=16/18, delta_close=-132, X=0)", "[Xe] 4f14 5d10 6s2 6p2 | magic Z=82,N=126"),
+        M2ElementSpec(83, "Bi", "Bismuth", 209, 6, "stability_edge", "Quasi-stable N=126 boundary edge (s=17/18, 1 open C18 gate)", "[Xe] 4f14 5d10 6s2 6p3"),
+        M2ElementSpec(84, "Po", "Polonium", 210, 6, "alpha_ceiling_anchor", "RC-052 Gamma_9=84 C18 ceiling saturation (X_shed=342, Expose_top)", "[Xe] 4f14 5d10 6s2 6p4 | alpha balance"),
+        M2ElementSpec(85, "At", "Astatine", 210, 6, "odd_odd_instability", "Odd-odd (1,1,1) parity entering Coord-0 C20 (1/20)", "[Xe] 4f14 5d10 6s2 6p5"),
+        M2ElementSpec(86, "Rn", "Radon", 222, 6, "p6_noble_gate", "Period-6 gate closure (Z=86); uncontained alpha-shedding core", "[Xe] 4f14 5d10 6s2 6p6"),
+    ]
+
+dec m2_elements_p7() -> [M2ElementSpec]:
+    [
+        M2ElementSpec(87, "Fr", "Francium", 223, 7, "alkali_open_seat", "Period-7 E2 outer 1:2 seat; high excess-3:4 burden", "[Rn] 7s1"),
+        M2ElementSpec(88, "Ra", "Radium", 226, 7, "period_rung", "Paired E2 alkaline-earth alpha-shedding core", "[Rn] 7s2"),
+        M2ElementSpec(89, "Ac", "Actinium", 227, 7, "tetradec_entry", "Initiates Period-7 C14 actinide inner-fold series", "[Rn] 6d1 7s2"),
+        M2ElementSpec(90, "Th", "Thorium", 232, 7, "primordial_actinide", "Long-lived paired (0,0,0) actinide fold (N-Z=52)", "[Rn] 6d2 7s2"),
+        M2ElementSpec(91, "Pa", "Protactinium", 231, 7, "period_rung", "Mixed C14-C10 actinide hinge seating", "[Rn] 5f2 6d1 7s2"),
+        M2ElementSpec(92, "U", "Uranium", 238, 7, "primordial_actinide", "Primordial alpha parent (92,146,92); fissile companion at N=143", "[Rn] 5f3 6d1 7s2"),
+        M2ElementSpec(93, "Np", "Neptunium", 237, 7, "period_rung", "Transuranic 5-seat C14/C10 core", "[Rn] 5f4 6d1 7s2"),
+        M2ElementSpec(94, "Pu", "Plutonium", 244, 7, "actinide_anchor", "Heavy actinide (94,150,94); high alpha-shedding load", "[Rn] 5f6 7s2"),
+        M2ElementSpec(95, "Am", "Americium", 243, 7, "half_tetradec_fold", "Half-filled 7-seat Period-7 C14 fold + closed E2", "[Rn] 5f7 7s2"),
+        M2ElementSpec(96, "Cm", "Curium", 247, 7, "odd_34_beat", "Active odd-n_34 (151) beat on high-burden actinide core", "[Rn] 5f7 6d1 7s2"),
+        M2ElementSpec(97, "Bk", "Berkelium", 247, 7, "period_rung", "9-seat Period-7 C14 fold; paired n_34=150", "[Rn] 5f9 7s2"),
+        M2ElementSpec(98, "Cf", "Californium", 251, 7, "spontaneous_fission_split", "Odd-n_34 (153) core; multi-fragment sheddic fission channel", "[Rn] 5f10 7s2"),
+        M2ElementSpec(99, "Es", "Einsteinium", 252, 7, "odd_odd_instability", "Odd-odd (1,1,1) high-order actinide fold (n_34=153)", "[Rn] 5f11 7s2"),
+        M2ElementSpec(100, "Fm", "Fermium", 257, 7, "neutron_capture_limit", "Terminal 3:4-capture synthesis rung (n_34=157)", "[Rn] 5f12 7s2"),
+        M2ElementSpec(101, "Md", "Mendelevium", 258, 7, "odd_odd_instability", "Odd-odd (1,1,1) single-atom synthesis regime", "[Rn] 5f13 7s2"),
+        M2ElementSpec(102, "No", "Nobelium", 259, 7, "tetradec_complete", "Complete 14-seat Period-7 C14 actinide sub-closure", "[Rn] 5f14 7s2"),
+        M2ElementSpec(103, "Lr", "Lawrencium", 266, 7, "odd_odd_instability", "Final actinide rung (19/20 on Coord-0 C20); odd-odd (1,1,1)", "[Rn] 5f14 7s2 7p1"),
+        M2ElementSpec(104, "Rf", "Rutherfordium", 267, 7, "coord0_c20_ceiling", "Gamma_10=104 C20 ceiling saturation (20/20, X_shed=390); starts C10", "[Rn] 5f14 6d2 7s2"),
+        M2ElementSpec(105, "Db", "Dubnium", 268, 7, "odd_odd_instability", "Enters Coord-0 C22 (1/22); odd-odd (1,1,1) fission-barrier rung", "[Rn] 5f14 6d3 7s2"),
+        M2ElementSpec(106, "Sg", "Seaborgium", 269, 7, "odd_34_beat", "4-seat Period-7 C10 core; odd n_34=163", "[Rn] 5f14 6d4 7s2 | deformed N=162"),
+        M2ElementSpec(107, "Bh", "Bohrium", 270, 7, "odd_odd_instability", "Odd-odd (1,1,1) rapid alpha-shedding chain", "[Rn] 5f14 6d5 7s2"),
+        M2ElementSpec(108, "Hs", "Hassium", 277, 7, "odd_34_beat", "Deformed superheavy core; odd n_34=169", "[Rn] 5f14 6d6 7s2"),
+        M2ElementSpec(109, "Mt", "Meitnerium", 278, 7, "odd_odd_instability", "Odd-odd (1,1,1) short-window transactinide", "[Rn] 5f14 6d7 7s2"),
+        M2ElementSpec(110, "Ds", "Darmstadtium", 281, 7, "odd_34_beat", "8-seat Period-7 C10 homologue; odd n_34=171", "[Rn] 5f14 6d8 7s2"),
+        M2ElementSpec(111, "Rg", "Roentgenium", 282, 7, "odd_odd_instability", "Odd-odd (1,1,1) heavy Group-11 boundary", "[Rn] 5f14 6d9 7s2"),
+        M2ElementSpec(112, "Cn", "Copernicium", 285, 7, "decon_subclosure", "Closed Period-7 C10 + E2 sub-tier; volatile boundary", "[Rn] 5f14 6d10 7s2"),
+        M2ElementSpec(113, "Nh", "Nihonium", 286, 7, "hexon_entry", "Initiates terminal Q-tier C6 hexon (s=9/22 on Coord-0 C22)", "[Rn] 5f14 6d10 7s2 7p1"),
+        M2ElementSpec(114, "Fl", "Flerovium", 289, 7, "island_of_stability_anchor", "Superheavy Z=114 anchor (114,175,114); companion target (114,184,114)", "[Rn] 5f14 6d10 7s2 7p2 | target N=184"),
+        M2ElementSpec(115, "Mc", "Moscovium", 290, 7, "odd_odd_instability", "Odd-odd (1,1,1) half-filled Q-tier C6 rung", "[Rn] 5f14 6d10 7s2 7p3"),
+        M2ElementSpec(116, "Lv", "Livermorium", 293, 7, "odd_34_beat", "Paired-Z odd-N (0,1,0) heavy chalcogen rung", "[Rn] 5f14 6d10 7s2 7p4"),
+        M2ElementSpec(117, "Ts", "Tennessine", 294, 7, "odd_odd_instability", "Single Q-tier C6 hole; odd-odd (1,1,1) parity", "[Rn] 5f14 6d10 7s2 7p5 | spin-orbit split"),
+        M2ElementSpec(118, "Og", "Oganesson", 294, 7, "terminal_table_closure", "Terminal Z=118 Q-tier closure (s=14/22 on Coord-0 C22); paired (0,0,0)", "[Rn] 5f14 6d10 7s2 7p6 | Dirac-Fock smearing"),
+    ]
+
+dec m2_elements_1_118() -> [M2ElementSpec]:
+    concat(concat(m2_elements_p1_p3(), m2_elements_p4_p5()), concat(m2_elements_p6(), m2_elements_p7()))
+
+dec m2_companion_specs() -> [M2CompanionSpec]:
+    [
+        M2CompanionSpec("H-2", 1, "H", "Deuterium", 2, 1, "executed_binary_fuse_companion", "RC-049/RC-050 binary-fuse core (1,1,1), RD_core=99, odd n_34=1", "AME2020_AND_WINELAND1972_SHARED_H_REF"),
+        M2CompanionSpec("H-3", 1, "H", "Tritium", 3, 1, "executed_beta_parent_companion", "RC-049/RC-050 conditional-chain core (1,2,1), even n_34=2, beta- parent", "AME2020_AND_KRAMIDA2010_RESCALED"),
+        M2CompanionSpec("Ni-62", 28, "Ni", "Nickel-62", 62, 28, "nuclear_binding_companion", "Paired (0,0,0) Z=28 core with N=34; companion to Fe-56 contact reference", "AME2020_PEAK_KEV_PER_A"),
+        M2CompanionSpec("Yb-171", 70, "Yb", "Ytterbium-171", 171, 70, "executed_frg_hyperfine_companion", "RC-052 odd-n_34 (101) clock companion; hyperfine contrast 1233/327040", "AME2020_NUBASE2020_AND_HOLD_CLOCK_HZ"),
+        M2CompanionSpec("Yb-176", 70, "Yb", "Ytterbium-176", 176, 70, "isotope_shift_benchmark_companion", "Paired (0,0,0) n_34=106 benchmark partner to Yb-174 (zero odd-3:4 beat)", "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION"),
+        M2CompanionSpec("Pb-206", 82, "Pb", "Lead-206", 206, 82, "alpha_daughter_companion", "Radiogenic alpha-decay daughter of Po-210: (84,126,84)-(2,2,0)-(0,0,2)", "AME2020_NUBASE2020_VERIFIED"),
+        M2CompanionSpec("Pb-207", 82, "Pb", "Lead-207", 207, 82, "executed_frg_hyperfine_companion", "RC-052 odd-n_34 (125) companion to Pb-208; hyperfine contrast 3699/383104", "AME2020_NUBASE2020_VERIFIED"),
+        M2CompanionSpec("Po-209", 84, "Po", "Polonium-209", 209, 84, "longest_lived_companion", "Odd-n_34 (125) longest-lived Polonium nuclide at Gamma_9=84 C18 ceiling", "AME2020_NUBASE2020_VERIFIED"),
+        M2CompanionSpec("U-235", 92, "U", "Uranium-235", 235, 92, "fissile_odd_34_companion", "Odd-n_34 (143) fissile actinide companion to primordial U-238 (92,146,92)", "AME2020_NUBASE2020_VERIFIED"),
+        M2CompanionSpec("Fl-298", 114, "Fl", "Flerovium-298", 298, 114, "predicted_spherical_target", "Predicted Island-of-Stability target (114,184,114); paired (0,0,0), N-Z=70", "HOLD_NOT_IN_AME2020_OR_NUBASE2020"),
+    ]
+
+dec m2_reaction_specs() -> [M2ReactionSpec]:
+    [
+        M2ReactionSpec(
+            "R01_tetratrion_beta_decay",
+            "3:4 -> 3:3 + 1:2 + E2^0",
+            [M2ReactionTerm(1, "n_34", 0, 1, 0)],
+            [M2ReactionTerm(1, "H-1", 1, 0, 1)],
+            1,
+            "E2^0 (open_duon: dPi=34, dRD=67, 31/50 exo)",
+            "RC-050 weak hinge conversion conserving B=1 and net charge 0",
+        ),
+        M2ReactionSpec(
+            "R02_tritium_beta_decay",
+            "H-3 -> He-3 + E2^0",
+            [M2ReactionTerm(1, "H-3", 1, 2, 1)],
+            [M2ReactionTerm(1, "He-3", 2, 1, 2)],
+            1,
+            "E2^0 (open_duon: dPi=34, dRD=67)",
+            "Bound 3-baryon weak transmutation conserving B=3 and n_33=n_12",
+        ),
+        M2ReactionSpec(
+            "R03_carbon12_tri_alpha",
+            "3 He-4 -> C-12",
+            [M2ReactionTerm(3, "He-4", 2, 2, 2)],
+            [M2ReactionTerm(1, "C-12", 6, 6, 6)],
+            0,
+            "E2^+- (seated_duad gamma)",
+            "Exact tri-alpha carrier closure onto Coord-0 C6 spine",
+        ),
+        M2ReactionSpec(
+            "R04_oxygen16_tetra_alpha",
+            "C-12 + He-4 -> O-16",
+            [M2ReactionTerm(1, "C-12", 6, 6, 6), M2ReactionTerm(1, "He-4", 2, 2, 2)],
+            [M2ReactionTerm(1, "O-16", 8, 8, 8)],
+            0,
+            "E2^+- (seated_duad gamma)",
+            "Exact tetra-alpha carrier closure onto paired C8 octon rung",
+        ),
+        M2ReactionSpec(
+            "R05_calcium40_deca_alpha",
+            "10 He-4 -> Ca-40",
+            [M2ReactionTerm(10, "He-4", 2, 2, 2)],
+            [M2ReactionTerm(1, "Ca-40", 20, 20, 20)],
+            0,
+            "E2^+- (seated_duad gamma)",
+            "Symmetric 10-alpha closure (Z=N=20)",
+        ),
+        M2ReactionSpec(
+            "R06_po210_alpha_emission",
+            "Po-210 -> Pb-206 + alpha^2+ + 2(1:2)",
+            [M2ReactionTerm(1, "Po-210", 84, 126, 84)],
+            [M2ReactionTerm(1, "Pb-206", 82, 124, 82), M2ReactionTerm(1, "alpha^2+", 2, 2, 0), M2ReactionTerm(2, "1:2_lepton", 0, 0, 1)],
+            0,
+            "C18 -> C18 + alpha + 2x(1:2) re-seating",
+            "Gamma_9=84 C18 ceiling saturation relief into FRG-stabilized Pb-206",
+        ),
+        M2ReactionSpec(
+            "R07_u238_to_pb206_chain",
+            "U-238 -> Pb-206 + 8 He-4 (via 6 beta-)",
+            [M2ReactionTerm(1, "U-238", 92, 146, 92)],
+            [M2ReactionTerm(1, "Pb-206", 82, 124, 82), M2ReactionTerm(8, "He-4", 2, 2, 2)],
+            6,
+            "8x alpha + 6x(3:4->3:3+1:2+E2^0)",
+            "Complete primordial radium-series sink into Pb-206 (B=238 conserved)",
+        ),
+        M2ReactionSpec(
+            "R08_og294_terminal_alpha",
+            "Og-294 -> Lv-290 + alpha^2+ + 2(1:2)",
+            [M2ReactionTerm(1, "Og-294", 118, 176, 118)],
+            [M2ReactionTerm(1, "Lv-290", 116, 174, 116), M2ReactionTerm(1, "alpha^2+", 2, 2, 0), M2ReactionTerm(2, "1:2_lepton", 0, 0, 1)],
+            0,
+            "C22 outer alpha shedding",
+            "Terminal Z=118 table-closure alpha balance",
+        ),
+    ]
+
+dec m2_heavy23_specs() -> [M2HeavyIsoSpec]:
+    [
+        M2HeavyIsoSpec("Xe_132", 54, 132, 54, 78, 54, "rc052_canonical"),
+        M2HeavyIsoSpec("Yb_171", 70, 171, 70, 101, 70, "rc052_canonical"),
+        M2HeavyIsoSpec("Yb_174", 70, 174, 70, 104, 70, "rc052_canonical"),
+        M2HeavyIsoSpec("Yb_176", 70, 176, 70, 106, 70, "rc052_canonical"),
+        M2HeavyIsoSpec("Au_197", 79, 197, 79, 118, 79, "c18_odd_seat_extension"),
+        M2HeavyIsoSpec("Hg_199", 80, 199, 80, 119, 80, "c18_hyperfine_extension"),
+        M2HeavyIsoSpec("Hg_202", 80, 202, 80, 122, 80, "c18_paired_extension"),
+        M2HeavyIsoSpec("Pb_206", 82, 206, 82, 124, 82, "rc052_canonical"),
+        M2HeavyIsoSpec("Pb_207", 82, 207, 82, 125, 82, "rc052_canonical"),
+        M2HeavyIsoSpec("Pb_208", 82, 208, 82, 126, 82, "rc052_canonical"),
+        M2HeavyIsoSpec("Bi_209", 83, 209, 83, 126, 83, "c18_open_gate_alpha_contrast"),
+        M2HeavyIsoSpec("Po_210", 84, 210, 84, 126, 84, "rc052_canonical"),
+        M2HeavyIsoSpec("Rn_222", 86, 222, 86, 136, 86, "c20_actinide_chain"),
+        M2HeavyIsoSpec("Ra_226", 88, 226, 88, 138, 88, "c20_actinide_chain"),
+        M2HeavyIsoSpec("Th_232", 90, 232, 90, 142, 90, "c20_actinide_chain"),
+        M2HeavyIsoSpec("U_235", 92, 235, 92, 143, 92, "c20_actinide_chain"),
+        M2HeavyIsoSpec("U_238", 92, 238, 92, 146, 92, "c20_actinide_chain"),
+        M2HeavyIsoSpec("Pu_239", 94, 239, 94, 145, 94, "c20_hinge_seat"),
+        M2HeavyIsoSpec("Rf_267", 104, 267, 104, 163, 104, "c20_ceiling_endpoint"),
+        M2HeavyIsoSpec("Fl_286", 114, 286, 114, 172, 114, "c22_superheavy_chain"),
+        M2HeavyIsoSpec("Lv_290", 116, 290, 116, 174, 116, "c22_superheavy_chain"),
+        M2HeavyIsoSpec("Og_294", 118, 294, 118, 176, 118, "c22_superheavy_chain"),
+        M2HeavyIsoSpec("Pb_231_overload_control", 82, 231, 82, 149, 82, "diagnostic_open_valence_overload_control"),
+    ]
+
+dec m2_heavy_alpha_chains() -> [M2AlphaChainSpec]:
+    [
+        M2AlphaChainSpec("Po210_to_Pb206", "Po_210", 84, 210, "Pb_206", 82, 206),
+        M2AlphaChainSpec("Ra226_to_Rn222", "Ra_226", 88, 226, "Rn_222", 86, 222),
+        M2AlphaChainSpec("Pu239_to_U235", "Pu_239", 94, 239, "U_235", 92, 235),
+        M2AlphaChainSpec("Og294_to_Lv290", "Og_294", 118, 294, "Lv_290", 116, 290),
+        M2AlphaChainSpec("Lv290_to_Fl286", "Lv_290", 116, 290, "Fl_286", 114, 286),
+    ]
+
+dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
+    [
+        M2FixtureRegistryRow(
+            "M1-PRIM-01",
+            "D0",
+            "Clauses 1:2, 3:1, 3:2, 3:3, 3:4",
+            "Pi(p:q)=q^p+q, RD^(1)=2Pi+1, C_6 drop 42-36=6, chiral beats & (19/50,31/50) split",
+            "primitives_support_table.csv + manual2/dec/01_matter1_primitives_and_parity.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-SHELL-02",
+            "D0",
+            "Coord-0 C_6..C_22 & Choice M1-Shell K..Q",
+            "Gamma_m=m(m+1)-6 (6..126, 8 open C_22) & sum 2(2l+1)=2n^2, active K..Q sum 118",
+            "coord0_enclosure_ladder.csv + manual2/dec/02_shell_tiers_and_coord0_seating.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-ROSTER-118",
+            "D0",
+            "Primary anchors Z=1..118 (Po-210, Fl-289) & 10 companions",
+            "(n_33,n_34,n_12), 92/26 parity, Coord-0 seat, X_shed>0 at {14,24,36,50,66,84,104}",
+            "elements_1_118_primary_ledger.csv + manual2-engine",
+        ),
+        M2FixtureRegistryRow(
+            "M1-RXN-BAL-03",
+            "D0",
+            "8 carrier reactions & 5 heavy alpha-decay chains",
+            "Exact (n_33,n_34,n_12), k_beta*(+1,-1,+1), E2^0(dPi=34,dRD=67) & (2,2,0)+(0,0,2) balance",
+            "nuclear_reaction_balances.csv + manual2/dec/03_elements_1_118_balance_and_reactions.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-FRG-QEXT-04",
+            "D0/Q_ext",
+            "14 FRG showcase shells & 118+10 Q_ext joins",
+            "RG8 T^x-T^0=C^x, RC-052 parity, post-freeze AME2020/NUBASE2020/BIPM 6-tuple join",
+            "frg_heavy_and_superheavy_shells.csv + manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-COUPLED-05",
+            "D0",
+            "Light H/D/T & heavy Xe/Pb/Po coupled pilots + Sec. 11 bridge",
+            "16-path H-neutral Cov(J,k_o)=4941/2, Po-210/Pb-206 (250,268) collision, D/H=3/22 & T/H=3/35",
+            "heavy_metals/coupled_heavy.json + manual2/dec/05_coupled_pilots_and_countermodel.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-HEAVY-COV-06",
+            "D0/O0",
+            "23-row Sec. 13 heavy FRG & 12x12 AME2020 covariance",
+            "Op=1 on 23 rows, U=12721 collision, REOS s/(L(L+2)), 3084-edge replay, PSD rank 12 (8/4 gate)",
+            "heavy_metals/mass_covariance.json + manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-HOLD-CHAIN",
+            "HOLD",
+            "Full 3D nuclear multi-baryon tree topology",
+            "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS (1 <= h_core <= A-1 bounds; nc01..nc05 fail-closed)",
+            "matter1_engine_report.json + manual2-engine",
+        ),
+        M2FixtureRegistryRow(
+            "M1-HOLD-CLOCK",
+            "HOLD",
+            "Unbound lambda_Y optical/hyperfine/survival maps",
+            "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION (8 heavy Q_ext records & -509.98 MHz residual null)",
+            "heavy_metals/qext_observations.json + qext_precision_records.csv",
+        ),
+    ]
+
+dec m2_ori_h1_3r() -> [num]:
+    "++--++"
+
+dec m2_ori_h2_3r() -> [num]:
+    "++-+-+--+"
+
+dec m2_ori_h3_3r() -> [num]:
+    "++--+---++++"
+
+dec m2_ori_xe132_bare_1r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++"
+
+dec m2_ori_xe132_neut_1r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++++++--+++-+-----++-+---+-++++--+-+-++-+++--+++-+-+-+-+"
+
+dec m2_ori_pb206_neut_1r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++++++--+++-+-----++-+---+-++++--+-+-++-+++--+++-+-+-+-++++--+-+----++-++-+-+-+++-----++--++++-----++------+-+---++--+++--+--+-+-+---+----+-+-+-++++++++---+-+"
+
+dec m2_ori_po210_bare_1r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++++++--+++-+-----++-+---+-++++--+-+-++-+++--+++-+-+-+-++++--+-+----++-++-+-+-++"
+
+dec m2_ori_po210_neut_1r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++++++--+++-+-----++-+---+-++++--+-+-++-+++--+++-+-+-+-++++--+-+----++-++-+-+-+++-----++--++++-----++------+-+---++--+++--+--+-+-+---+----+-+-+-++++++++---+-++--+-+"
+
+dec m2_ori_xe132_neut_2r() -> [num]:
+    "---+--++++---+--+-+++++--++--+-----++++--+--+--++---++-+--+-+-+-----+++---+++-+-+-----+++-++-++-+-+-+----+--+---+++-+-+++-+-+-+---++++++--+++-+-----++-+---+-++++--+-+-++-+++--+++-+-+-+-+-+++--+-+----++-++-+-+-+++-----++--++++-----++------+--+---++--+++--+--+-+-+---+----+-+-+-++++++++---+-++--+-+-+--++-++--+--++-++-+----+-+-+---++++-+---+----+--+--+++++-+--+-+--+-+--++-+"

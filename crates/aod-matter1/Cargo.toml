@@ -1,7 +1,0 @@
-[package]
-name = "aod-matter1"
-version = "0.1.0"
-edition = "2021"
-description = "Zero-float, zero-unsafe Stage 4 Rust exact verifier for AOD Manual Volume II (Matter I: Elements 1-118)"
-
-[dependencies]

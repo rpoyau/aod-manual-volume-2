@@ -1,67 +1,26 @@
-use aod::core:
-    int, b8, select
+# Fixture 03: Elements 1..118 Ledger, 8 Carrier Reactions & 5 Heavy Alpha Chains (`manual2/dec/03_elements_1_118_balance_and_reactions.dec`).
 
-struct NuclideTuple:
-    n_33: int
-    n_34: int
-    n_12: int
+use local::calculus:
+    m2_verify_elements_and_companions, m2_verify_reaction_balances, m2_verify_heavy_alpha_chains
 
-dec scale_tuple:
-    (k: int, t: NuclideTuple) -> NuclideTuple:
-        return NuclideTuple((k * t.n_33), (k * t.n_34), (k * t.n_12))
-
-dec add_tuple:
-    (a: NuclideTuple, b: NuclideTuple) -> NuclideTuple:
-        return NuclideTuple((a.n_33 + b.n_33), (a.n_34 + b.n_34), (a.n_12 + b.n_12))
-
-dec apply_beta_minus:
-    (t: NuclideTuple, steps: int) -> NuclideTuple:
-        return NuclideTuple((t.n_33 + steps), (t.n_34 - steps), (t.n_12 + steps))
-
-dec tuple_support_pi:
-    (t: NuclideTuple) -> int:
-        return (((30 * t.n_33) + (68 * t.n_34)) + (4 * t.n_12))
-
-dec verify_reaction_balance:
-    (lhs: NuclideTuple, rhs: NuclideTuple, beta_steps: int) -> (b8, int):
-        let adj = apply_beta_minus(lhs, beta_steps)
-        let exact_match = (((adj.n_33 == rhs.n_33) and (adj.n_34 == rhs.n_34)) and (adj.n_12 == rhs.n_12))
-        let baryon_ok = ((lhs.n_33 + lhs.n_34) == (rhs.n_33 + rhs.n_34))
-        let charge_ok = ((lhs.n_33 - lhs.n_12) == (rhs.n_33 - rhs.n_12))
-        let ok = select(((exact_match and baryon_ok) and charge_ok), b8(1), b8(0))
-        let open_duon_pi = (tuple_support_pi(lhs) - tuple_support_pi(rhs))
-        return (ok, open_duon_pi)
-
-dec main:
-    () -> int:
-        let n_free = NuclideTuple(0, 1, 0)
-        let h1 = NuclideTuple(1, 0, 1)
-        let (ok_r1, dpi_r1) = verify_reaction_balance(n_free, h1, 1)
-        assert ((ok_r1 == b8(1)) and (dpi_r1 == 34))
-        let he4 = NuclideTuple(2, 2, 2)
-        let c12 = NuclideTuple(6, 6, 6)
-        let ca40 = NuclideTuple(20, 20, 20)
-        let (ok_c12, dpi_c12) = verify_reaction_balance(scale_tuple(3, he4), c12, 0)
-        let (ok_ca40, dpi_ca40) = verify_reaction_balance(scale_tuple(10, he4), ca40, 0)
-        assert ((((ok_c12 == b8(1)) and (dpi_c12 == 0)) and (ok_ca40 == b8(1))) and (dpi_ca40 == 0))
-        let po210 = NuclideTuple(84, 126, 84)
-        let pb206 = NuclideTuple(82, 124, 82)
-        let alpha_core = NuclideTuple(2, 2, 0)
-        let two_leptons = NuclideTuple(0, 0, 2)
-        let po_rhs = add_tuple(add_tuple(pb206, alpha_core), two_leptons)
-        let (ok_po, dpi_po) = verify_reaction_balance(po210, po_rhs, 0)
-        assert ((ok_po == b8(1)) and (dpi_po == 0))
-        let u238 = NuclideTuple(92, 146, 92)
-        let u_rhs = add_tuple(pb206, scale_tuple(8, he4))
-        let (ok_u, dpi_u) = verify_reaction_balance(u238, u_rhs, 6)
-        assert ((ok_u == b8(1)) and (dpi_u == 204))
-        let og294 = NuclideTuple(118, 176, 118)
-        let lv290 = NuclideTuple(116, 174, 116)
-        let og_rhs = add_tuple(add_tuple(lv290, alpha_core), two_leptons)
-        let (ok_og, dpi_og) = verify_reaction_balance(og294, og_rhs, 0)
-        assert ((ok_og == b8(1)) and (dpi_og == 0))
-        emit dpi_r1
-        emit dpi_po
-        emit dpi_u
-        emit dpi_og
-        return 0
+dec main() -> ():
+    let roster = m2_verify_elements_and_companions()
+    assert len(roster.elements) == 118 and len(roster.companions) == 10 and len(roster.frg_showcase) == 14
+    assert roster.even_n34_count == 92 and roster.odd_n34_count == 26
+    assert roster.positive_shed_zs == [14, 24, 36, 50, 66, 84, 104]
+    let rxns = m2_verify_reaction_balances()
+    assert len(rxns) == 8
+    assert rxns[0].open_duon_pi == 34 and rxns[0].open_duon_rd == 67
+    assert rxns[5].open_duon_pi == 0
+    assert rxns[6].open_duon_pi == 204 and rxns[6].open_duon_rd == 402
+    assert rxns[7].open_duon_pi == 0
+    let chains = m2_verify_heavy_alpha_chains()
+    assert len(chains) == 5
+    assert chains[0].parent_x_shed == 342 and chains[0].daughter_x_shed == 0
+    emit roster.even_n34_count
+    emit roster.odd_n34_count
+    emit rxns[0].open_duon_pi
+    emit rxns[0].open_duon_rd
+    emit rxns[6].open_duon_pi
+    emit rxns[6].open_duon_rd
+    emit chains[0].atom_res_12

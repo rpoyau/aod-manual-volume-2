@@ -20,6 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Enforce zero-Rust and zero-Python engine surface hygiene
+        run: |
+          test ! -d crates -a ! -d manual2/engine
+          test -z "$(find . -path './.git' -prune -o -name '*.rs' -print)"
+          test -z "$(find dec manual2 -name '*.py' -o -name '*.rs' -print)"
+
       - name: Install pinned Typst 0.15.1, fonts, and Python test packages
         run: |
           sudo apt-get update
@@ -33,30 +39,54 @@ jobs:
           "$HOME/.local/bin/typst" --version
           python3 -m pip install --upgrade pip pypdf pytest
 
-      - name: Verify frozen Main SHA-256 foundation binding
+      - name: Verify frozen upstream Main and dec/ SHA-256 foundation binding
         run: |
           python3 scripts/verify_foundation_binding.py --check
 
-      - name: Verify Stage 2 Python zero-float exact engine (normal and -O)
+      - name: Emit cold-start Stage-0 seed outside workspace and bootstrap self-hosted dec (stage2 == stage3)
         run: |
-          mkdir -p _build
-          python3 -B manual2/engine/verify_matter1.py --check-data --check-zero-float --report _build/s2_norm.json
-          python3 -B -O manual2/engine/verify_matter1.py --check-data --check-zero-float --report _build/s2_opt.json
-          cmp _build/s2_norm.json _build/s2_opt.json
+          SEED_COMMIT="$(python3 -c 'import json; print(json.load(open("dec/BOOTSTRAP_SEED.json"))["origin_commit"])')"
+          rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target /tmp/dec-seed-linux-x86_64
+          git init /tmp/aod-dec-seed
+          git -C /tmp/aod-dec-seed fetch --depth 1 https://github.com/rpoyau/aod-dec.git "$SEED_COMMIT"
+          git -C /tmp/aod-dec-seed checkout FETCH_HEAD
+          CARGO_TARGET_DIR=/tmp/aod-dec-seed-target cargo run --release --manifest-path /tmp/aod-dec-seed/Cargo.toml --offline --locked -- bootstrap-verify --compiler /tmp/aod-dec-seed/self_host/dec_seed.dec --emit-stage2 /tmp/dec-seed-linux-x86_64
+          rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target
+          mkdir -p _build/bin _build/m2/work
+          ./dec/bootstrap.sh /tmp/dec-seed-linux-x86_64 _build/bin/dec
+          _build/bin/dec version
 
-      - name: Verify Stage 4 Rust zero-float exact oracle (debug and release)
+      - name: Build self-hosted dec tools and manual2-engine and audit manual2/dec/*.dec
         run: |
-          CARGO_TARGET_DIR=_build/cargo-target cargo run --manifest-path crates/aod-matter1/Cargo.toml --offline -- --root . --check-zero-float --report _build/s4_debug.json
-          CARGO_TARGET_DIR=_build/cargo-target cargo run --release --manifest-path crates/aod-matter1/Cargo.toml --offline -- --root . --check-zero-float --report _build/s4_release.json
-          cmp _build/s4_debug.json _build/s4_release.json
+          _build/bin/dec build dec/tools/dec_fmt.dec -o _build/bin/dec_fmt
+          _build/bin/dec build dec/tools/dec_audit.dec -o _build/bin/dec_audit
+          _build/bin/dec build dec/tools/dec_audit_pdf.dec -o _build/bin/dec_audit_pdf
+          _build/bin/dec build manual2/dec/cli.dec -o _build/bin/manual2-engine
+          _build/bin/dec_fmt check manual2/dec/*.dec
+          for f in manual2/dec/*.dec; do
+            _build/bin/dec_audit "$f" strict_num
+          done
+          _build/bin/dec_audit manual2/dec/roster_1_118.dec pure_math
+          _build/bin/dec_audit manual2/dec/calculus.dec pure_math
 
-      - name: Verify Pure-Wave v3 .dec fixture hygiene
+      - name: Verify pure-num manual2-engine double-run determinism and fixtures
         run: |
-          python3 scripts/verify_dec_fixtures.py
+          mkdir -p _build/m2/work1 _build/m2/work2
+          _build/bin/manual2-engine --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work1 --report _build/m2/run1.json
+          _build/bin/manual2-engine --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work2 --report _build/m2/run2.json
+          cmp _build/m2/run1.json _build/m2/run2.json
 
-      - name: Build paired Typst Main and Manual Volume II PDFs
+      - name: Build deterministic paired Typst PDFs and audit manual2.pdf zero-raster compliance
         run: |
-          python3 scripts/build_manual2_publication.py --outdir build
+          python3 scripts/build_manual2_publication.py --outdir _build/pub1
+          python3 scripts/build_manual2_publication.py --outdir _build/pub2
+          cmp _build/pub1/main.pdf _build/pub2/main.pdf
+          cmp _build/pub1/manual2.pdf _build/pub2/manual2.pdf
+          _build/bin/dec_audit_pdf _build/pub1/manual2.pdf _build/pub2/manual2.pdf
+          mkdir -p build
+          cp _build/pub1/main.pdf build/main.pdf
+          cp _build/pub1/manual2.pdf build/manual2.pdf
+          cp _build/pub1/build_report.json build/build_report.json
 
       - name: Run Typst handoff QA and pytest suite (normal and -O)
         run: |
@@ -64,7 +94,7 @@ jobs:
           python3 -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
           python3 -O -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
 
-      - name: Upload paired Main and Manual Volume II PDFs
+      - name: Upload paired Main and Manual Volume II PDFs and verification reports
         uses: actions/upload-artifact@v4
         with:
           name: manual-volume-2-pdfs
@@ -73,3 +103,4 @@ jobs:
             build/main.pdf
             build/manual2.pdf
             build/build_report.json
+            _build/m2/run1.json

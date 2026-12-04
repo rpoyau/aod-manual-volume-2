@@ -1,73 +1,34 @@
-use aod::core:
-    int, t1, ratio, pow, select
+# Fixture 01: Matter I Support Primitives, C_6 Pressure Drop, Chiral Beats, Tau-Rotor Split & Parity (`manual2/dec/01_matter1_primitives_and_parity.dec`).
 
-struct CarrierInventory:
-    n_33: int
-    n_34: int
-    n_12: int
+use dec::stdlib::cluster_sadar:
+    PI_12, RD_12, PI_33, RD_33, PI_34, RD_34
+use local::calculus:
+    m2_verify_primitives_and_tau_split, m2_verify_elements_and_companions
 
-struct ParityState:
-    u_33: int
-    u_34: int
-    u_12: int
-    n34_role: t1
-
-dec support_pi:
-    (p: int, q: int) -> int:
-        assert ((p >= 1) and (q >= 1))
-        return (pow(q, p) + q)
-
-dec single_hinge_rd:
-    (pi_val: int) -> int:
-        assert (pi_val >= 1)
-        return ((2 * pi_val) + 1)
-
-dec eval_parity:
-    (inv: CarrierInventory) -> ParityState:
-        let u33 = (inv.n_33 % 2)
-        let u34 = (inv.n_34 % 2)
-        let u12 = (inv.n_12 % 2)
-        let role = select((u34 == 1), 1t, 0t)
-        return ParityState(u33, u34, u12, role)
-
-dec bare_beat_contrast:
-    (rd_core: int, rd_shell: int) -> ratio:
-        assert (rd_core > rd_shell)
-        let counter_b = ratio(rd_core, (rd_core - rd_shell))
-        let co_b = ratio(rd_core, (rd_core + rd_shell))
-        return (counter_b - co_b)
-
-dec main:
-    () -> int:
-        let pi_12 = support_pi(1, 2)
-        let rd_12 = single_hinge_rd(pi_12)
-        let pi_33 = support_pi(3, 3)
-        let rd_33 = single_hinge_rd(pi_33)
-        let pi_34 = support_pi(3, 4)
-        let rd_34 = single_hinge_rd(pi_34)
-        assert ((pi_12 == 4) and (rd_12 == 9))
-        assert ((pi_33 == 30) and (rd_33 == 61))
-        assert ((pi_34 == 68) and (rd_34 == 137))
-        let beat_34_12 = bare_beat_contrast(rd_34, rd_12)
-        let beat_33_12 = bare_beat_contrast(rd_33, rd_12)
-        assert (beat_34_12 == 1233/9344r)
-        assert (beat_33_12 == 549/1820r)
-        let h1 = eval_parity(CarrierInventory(1, 0, 1))
-        let he4 = eval_parity(CarrierInventory(2, 2, 2))
-        let be9 = eval_parity(CarrierInventory(4, 5, 4))
-        let tc98 = eval_parity(CarrierInventory(43, 55, 43))
-        let cs133 = eval_parity(CarrierInventory(55, 78, 55))
-        let pt195 = eval_parity(CarrierInventory(78, 117, 78))
-        let og294 = eval_parity(CarrierInventory(118, 176, 118))
-        assert (((h1.u_33 == 1) and (h1.u_34 == 0)) and (h1.n34_role == 0t))
-        assert (((he4.u_33 == 0) and (he4.u_34 == 0)) and (he4.n34_role == 0t))
-        assert (((be9.u_33 == 0) and (be9.u_34 == 1)) and (be9.n34_role == 1t))
-        assert (((tc98.u_33 == 1) and (tc98.u_34 == 1)) and (tc98.n34_role == 1t))
-        assert (((cs133.u_33 == 1) and (cs133.u_34 == 0)) and (cs133.u_12 == 1))
-        assert ((pt195.n34_role == 1t) and (og294.n34_role == 0t))
-        emit rd_33
-        emit rd_34
-        emit rd_12
-        emit beat_34_12
-        emit beat_33_12
-        return 0
+dec main() -> ():
+    let prim = m2_verify_primitives_and_tau_split()
+    assert PI_12 == 4 and RD_12 == 9
+    assert PI_33 == 30 and RD_33 == 61
+    assert PI_34 == 68 and RD_34 == 137
+    assert prim.c6_drop == 6
+    assert prim.beat_34_12 == (1233 / 9344)
+    assert prim.beat_33_12 == (549 / 1820)
+    assert prim.rotor_endo_frac == (19 / 50) and prim.rotor_exo_frac == (31 / 50)
+    assert prim.open_duon_pi == 34 and prim.open_duon_rd == 67
+    assert prim.h2_rd_core == 99 and prim.h3_rd_core == 167
+    let roster = m2_verify_elements_and_companions()
+    let elems = roster.elements
+    assert elems[0].u_33 == 1 and elems[0].u_34 == 0 and elems[0].u_12 == 1
+    assert elems[1].u_33 == 0 and elems[1].u_34 == 0 and elems[1].u_12 == 0
+    assert elems[3].u_33 == 0 and elems[3].u_34 == 1 and elems[3].u_12 == 0
+    assert elems[42].u_33 == 1 and elems[42].u_34 == 1 and elems[42].u_12 == 1
+    assert elems[54].u_33 == 1 and elems[54].u_34 == 0 and elems[54].u_12 == 1
+    assert elems[77].u_34 == 1 and elems[117].u_34 == 0
+    assert roster.even_n34_count == 92 and roster.odd_n34_count == 26
+    emit RD_33
+    emit RD_34
+    emit RD_12
+    emit prim.beat_34_12
+    emit prim.beat_33_12
+    emit prim.rotor_endo_frac
+    emit prim.rotor_exo_frac

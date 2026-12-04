@@ -1,52 +1,25 @@
-use aod::core:
-    int, sum
+# Fixture 02: Choice M1-Shell 2n^2 Tiers (K..Q) & Main Coord-0 C_{2m} Seating (`manual2/dec/02_shell_tiers_and_coord0_seating.dec`).
 
-dec coord0_gamma:
-    (2) -> int:
-        return 0
-    (m: int) where (m >= 3) -> int:
-        return ((m * (m + 1)) - 6)
+use dec::stdlib::cluster_sadar:
+    coord0_gamma_m
+use local::calculus:
+    m2_verify_dual_shell_capacities
 
-dec harmonic_tier_2n2:
-    (1) -> int:
-        return sum([2])
-    (2) -> int:
-        return sum([2, 6])
-    (3) -> int:
-        return sum([2, 6, 10])
-    (4) -> int:
-        return sum([2, 6, 10, 14])
-
-dec main:
-    () -> int:
-        let k_cap = harmonic_tier_2n2(1)
-        let l_cap = harmonic_tier_2n2(2)
-        let m_cap = harmonic_tier_2n2(3)
-        let n_cap = harmonic_tier_2n2(4)
-        assert ((((k_cap == 2) and (l_cap == 8)) and (m_cap == 18)) and (n_cap == 32))
-        let active_tiers = [2, 8, 18, 32, 32, 18, 8]
-        let period_widths = [2, 8, 8, 18, 18, 32, 32]
-        let total_tiers = sum(active_tiers)
-        let total_periods = sum(period_widths)
-        assert ((total_tiers == 118) and (total_periods == 118))
-        let g3 = coord0_gamma(3)
-        let g4 = coord0_gamma(4)
-        let g5 = coord0_gamma(5)
-        let g6 = coord0_gamma(6)
-        let g7 = coord0_gamma(7)
-        let g8 = coord0_gamma(8)
-        let g9 = coord0_gamma(9)
-        let g10 = coord0_gamma(10)
-        let g11 = coord0_gamma(11)
-        assert ((((g3 == 6) and (g4 == 14)) and (g5 == 24)) and (g6 == 36))
-        assert ((((g7 == 50) and (g8 == 66)) and (g9 == 84)) and (g10 == 104))
-        assert (g11 == 126)
-        let og_outer_s = (118 - g10)
-        let unfilled_c22 = (g11 - 118)
-        assert ((og_outer_s == 14) and (unfilled_c22 == 8))
-        emit total_tiers
-        emit g9
-        emit g10
-        emit g11
-        emit og_outer_s
-        return 0
+dec main() -> ():
+    let dual = m2_verify_dual_shell_capacities()
+    assert len(dual.tiers) == 7 and len(dual.coord0_rungs) == 9
+    assert dual.tiers[0].harmonic_odd_sum == 2 and dual.tiers[1].harmonic_odd_sum == 8
+    assert dual.tiers[2].harmonic_odd_sum == 18 and dual.tiers[3].harmonic_odd_sum == 32
+    assert dual.tiers[4].harmonic_odd_sum == 50 and dual.tiers[5].harmonic_odd_sum == 72 and dual.tiers[6].harmonic_odd_sum == 98
+    assert dual.active_tier_sum == 118 and dual.period_width_sum == 118
+    let g9 = coord0_gamma_m(9)
+    let g10 = coord0_gamma_m(10)
+    let g11 = coord0_gamma_m(11)
+    assert g9 == 84 and g10 == 104 and g11 == 126
+    assert dual.og_outer_s == 14 and dual.unfilled_c22_slots == 8
+    emit dual.active_tier_sum
+    emit g9
+    emit g10
+    emit g11
+    emit dual.og_outer_s
+    emit dual.unfilled_c22_slots

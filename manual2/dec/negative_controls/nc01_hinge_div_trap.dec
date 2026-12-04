@@ -1,0 +1,8 @@
+# Negative Control 01: Fail-closed arithmetic division trap on structural hinge `0_H` (`manual2/dec/negative_controls/nc01_hinge_div_trap.dec`).
+
+dec trigger_hinge_div(x: num) -> num:
+    1 / x
+
+dec main() -> ():
+    let trap_val = trigger_hinge_div(0_H)
+    emit trap_val

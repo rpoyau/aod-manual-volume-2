@@ -1,0 +1,41 @@
+# Fixture 06: Section 13 Heavy-Metal FRG, Single-Control REOS, Passivity Replay & Exact 12x12 AME2020 Covariance (`manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec`).
+
+use local::calculus:
+    m2_verify_elements_and_companions, m2_verify_heavy_section13, m2_verify_coupled_pilots_and_countermodel
+use local::qext_quarantine:
+    m2_verify_qext_sources, m2_verify_heavy_metals_suite
+
+dec main() -> ():
+    let roster = m2_verify_elements_and_companions()
+    let sec13 = m2_verify_heavy_section13(roster.elements)
+    let coupled = m2_verify_coupled_pilots_and_countermodel()
+    assert len(sec13.rows_23) == 23
+    assert sec13.stabilized_count == 20 and sec13.expose_top_count == 2 and sec13.overload_open_count == 1
+    assert sec13.u238_pu239_shared_u == 12721
+    assert sec13.u238_t_rec == (2484 / 29) and sec13.pu239_t_rec == (2970 / 29)
+    assert sec13.yb176_yb174_shift == (102 / 7129823)
+    assert sec13.reos_7[0].reos_lambda_rho == (1 / 72)
+    assert sec13.reos_7[1].reos_lambda_rho == (1 / 90)
+    assert sec13.reos_7[2].reos_lambda_rho == (2 / 45)
+    assert sec13.reos_7[3].reos_lambda_rho == (1 / 20)
+    assert sec13.passivity.trace_equal == 1 and sec13.passivity.edge_count == 3084
+    let auth = m2_verify_qext_sources(".")
+    let hm = m2_verify_heavy_metals_suite(".", auth, sec13, coupled)
+    assert hm.cov_audit.psd_rank == 12
+    assert hm.cov_audit.compatible_count == 8 and hm.cov_audit.incompatible_count == 4
+    assert hm.cov_audit.adopted_count == 3 and hm.cov_audit.held_count == 2
+    assert hm.yb171_centroid_mhz == (93978 / 100)
+    assert hm.qext_obs_count == 8 and hm.bi209_contrast_ok == 1
+    emit sec13.u238_pu239_shared_u
+    emit sec13.u238_t_rec
+    emit sec13.pu239_t_rec
+    emit sec13.yb176_yb174_shift
+    emit sec13.reos_7[0].reos_lambda_rho
+    emit sec13.reos_7[3].reos_lambda_rho
+    emit hm.cov_audit.psd_rank
+    emit hm.cov_audit.compatible_count
+    emit hm.cov_audit.incompatible_count
+    emit hm.cov_audit.var_sn_pb208
+    emit hm.cov_audit.var_d2n_pb
+    emit hm.cov_audit.var_qalpha_pu239
+    emit hm.yb171_centroid_mhz

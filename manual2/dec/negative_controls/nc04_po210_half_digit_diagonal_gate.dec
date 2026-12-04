@@ -1,0 +1,9 @@
+# Negative Control 04: Fail-closed half-last-digit diagonal covariance gate rejecting Po-210 (`manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec`).
+
+use manual2::dec::calculus:
+    m2_assert_half_last_digit_gate
+
+dec main() -> ():
+    # Po-210 diagonal variance 3028643/2 = 6057286/4 exceeds (1230 + 1/2)^2 = (2461/2)^2 = 6056521/4.
+    let bad = m2_assert_half_last_digit_gate(3028643 / 2, 1230, 1)
+    emit bad
