@@ -1069,6 +1069,12 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert jreq_str(frg_doc, jobj_req(frg_doc, j_pass, "committed_edges_trace_on_sha256")) == pass_sha
     assert jreq_str(frg_doc, jobj_req(frg_doc, j_pass, "committed_edges_trace_off_sha256")) == pass_sha
     assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "traced_sensor_bips")) == sec8.passivity.sensor_bips
+    let fb_doc = loads_zero_float(read_file(m2_rpath(root_prefix, "manual2/evidence/foundation_binding.json")))
+    let exp_up_aod = jreq_str(fb_doc, jobj_req(fb_doc, fb_doc.root, "upstream_aod_commit"))
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "foundation_upstream_head")) == exp_up_aod
+    assert jreq_str(cp_doc, jobj_req(cp_doc, cp_doc.root, "producer_commit")) == "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+    assert jreq_str(cp_doc, jobj_req(cp_doc, cp_doc.root, "toolchain_aod_commit")) == exp_up_aod
+    assert jreq_str(cp_doc, jobj_req(cp_doc, cp_doc.root, "replay_verifier")) == "manual2/dec/calculus.dec:m2_verify_coupled_pilots_and_countermodel"
     let cp_cases = jreq_arr(cp_doc, jobj_req(cp_doc, cp_doc.root, "cases"))
     assert len(cp_cases) == 5
     assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[0], "conditional_path_probability")), 1) == coupled.xe132_bare.path_prob

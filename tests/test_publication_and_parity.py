@@ -107,7 +107,7 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c")
+        self.assertEqual(data["upstream_aod_commit"], "2ac0fea83cd0d506b76c3a85e50b73c7b9c92e73")
         self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
         self.assertGreaterEqual(data["upstream_dec_file_count"], 18)

@@ -107,7 +107,7 @@ $ (Z, N, Z) arrow.r.long (Z - 2, N - 2, Z - 2) + (2, 2, 0) + (0, 0, 2), $ <eq:ma
 
 pairing the neutral daughter $(Z - 2, N - 2, Z - 2)$ and bare $alpha$ core $(2, 2, 0)$ with two shed boundary $1":"2$ carriers $(0, 0, 2)$ so nuclear residual $(0, 0)$ and neutral-atom residual $(0, 0, 0)$ hold identically across all #_frg-json.alpha_stoichiometry_audits.len() chains.
 
-Applying the coupled finite recurrence law of #secref("manual2:coupled-preparation-pilots") at seed `20261111` to five heavy preparations (`Xe132-bare`, `Xe132-neutral`, `Pb206-neutral`, `Po210-bare`, `Po210-neutral`, #tabref("tab:manual2-coupled-heavy")) preserves $sum_v op("div")(v) = 0$ on every ring. Adding $54$ boundary $1":"2$ carriers to bare $""^(132) upright("Xe")$ shifts $B$ by $+216$, $k_o$ by $+2 thin 376$, and $(J, C)$ from $(76, 198)$ to $(128, 268)$. Most importantly, `Po210-neutral` ($294$ constituents) and `Pb206-neutral` ($288$ constituents) collide on the identical 1-round scalar pair $(J, C) = (250, 268)$ and local cadence $1 slash 16$, while their outward supports ($B = 11 thin 424$ vs $11 thin 220$), outer commit cuts ($k_o = 154 thin 101$ vs $152 thin 037$), and trajectory SHA-256 digests remain distinct—proving scalar $(J, C)$ summaries cannot substitute for retained preparation traces. In the two-round `Xe132-neutral` causal control, disabling feedback after the shared round-1 prefix shifts the round-2 outer commit cut from #_coup-json.xe132_two_round_causal_controls.baseline_outer_commit to #_coup-json.xe132_two_round_causal_controls.feedback_off_outer_commit, whereas removing the passive observer leaves trajectory and RNG digests unchanged.
+Applying the coupled finite recurrence law of #secref("manual2:coupled-preparation-pilots") to the five retained seed-`20261111` heavy orientation sequences (`Xe132-bare`, `Xe132-neutral`, `Pb206-neutral`, `Po210-bare`, `Po210-neutral`, replayed natively in #raw("manual2/dec/calculus.dec:m2_verify_coupled_pilots_and_countermodel") against #raw("coupled_heavy.json"), #tabref("tab:manual2-coupled-heavy")) preserves $sum_v op("div")(v) = 0$ on every ring. Adding $54$ boundary $1":"2$ carriers to bare $""^(132) upright("Xe")$ shifts $B$ by $+216$, $k_o$ by $+2 thin 376$, and $(J, C)$ from $(76, 198)$ to $(128, 268)$. Most importantly, `Po210-neutral` ($294$ constituents) and `Pb206-neutral` ($288$ constituents) collide on the identical 1-round scalar pair $(J, C) = (250, 268)$ and local cadence $1 slash 16$, while their outward supports ($B = 11 thin 424$ vs $11 thin 220$), outer commit cuts ($k_o = 154 thin 101$ vs $152 thin 037$), and archived seed-`20261111` trajectory SHA-256 digests (`producer_commit` #raw("dc1a434c...")) remain distinct—proving scalar $(J, C)$ summaries cannot substitute for retained preparation traces. In the two-round `Xe132-neutral` causal control, disabling feedback after the shared round-1 prefix shifts the round-2 outer commit cut from #_coup-json.xe132_two_round_causal_controls.baseline_outer_commit to #_coup-json.xe132_two_round_causal_controls.feedback_off_outer_commit, whereas removing the passive observer leaves the replayed trajectory and archived RNG digest unchanged.
 
 #figure(
   kind: table, [
@@ -117,7 +117,7 @@ Applying the coupled finite recurrence law of #secref("manual2:coupled-preparati
   size: 6.4pt,
   inset: (x: 1.8pt, y: 2.1pt),
   headers: (
-    [Preparation], [Const.], [$B$], [$R D_(upright("out"))$], [$k_o$], [$J$], [$C$], [$Sigma op("div")$], [Cadence], [Trajectory SHA-256 prefix],
+    [Preparation], [Const.], [$B$], [$R D_(upright("out"))$], [$k_o$], [$J$], [$C$], [$Sigma op("div")$], [Cadence], [Archived traj. SHA-256],
   ),
   rows: _coup-json.cases.map(c => (
     [#raw(c.label)],
@@ -133,7 +133,7 @@ Applying the coupled finite recurrence law of #secref("manual2:coupled-preparati
   )),
 )
   ],
-  caption: [Five coupled heavy-metal bare/neutral 1-round preparations at seed `20261111` (live from #raw("coupled_heavy.json")), witnessing the $(J, C) = (250, 268)$ scalar collision between `Po210-neutral` and `Pb206-neutral`.],
+  caption: [Five coupled heavy-metal 1-round preparations (live from #raw("coupled_heavy.json")): $(B, R D_(upright("out")), k_o, J, C, Sigma op("div"), upright("Cadence"))$ replayed natively from stored orientations by #raw("manual2/dec/calculus.dec"), paired with historical seed-`20261111` trajectory digests (`producer_commit` #raw("dc1a434c...")), witnessing the $(J, C) = (250, 268)$ scalar collision between `Po210-neutral` and `Pb206-neutral`.],
 ) <tab:manual2-coupled-heavy>
 
 

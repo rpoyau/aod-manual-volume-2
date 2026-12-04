@@ -112,6 +112,12 @@ class TestQExtQuarantineAndSources(unittest.TestCase):
             self.assertIsNone(r["sigma_display_nano_u"])
 
     def test_heavy_qext_8_observations_null_residuals_and_bi209_contrast(self) -> None:
+        fb = json.loads((ROOT / "manual2" / "evidence" / "foundation_binding.json").read_text(encoding="utf-8"))
+        cp = json.loads((HEAVY_DIR / "coupled_heavy.json").read_text(encoding="utf-8"))
+        self.assertEqual(cp["producer_commit"], "dc1a434c8fc2b7b958e44d7da63277c7856a8d67")
+        self.assertEqual(cp["toolchain_aod_commit"], fb["upstream_aod_commit"])
+        self.assertEqual(cp["replay_verifier"], "manual2/dec/calculus.dec:m2_verify_coupled_pilots_and_countermodel")
+
         qext = json.loads((HEAVY_DIR / "qext_observations.json").read_text(encoding="utf-8"))
         self.assertEqual(qext["empirical_residuals_computed"], 0)
         self.assertEqual(qext["frozen_frg_shells_sha256"], _sha256(HEAVY_DIR / "frg_shells.json"))
