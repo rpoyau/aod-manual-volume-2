@@ -1,0 +1,344 @@
+{
+  "c3": 3,
+  "claim": "exact multi-1:2 FRG/Awareness fixture, coupled heavy trajectories, stoichiometric balance, and post-freeze AME2020/Q_ext quarantine; no physical atomic frequency or half-life prediction",
+  "coupled_causal_control": {
+    "a": 132,
+    "electron_count": 54,
+    "interventions": [
+      "fixed_path",
+      "feedback_off_round_2",
+      "passive_observer_disabled"
+    ],
+    "label": "Xe132-neutral-2round",
+    "rounds": 2,
+    "seed": 20261111,
+    "z": 54
+  },
+  "coupled_preparations": [
+    {
+      "a": 132,
+      "electron_count": 0,
+      "label": "Xe132-bare",
+      "rounds": 1,
+      "seed": 20261111,
+      "z": 54
+    },
+    {
+      "a": 132,
+      "electron_count": 54,
+      "label": "Xe132-neutral",
+      "rounds": 1,
+      "seed": 20261111,
+      "z": 54
+    },
+    {
+      "a": 206,
+      "electron_count": 82,
+      "label": "Pb206-neutral",
+      "rounds": 1,
+      "seed": 20261111,
+      "z": 82
+    },
+    {
+      "a": 210,
+      "electron_count": 0,
+      "label": "Po210-bare",
+      "rounds": 1,
+      "seed": 20261111,
+      "z": 84
+    },
+    {
+      "a": 210,
+      "electron_count": 84,
+      "label": "Po210-neutral",
+      "rounds": 1,
+      "seed": 20261111,
+      "z": 84
+    }
+  ],
+  "isotopes": [
+    {
+      "coord0_seat_decl": "0|-::54:132:0:16<4:0:4::16>",
+      "id": "Xe_132",
+      "n_12": 54,
+      "n_33": 54,
+      "n_34": 78,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::70:171:0:18<4:0:4::18>",
+      "id": "Yb_171",
+      "n_12": 70,
+      "n_33": 70,
+      "n_34": 101,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::70:174:0:18<4:0:4::18>",
+      "id": "Yb_174",
+      "n_12": 70,
+      "n_33": 70,
+      "n_34": 104,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::70:176:0:18<4:0:4::18>",
+      "id": "Yb_176",
+      "n_12": 70,
+      "n_33": 70,
+      "n_34": 106,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::79:197:0:18<13:0:13::18>",
+      "id": "Au_197",
+      "n_12": 79,
+      "n_33": 79,
+      "n_34": 118,
+      "role": "c18_odd_seat_extension"
+    },
+    {
+      "coord0_seat_decl": "0|-::80:199:0:18<14:0:14::18>",
+      "id": "Hg_199",
+      "n_12": 80,
+      "n_33": 80,
+      "n_34": 119,
+      "role": "c18_hyperfine_extension"
+    },
+    {
+      "coord0_seat_decl": "0|-::80:202:0:18<14:0:14::18>",
+      "id": "Hg_202",
+      "n_12": 80,
+      "n_33": 80,
+      "n_34": 122,
+      "role": "c18_paired_extension"
+    },
+    {
+      "coord0_seat_decl": "0|-::82:206:0:18<16:0:16::18>",
+      "id": "Pb_206",
+      "n_12": 82,
+      "n_33": 82,
+      "n_34": 124,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::82:207:0:18<16:0:16::18>",
+      "id": "Pb_207",
+      "n_12": 82,
+      "n_33": 82,
+      "n_34": 125,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::82:208:0:18<16:0:16::18>",
+      "id": "Pb_208",
+      "n_12": 82,
+      "n_33": 82,
+      "n_34": 126,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::83:209:0:18<17:0:17::18>",
+      "id": "Bi_209",
+      "n_12": 83,
+      "n_33": 83,
+      "n_34": 126,
+      "role": "c18_open_gate_alpha_contrast"
+    },
+    {
+      "coord0_seat_decl": "0|-::84:210:0:18<18:0:18::18>",
+      "id": "Po_210",
+      "n_12": 84,
+      "n_33": 84,
+      "n_34": 126,
+      "role": "rc052_canonical"
+    },
+    {
+      "coord0_seat_decl": "0|-::86:222:0:20<2:0:2::20>",
+      "id": "Rn_222",
+      "n_12": 86,
+      "n_33": 86,
+      "n_34": 136,
+      "role": "c20_actinide_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::88:226:0:20<4:0:4::20>",
+      "id": "Ra_226",
+      "n_12": 88,
+      "n_33": 88,
+      "n_34": 138,
+      "role": "c20_actinide_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::90:232:0:20<6:0:6::20>",
+      "id": "Th_232",
+      "n_12": 90,
+      "n_33": 90,
+      "n_34": 142,
+      "role": "c20_actinide_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::92:235:0:20<8:0:8::20>",
+      "id": "U_235",
+      "n_12": 92,
+      "n_33": 92,
+      "n_34": 143,
+      "role": "c20_actinide_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::92:238:0:20<8:0:8::20>",
+      "id": "U_238",
+      "n_12": 92,
+      "n_33": 92,
+      "n_34": 146,
+      "role": "c20_actinide_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::94:239:0:20<10:0:10::20>",
+      "id": "Pu_239",
+      "n_12": 94,
+      "n_33": 94,
+      "n_34": 145,
+      "role": "c20_hinge_seat"
+    },
+    {
+      "coord0_seat_decl": "0|-::104:267:0:20<20:0:20::20>",
+      "id": "Rf_267",
+      "n_12": 104,
+      "n_33": 104,
+      "n_34": 163,
+      "role": "c20_ceiling_endpoint"
+    },
+    {
+      "coord0_seat_decl": "0|-::114:286:0:22<10:0:10::22>",
+      "id": "Fl_286",
+      "n_12": 114,
+      "n_33": 114,
+      "n_34": 172,
+      "role": "c22_superheavy_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::116:290:0:22<12:0:12::22>",
+      "id": "Lv_290",
+      "n_12": 116,
+      "n_33": 116,
+      "n_34": 174,
+      "role": "c22_superheavy_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::118:294:0:22<14:0:14::22>",
+      "id": "Og_294",
+      "n_12": 118,
+      "n_33": 118,
+      "n_34": 176,
+      "role": "c22_superheavy_chain"
+    },
+    {
+      "coord0_seat_decl": "0|-::82:231:0:18<16:0:16::18>",
+      "id": "Pb_231_overload_control",
+      "n_12": 82,
+      "n_33": 82,
+      "n_34": 149,
+      "role": "diagnostic_open_valence_overload_control"
+    }
+  ],
+  "max_group_m": 11,
+  "observation_map_policy": {
+    "alpha_decay_survival_clock_map": "STOICHIOMETRY_BALANCED_DECAY_TRACE_AND_SURVIVAL_MAP_UNBOUND",
+    "empirical_residuals": "UNCOMPUTED",
+    "even_even_core_dressed_shift_map": "UNBOUND_M1_CORE_DRESSED_EVEN_EVEN_SHIFT_MAP",
+    "hyperfine_doublet_splitting_map": "UNBOUND_M1_HYPERFINE_DOUBLET_SPLITTING_MAP",
+    "optical_isotope_centroid_map": "UNBOUND_M1_OPTICAL_ISOTOPE_CENTROID_MAP",
+    "rg12_value_map": "UNBOUND"
+  },
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "schema_version": 1,
+  "source_bindings": {
+    "ame2020_covariance_sha256": "34683516facd856b240178936632cb7952a1cb65579b3b806db4adc50f63f865",
+    "ame2020_sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+    "foundation_source_digest": "5abafca5129d092060a3dd333ba95d11d7ab7a6cf9ec10f011293da7f785123a",
+    "foundation_upstream_head": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67",
+    "implementation_sha256": "bab8eb0f5c1950b73fc5b1965d0cef2a66c0c2006fa6a81b8c43851007c545bb",
+    "ledger_sha256": "e0e27b97f2ccbc6908115277000199a8cc3131f670eaa9d38162d4ba64ce13f0",
+    "main_files": [
+      {
+        "labels": [
+          "eq:curling-support-model",
+          "eq:expose-inner-lineage"
+        ],
+        "path": "sections/05_curl_closure_duon_current.tex",
+        "sha256": "a46d92b6eb2dba5c461b0a8db1e0374384fb578be5c3ebbc8ec62cdd8150a06f"
+      },
+      {
+        "labels": [
+          "eq:shedding-excess",
+          "eq:shedding-route-partition",
+          "subsec:coord-zero-support-enclosure-grouping",
+          "eq:frg-gate-contribution",
+          "eq:frg-independent-gate-sum",
+          "eq:frg-cross-return-contribution",
+          "eq:frg-recurrent-ring-value",
+          "eq:frg-identity",
+          "eq:frg-value-package",
+          "eq:frg-value-map"
+        ],
+        "path": "sections/06_field.tex",
+        "sha256": "74f2b76195fe5dd760540cdcf46a72f615022950ab07e38e4585ad77b643de88"
+      },
+      {
+        "labels": [
+          "eq:awareness-state-factorization",
+          "eq:retained-rebalancing",
+          "eq:awareness-active",
+          "eq:operative-source-removal"
+        ],
+        "path": "sections/08_awareness_learning_mindfulness.tex",
+        "sha256": "310b4860c1710b8191725d9c40ff1fc05bd45a7ed818f0891e1fbd8fa58feae1"
+      }
+    ],
+    "nubase2020_sha256": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
+    "producer_binding_sha256": "73d17f07afbfa92c3edb0459283088a3e6b4be02727747e8f3277bf6c076193b",
+    "rc052_spec_alignment": {
+      "canonical_isotopes": [
+        "Xe_132",
+        "Yb_174",
+        "Yb_171",
+        "Yb_176",
+        "Pb_208",
+        "Pb_207",
+        "Pb_206",
+        "Po_210"
+      ],
+      "scope": "Self-contained exact rational alignment with AOD Manual I RC-052 and pure-num Dec cluster_sadar; no runtime external checkout required.",
+      "vector_id": "RC-052"
+    }
+  },
+  "stoichiometry_chains": [
+    {
+      "daughter_id": "Pb_206",
+      "id": "Po210_to_Pb206",
+      "parent_id": "Po_210"
+    },
+    {
+      "daughter_id": "Rn_222",
+      "id": "Ra226_to_Rn222",
+      "parent_id": "Ra_226"
+    },
+    {
+      "daughter_id": "U_235",
+      "id": "Pu239_to_U235",
+      "parent_id": "Pu_239"
+    },
+    {
+      "daughter_id": "Lv_290",
+      "id": "Og294_to_Lv290",
+      "parent_id": "Og_294"
+    },
+    {
+      "daughter_id": "Fl_286",
+      "id": "Lv290_to_Fl286",
+      "parent_id": "Lv_290"
+    }
+  ],
+  "target_access_in_prediction": "forbidden"
+}

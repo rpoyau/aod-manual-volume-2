@@ -1,0 +1,38 @@
+{
+  "artifact_sha256": {
+    "coupled_heavy.json": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
+    "frg_shells.json": "1d9af4580ded57352d0e062e4795d7fa219fdfa04aca80daa8400d38b06c4d52",
+    "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
+    "protocol.json": "9c5a13e34e204e8b9143aa3b5352406a5ad06df9dad55d0de6de968690c81a1b",
+    "qext_observations.json": "8628bdfb90d3d172c78b38f15691c3110290d0d1c1bf3cc20267ac18ed5c945d"
+  },
+  "counts": {
+    "alpha_stoichiometry_chains": 5,
+    "ame2020_covariance_adopted_reductions": 3,
+    "ame2020_heavy_nuclides": 12,
+    "ceiling_expose_shedding": 2,
+    "coupled_heavy_preparations": 5,
+    "cross_species_differences": 4,
+    "frg_configurations": 23,
+    "frg_stabilized": 20,
+    "nubase_ground_crosschecks": 22,
+    "open_valence_overload_controls": 1,
+    "qext_quarantined_observations": 8,
+    "single_control_reos_audits": 7
+  },
+  "empirical_residuals_computed": 0,
+  "invariants": {
+    "all_frg_operativity_active": 1,
+    "all_rg8_identities_exact": 1,
+    "passivity_trace_byte_identical": 1,
+    "po210_pb206_scalar_collision_witnessed": 1,
+    "xe132_passive_observer_equal": 1
+  },
+  "native_heavy_admission": "not_established",
+  "physical_predictions_executed": 0,
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "rg12_value_map_status": "unbound",
+  "schema_version": 1,
+  "scope": "Exact multi-1:2 FRG/Awareness diagnostics, coupled heavy preparations, stoichiometric alpha balances, AME2020 covariance gate, and quarantined Q_ext observations; no physical frequency or half-life prediction.",
+  "status": "PASS_HEAVY_METALS_FRG_AND_SHELLS"
+}

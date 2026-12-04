@@ -395,3 +395,28 @@ CI verifies source data, native replay, hostile tests, exact regeneration, paire
 publication and browser views before recording a separate scoped property
 acceptance receipt. That receipt distinguishes partial acquisition from missing
 physical laws. Historical acceptance receipts remain historical.
+
+## Multi-gate heavy-metal FRG and shell diagnostics
+
+[`manual2/data/m1/heavy_metals/`](manual2/data/m1/heavy_metals/) evaluates 22
+neutral ground-state heavy, actinide and superheavy isotopes across enclosures
+`C_16` through `C_22` plus an explicit open-valence core-overload control
+(`Pb-231` `(82, 149, 82)`), five coupled bare/neutral heavy-metal preparations
+(`Xe-132`, `Pb-206`, `Po-210`) with two-round `Xe-132` causal and passivity
+controls, five neutral-atom alpha-decay stoichiometric balances, a 12-nuclide
+AME2020 covariance gate (`Sn(Pb-208)`, `Delta2n(Pb-208/207/206)`,
+`Q_alpha(Pu-239 -> U-235 + He-4)` adopted; `Po-210` and `Yb-174/176` held on
+nearest half-last-digit diagonal rounding mismatch), and eight `(Z, A)`-verified
+quarantined `Q_ext` heavy-isotope observations (`Banerjee et al. 2003`,
+`Moscatelli et al. 1982`, `Kondev 2025` ENSDF, plus NUBASE2020 ground-state
+cross-checks including the `Bi-209` `X_shedding = 0` vs `20.1(8) Ey` contrast).
+Output projection `RG12` and physical observation maps remain unbound; all
+empirical residuals remain null (`UNCOMPUTED`).
+
+```sh
+python3 -B manual2/scripts/verify_matter1_heavy_metals.py
+python3 -B -O manual2/scripts/verify_matter1_heavy_metals.py
+# Explicit generation into a separate output root:
+python3 -B manual2/scripts/generate_matter1_heavy_metals.py --output-root /tmp/matter1-heavy-metals
+```
+

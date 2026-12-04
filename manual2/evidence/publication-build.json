@@ -256,6 +256,12 @@
     "manual2/data/m1/folding/temporal_report.json": "3255da8e58a9e5b5cf3f0c7a48f901c02495c63a9d3f1fae5972d71d7cc16c53",
     "manual2/data/m1/folding/temporal_trace.json": "9e0bdc5e091f567aa2047e522387d57d7c87b7374f762d69318fcfe3bb71465c",
     "manual2/data/m1/folding/two_square_fold.json": "2a163a187fd0b3f4a1bdc91e6fe4a473486744a47707bcb1571ad45a0c5d5505",
+    "manual2/data/m1/heavy_metals/coupled_heavy.json": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
+    "manual2/data/m1/heavy_metals/frg_shells.json": "1d9af4580ded57352d0e062e4795d7fa219fdfa04aca80daa8400d38b06c4d52",
+    "manual2/data/m1/heavy_metals/mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
+    "manual2/data/m1/heavy_metals/protocol.json": "9c5a13e34e204e8b9143aa3b5352406a5ad06df9dad55d0de6de968690c81a1b",
+    "manual2/data/m1/heavy_metals/qext_observations.json": "8628bdfb90d3d172c78b38f15691c3110290d0d1c1bf3cc20267ac18ed5c945d",
+    "manual2/data/m1/heavy_metals/report.json": "728e6934d1d165657aea76c022af89764fbfdf99fadda82e66fd891c4aeb287a",
     "manual2/data/m1/history/declaration_crosswalk.csv": "a8c008ec4ec25451476a7b41ea881ecacf78a644b4fa5599e23cc5f28963e7a6",
     "manual2/data/m1/history/observable_coverage.csv": "4243aa316e25bba9553d763ba8829abcf51a6a791e2a4cc6d17439919de3fe85",
     "manual2/data/m1/history/r24_occurrence_cards.csv": "8b0f1e740c5c4630692cf3ad9de6627f3e23c12216b6c7d8ae28d742dbef2fb1",
@@ -346,9 +352,9 @@
     "manual2/figures/aod_matter1_wheel_accessible.pdf": "95c1bcfb8420e9e04bb14178360f0bd1902357e7b08379fb19fff88966271d0d",
     "manual2/figures/aod_matter1_wheel_accessible.svg": "9d33f65ef935c9b3cc83efb735d9fdf14810e4935b722ae36312a403de529999",
     "manual2/figures/matter1_figure_manifest.json": "1c836e31e82e2a08988288ca243a294a47a3a2529872d131edace06b40dc6fef",
-    "manual2/main.tex": "b6841b5fbe070a9a12223b748681e774e46eb7fbc964bea487af8dab4fbc0a3d",
+    "manual2/main.tex": "6caa6403e6375ec7c29ee4804af1f74fffde9ab1bb742c68dda83232946404f8",
     "manual2/preamble.tex": "ec9bbd15cf8da977ad39521963fbe16cc7a25dd919e1786fb53b82419ffef539",
-    "manual2/refs.bib": "d915de0f36a51f8defb327d3e2caa7e8dc752b7b2f518f759cf482a906c97c29",
+    "manual2/refs.bib": "839f0067c609c42ef4d722d0c03bd855b75582a76cef5eda9ce7889ea6e7b95b",
     "manual2/sections/00_scope.tex": "0c8a0e83ca27285383b5f1fb7213df65ad5f600574656cfcccba425889b51074",
     "manual2/sections/01-scope-and-spine.tex": "81fcc321a79f8958edef8c16219f89425bf862338b3025bb5fa7e83e9f977118",
     "manual2/sections/02-coord0-enclosures.tex": "c97d8b09fdc26ae003c775d0a51111b88a826108ebdfd9b83d993ea81469d551",
@@ -358,10 +364,11 @@
     "manual2/sections/06-hyperfine-fusion-reclosure-comparison.tex": "fa9ae3382be2193637773d40e73f88e265b487de2752a94d5c0990c559d05f4b",
     "manual2/sections/07-stateful-si-prediction.tex": "12c2e99a0ac75280cb57fb6740654db6e5c7fedf109ebed18ed2702098abe615",
     "manual2/sections/08-isotope-survival.tex": "70496df816a81cbfd4d719405865808707eb36e2a63cd1bde4caf73ecc587cba",
-    "manual2/sections/09_prediction_test_fixture_registry.tex": "d03143447c985f77a80092144be1c4fb457d29d72e8049e18f059dd2114761a7",
+    "manual2/sections/09_prediction_test_fixture_registry.tex": "0072fdfe79f8b8ea84074db6aca796d3d0b6222a42e304b3d2039e06d14d3020",
     "manual2/sections/10-all-element-campaign.tex": "6c78aa1668a8f4ca3ded366b16c2970d78ced34955f57c255439d379f2554a42",
     "manual2/sections/11-element-properties.tex": "5ac31115cbc90096d261b0344cb42f20a11fa6f65cf60f1a9a386c1d37bb3235",
     "manual2/sections/12-coupled-preparation-pilots.tex": "ba6664f8fb5e9e563c67dbf0952d8ef75c836d9c7f992bb8ebb8f4fd6ea98816",
+    "manual2/sections/13-heavy-metal-frg-and-shells.tex": "bcaab6ecd4e35b33a7ec5c4c9995519a2c37ddf0430aba2cf09fb43640c4f7f5",
     "manual2/sections/generated_elements_longtable.tex": "fcb9c59933db5283e2fe46bb70efc31d4016e13a9d903f51f519b13698451da2",
     "manual2/sections/generated_isotope_anchors.tex": "9f0deffbd9df4642abb89b4d93da2f8f4dd4ed16b03cc0ff492bae6eb4da35b5",
     "manual2/sections/generated_isotope_benchmarks.tex": "758ad42fce9e8923f9ce5633587c7337998fae650088d59518078704873def07",
@@ -369,9 +376,9 @@
     "manual2/sections/generated_isotope_superheavy.tex": "ef5c811d1d4437cb2e6c1bb7e9b0f1a2f4c59ad2415f01fa75a4f3d02bf271e9"
   },
   "published_artifacts": {
-    "main.pdf": "25e3ca1cc948447210a3966fcccc18b69e1fcaeb83f7e2289b7220f6f29ddbb9",
-    "manual2/main.pdf": "52769bea01bb211789496f96bbef5f5352464f8302b03a660786aecdf2b98e17",
-    "manual2.pdf": "445051e3ac39dc0a3485b7d4c9fee10fbb8a3ee4da0d4649a084fca691d2e51c"
+    "main.pdf": "a5346b8f72a02c4bec0d72a87b6c97c868a359672fd8ee106f5573d7039f8aa3",
+    "manual2/main.pdf": "e2f57e01d4077a667ff74d46f3db28f261a77121bf686e3236e3d1786fc001e0",
+    "manual2.pdf": "c79a13a33b836093d6d179e23c77c5ca84c02d03434607fc2cf174bf47f4b00d"
   },
   "main_pages": 70,
   "commands": [
@@ -402,8 +409,8 @@
   ],
   "engine": "XeLaTeX via latexmk",
   "tool_versions": {
-    "xelatex": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
-    "latexmk": "Latexmk, John Collins, 9 March 2026. Version 4.88"
+    "xelatex": "XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian)",
+    "latexmk": "Latexmk, John Collins, 31 Jan. 2024. Version 4.83"
   },
   "scope": "Source, publication, static reference and declared folding/hyperfine application publication; no native admission or empirical scoring."
 }

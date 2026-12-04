@@ -1,0 +1,3405 @@
+{
+  "all_frg_operativity_active": 1,
+  "all_rg8_identities_exact": 1,
+  "alpha_stoichiometry_audits": [
+    {
+      "all_three_channel_inventories_balanced": 1,
+      "atomic_species_balance_residual": [
+        0,
+        0,
+        0
+      ],
+      "boundary_shed_dimon_carriers": {
+        "channel_role": "native_atom_boundary_accounting",
+        "id": "shed_valence_12_duad_pair",
+        "paired_net_chiral_current": 0,
+        "species_tuple": [
+          0,
+          0,
+          2
+        ]
+      },
+      "chain_id": "Po210_to_Pb206",
+      "channel_assignment_mode": "declared_stoichiometric_decomposition",
+      "daughter_neutral_atom": {
+        "X_shedding": 0,
+        "channel_role": "measured_alpha_daughter_and_neutral_atom",
+        "coord0_seat_decl": "0|-::82:206:0:18<16:0:16::18>",
+        "id": "Pb_206",
+        "species_tuple": [
+          82,
+          124,
+          82
+        ]
+      },
+      "dynamical_decay_trace_witnessed": 0,
+      "emitted_alpha_core_channel": {
+        "channel_role": "measured_alpha_core_stoichiometry",
+        "id": "He4_bare_core",
+        "species_tuple": [
+          2,
+          2,
+          0
+        ]
+      },
+      "half_life_ensemble_map_status": "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE",
+      "nuclear_balance_residual": [
+        0,
+        0
+      ],
+      "parent_atom": {
+        "X_shedding": 342,
+        "coord0_seat_decl": "0|-::84:210:0:18<18:0:18::18>",
+        "expose_top_triggered": 1,
+        "id": "Po_210",
+        "species_tuple": [
+          84,
+          126,
+          84
+        ]
+      }
+    },
+    {
+      "all_three_channel_inventories_balanced": 1,
+      "atomic_species_balance_residual": [
+        0,
+        0,
+        0
+      ],
+      "boundary_shed_dimon_carriers": {
+        "channel_role": "native_atom_boundary_accounting",
+        "id": "shed_valence_12_duad_pair",
+        "paired_net_chiral_current": 0,
+        "species_tuple": [
+          0,
+          0,
+          2
+        ]
+      },
+      "chain_id": "Ra226_to_Rn222",
+      "channel_assignment_mode": "declared_stoichiometric_decomposition",
+      "daughter_neutral_atom": {
+        "X_shedding": 0,
+        "channel_role": "measured_alpha_daughter_and_neutral_atom",
+        "coord0_seat_decl": "0|-::86:222:0:20<2:0:2::20>",
+        "id": "Rn_222",
+        "species_tuple": [
+          86,
+          136,
+          86
+        ]
+      },
+      "dynamical_decay_trace_witnessed": 0,
+      "emitted_alpha_core_channel": {
+        "channel_role": "measured_alpha_core_stoichiometry",
+        "id": "He4_bare_core",
+        "species_tuple": [
+          2,
+          2,
+          0
+        ]
+      },
+      "half_life_ensemble_map_status": "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE",
+      "nuclear_balance_residual": [
+        0,
+        0
+      ],
+      "parent_atom": {
+        "X_shedding": 0,
+        "coord0_seat_decl": "0|-::88:226:0:20<4:0:4::20>",
+        "expose_top_triggered": 0,
+        "id": "Ra_226",
+        "species_tuple": [
+          88,
+          138,
+          88
+        ]
+      }
+    },
+    {
+      "all_three_channel_inventories_balanced": 1,
+      "atomic_species_balance_residual": [
+        0,
+        0,
+        0
+      ],
+      "boundary_shed_dimon_carriers": {
+        "channel_role": "native_atom_boundary_accounting",
+        "id": "shed_valence_12_duad_pair",
+        "paired_net_chiral_current": 0,
+        "species_tuple": [
+          0,
+          0,
+          2
+        ]
+      },
+      "chain_id": "Pu239_to_U235",
+      "channel_assignment_mode": "declared_stoichiometric_decomposition",
+      "daughter_neutral_atom": {
+        "X_shedding": 0,
+        "channel_role": "measured_alpha_daughter_and_neutral_atom",
+        "coord0_seat_decl": "0|-::92:235:0:20<8:0:8::20>",
+        "id": "U_235",
+        "species_tuple": [
+          92,
+          143,
+          92
+        ]
+      },
+      "dynamical_decay_trace_witnessed": 0,
+      "emitted_alpha_core_channel": {
+        "channel_role": "measured_alpha_core_stoichiometry",
+        "id": "He4_bare_core",
+        "species_tuple": [
+          2,
+          2,
+          0
+        ]
+      },
+      "half_life_ensemble_map_status": "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE",
+      "nuclear_balance_residual": [
+        0,
+        0
+      ],
+      "parent_atom": {
+        "X_shedding": 0,
+        "coord0_seat_decl": "0|-::94:239:0:20<10:0:10::20>",
+        "expose_top_triggered": 0,
+        "id": "Pu_239",
+        "species_tuple": [
+          94,
+          145,
+          94
+        ]
+      }
+    },
+    {
+      "all_three_channel_inventories_balanced": 1,
+      "atomic_species_balance_residual": [
+        0,
+        0,
+        0
+      ],
+      "boundary_shed_dimon_carriers": {
+        "channel_role": "native_atom_boundary_accounting",
+        "id": "shed_valence_12_duad_pair",
+        "paired_net_chiral_current": 0,
+        "species_tuple": [
+          0,
+          0,
+          2
+        ]
+      },
+      "chain_id": "Og294_to_Lv290",
+      "channel_assignment_mode": "declared_stoichiometric_decomposition",
+      "daughter_neutral_atom": {
+        "X_shedding": 0,
+        "channel_role": "measured_alpha_daughter_and_neutral_atom",
+        "coord0_seat_decl": "0|-::116:290:0:22<12:0:12::22>",
+        "id": "Lv_290",
+        "species_tuple": [
+          116,
+          174,
+          116
+        ]
+      },
+      "dynamical_decay_trace_witnessed": 0,
+      "emitted_alpha_core_channel": {
+        "channel_role": "measured_alpha_core_stoichiometry",
+        "id": "He4_bare_core",
+        "species_tuple": [
+          2,
+          2,
+          0
+        ]
+      },
+      "half_life_ensemble_map_status": "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE",
+      "nuclear_balance_residual": [
+        0,
+        0
+      ],
+      "parent_atom": {
+        "X_shedding": 0,
+        "coord0_seat_decl": "0|-::118:294:0:22<14:0:14::22>",
+        "expose_top_triggered": 0,
+        "id": "Og_294",
+        "species_tuple": [
+          118,
+          176,
+          118
+        ]
+      }
+    },
+    {
+      "all_three_channel_inventories_balanced": 1,
+      "atomic_species_balance_residual": [
+        0,
+        0,
+        0
+      ],
+      "boundary_shed_dimon_carriers": {
+        "channel_role": "native_atom_boundary_accounting",
+        "id": "shed_valence_12_duad_pair",
+        "paired_net_chiral_current": 0,
+        "species_tuple": [
+          0,
+          0,
+          2
+        ]
+      },
+      "chain_id": "Lv290_to_Fl286",
+      "channel_assignment_mode": "declared_stoichiometric_decomposition",
+      "daughter_neutral_atom": {
+        "X_shedding": 0,
+        "channel_role": "measured_alpha_daughter_and_neutral_atom",
+        "coord0_seat_decl": "0|-::114:286:0:22<10:0:10::22>",
+        "id": "Fl_286",
+        "species_tuple": [
+          114,
+          172,
+          114
+        ]
+      },
+      "dynamical_decay_trace_witnessed": 0,
+      "emitted_alpha_core_channel": {
+        "channel_role": "measured_alpha_core_stoichiometry",
+        "id": "He4_bare_core",
+        "species_tuple": [
+          2,
+          2,
+          0
+        ]
+      },
+      "half_life_ensemble_map_status": "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE",
+      "nuclear_balance_residual": [
+        0,
+        0
+      ],
+      "parent_atom": {
+        "X_shedding": 0,
+        "coord0_seat_decl": "0|-::116:290:0:22<12:0:12::22>",
+        "expose_top_triggered": 0,
+        "id": "Lv_290",
+        "species_tuple": [
+          116,
+          174,
+          116
+        ]
+      }
+    }
+  ],
+  "boundary_normal": "outward",
+  "carrier_12_RD": 9,
+  "core_34_overload_open_count": 1,
+  "cross_species_finite_differences": [
+    {
+      "comparison_kind": "descriptive_cross_species_finite_difference",
+      "density_1": [
+        "1",
+        "4"
+      ],
+      "density_2": [
+        "2",
+        "9"
+      ],
+      "density_slope": [
+        "1",
+        "72"
+      ],
+      "index_1": [
+        "16",
+        "1"
+      ],
+      "index_2": [
+        "18",
+        "1"
+      ],
+      "index_name": "outer_enclosure_L",
+      "pair_id": "Xe_132_to_Yb_174_fixed_s4_cross_species"
+    },
+    {
+      "comparison_kind": "descriptive_cross_species_finite_difference",
+      "density_1": [
+        "2",
+        "9"
+      ],
+      "density_2": [
+        "1",
+        "5"
+      ],
+      "density_slope": [
+        "1",
+        "90"
+      ],
+      "index_1": [
+        "18",
+        "1"
+      ],
+      "index_2": [
+        "20",
+        "1"
+      ],
+      "index_name": "outer_enclosure_L",
+      "pair_id": "Yb_174_to_Ra_226_fixed_s4_cross_species"
+    },
+    {
+      "comparison_kind": "descriptive_cross_species_finite_difference",
+      "density_1": [
+        "2",
+        "9"
+      ],
+      "density_2": [
+        "8",
+        "9"
+      ],
+      "density_slope": [
+        "-1",
+        "18"
+      ],
+      "index_1": [
+        "4",
+        "1"
+      ],
+      "index_2": [
+        "16",
+        "1"
+      ],
+      "index_name": "outer_seats_s_on_C18",
+      "pair_id": "Yb_174_to_Pb_208_C18_cross_species",
+      "shedding_slope": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "comparison_kind": "descriptive_cross_species_finite_difference",
+      "density_1": [
+        "8",
+        "9"
+      ],
+      "density_2": [
+        "1",
+        "1"
+      ],
+      "density_slope": [
+        "-1",
+        "18"
+      ],
+      "index_1": [
+        "16",
+        "1"
+      ],
+      "index_2": [
+        "18",
+        "1"
+      ],
+      "index_name": "outer_seats_s_on_C18",
+      "pair_id": "Pb_208_to_Po_210_C18_cross_species",
+      "shedding_slope": [
+        "-171",
+        "1"
+      ]
+    }
+  ],
+  "empirical_inputs_read": [],
+  "enclosure_ladder": [
+    {
+      "cumulative_Gamma_m": 6,
+      "enclosure_L": 6,
+      "group_m": 3,
+      "ring_capacity": 6
+    },
+    {
+      "cumulative_Gamma_m": 14,
+      "enclosure_L": 8,
+      "group_m": 4,
+      "ring_capacity": 8
+    },
+    {
+      "cumulative_Gamma_m": 24,
+      "enclosure_L": 10,
+      "group_m": 5,
+      "ring_capacity": 10
+    },
+    {
+      "cumulative_Gamma_m": 36,
+      "enclosure_L": 12,
+      "group_m": 6,
+      "ring_capacity": 12
+    },
+    {
+      "cumulative_Gamma_m": 50,
+      "enclosure_L": 14,
+      "group_m": 7,
+      "ring_capacity": 14
+    },
+    {
+      "cumulative_Gamma_m": 66,
+      "enclosure_L": 16,
+      "group_m": 8,
+      "ring_capacity": 16
+    },
+    {
+      "cumulative_Gamma_m": 84,
+      "enclosure_L": 18,
+      "group_m": 9,
+      "ring_capacity": 18
+    },
+    {
+      "cumulative_Gamma_m": 104,
+      "enclosure_L": 20,
+      "group_m": 10,
+      "ring_capacity": 20
+    },
+    {
+      "cumulative_Gamma_m": 126,
+      "enclosure_L": 22,
+      "group_m": 11,
+      "ring_capacity": 22
+    }
+  ],
+  "even_even_core_audits": [
+    {
+      "Z": 70,
+      "conditional_core_co_beat_shift": [
+        "102",
+        "7129823"
+      ],
+      "left_RD_core_coord0": 9173,
+      "left_id": "Yb_174",
+      "left_unpaired_34_contrast": [
+        "0",
+        "1"
+      ],
+      "observation_map_status": "UNBOUND_M1_CORE_DRESSED_EVEN_EVEN_SHIFT_MAP",
+      "pair_id": "Yb_176_minus_Yb_174",
+      "parity_contrast_identical_zero": 1,
+      "right_RD_core_coord0": 9309,
+      "right_id": "Yb_176",
+      "right_unpaired_34_contrast": [
+        "0",
+        "1"
+      ],
+      "signed_residual": null
+    },
+    {
+      "Z": 82,
+      "conditional_core_co_beat_shift": [
+        "102",
+        "10028023"
+      ],
+      "left_RD_core_coord0": 10893,
+      "left_id": "Pb_206",
+      "left_unpaired_34_contrast": [
+        "0",
+        "1"
+      ],
+      "observation_map_status": "UNBOUND_M1_CORE_DRESSED_EVEN_EVEN_SHIFT_MAP",
+      "pair_id": "Pb_208_minus_Pb_206",
+      "parity_contrast_identical_zero": 1,
+      "right_RD_core_coord0": 11029,
+      "right_id": "Pb_208",
+      "right_unpaired_34_contrast": [
+        "0",
+        "1"
+      ],
+      "signed_residual": null
+    }
+  ],
+  "expose_top_shedding_count": 2,
+  "frg_stabilized_count": 20,
+  "isotope_count": 23,
+  "isotopes": [
+    {
+      "A": 132,
+      "C_close_FRG": 300,
+      "C_val_cross_return": [
+        "-35046",
+        "25"
+      ],
+      "N": 78,
+      "P_load_total": 144,
+      "Pi_core_coord0": 6924,
+      "RD_core_coord0": 6925,
+      "T_val_independent": [
+        "1458",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "1404",
+        "25"
+      ],
+      "T_val_single_edge_removed": [
+        "1836",
+        "25"
+      ],
+      "X_shedding": 0,
+      "Z": 54,
+      "conditional_core_co_beat": [
+        "6925",
+        "6934"
+      ],
+      "coord0_seat_decl": "0|-::54:132:0:16<4:0:4::16>",
+      "delta_close_FRG": -156,
+      "excess_34": 24,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "26",
+        "675"
+      ],
+      "frg_valence_co_beat": [
+        "52",
+        "77"
+      ],
+      "group_m": 8,
+      "grouped_all_returns_active": 1,
+      "id": "Xe_132",
+      "inner_filled_12_gates": 50,
+      "inner_ring_L": 14,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "3",
+        "8"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 6941,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 132,
+        "ledger_reference_support_sum": 6941,
+        "symbol": "Xe"
+      },
+      "open_valence_gates": 12,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 16,
+      "outer_gate_density": [
+        "1",
+        "4"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 2,
+      "outer_seats_s": 4,
+      "outer_standing_pressure": 108,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 6,
+      "rg1_direct_edge_count": 54,
+      "rg4_return_edge_count": 53,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 54,
+      "ring_outward_crossings": 54,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(54,78,54)",
+      "support_sum_U": 6941,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "39",
+        "77"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "17",
+        "31"
+      ]
+    },
+    {
+      "A": 171,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-1836",
+        "1"
+      ],
+      "N": 101,
+      "P_load_total": 186,
+      "Pi_core_coord0": 8968,
+      "RD_core_coord0": 8969,
+      "T_val_independent": [
+        "1890",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "54",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "72",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 70,
+      "conditional_core_co_beat": [
+        "8969",
+        "8978"
+      ],
+      "coord0_seat_decl": "0|-::70:171:0:18<4:0:4::18>",
+      "delta_close_FRG": -210,
+      "excess_34": 31,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "35"
+      ],
+      "frg_valence_co_beat": [
+        "2",
+        "3"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Yb_171",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "7",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -3,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 8985,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 174,
+        "ledger_reference_support_sum": 9189,
+        "symbol": "Yb"
+      },
+      "open_valence_gates": 14,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "2",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 2,
+      "outer_seats_s": 4,
+      "outer_standing_pressure": 108,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 70,
+      "rg4_return_edge_count": 69,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 70,
+      "ring_outward_crossings": 70,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(70,101,70)",
+      "support_sum_U": 8985,
+      "unpaired_34_hyperfine_contrast": [
+        "1233",
+        "327040"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "1",
+        "2"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "6",
+        "11"
+      ]
+    },
+    {
+      "A": 174,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-1836",
+        "1"
+      ],
+      "N": 104,
+      "P_load_total": 204,
+      "Pi_core_coord0": 9172,
+      "RD_core_coord0": 9173,
+      "T_val_independent": [
+        "1890",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "54",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "72",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 70,
+      "conditional_core_co_beat": [
+        "9173",
+        "9182"
+      ],
+      "coord0_seat_decl": "0|-::70:174:0:18<4:0:4::18>",
+      "delta_close_FRG": -192,
+      "excess_34": 34,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "35"
+      ],
+      "frg_valence_co_beat": [
+        "2",
+        "3"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Yb_174",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "7",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 9189,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 174,
+        "ledger_reference_support_sum": 9189,
+        "symbol": "Yb"
+      },
+      "open_valence_gates": 14,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "2",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 2,
+      "outer_seats_s": 4,
+      "outer_standing_pressure": 108,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 70,
+      "rg4_return_edge_count": 69,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 70,
+      "ring_outward_crossings": 70,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(70,104,70)",
+      "support_sum_U": 9189,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "1",
+        "2"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "6",
+        "11"
+      ]
+    },
+    {
+      "A": 176,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-1836",
+        "1"
+      ],
+      "N": 106,
+      "P_load_total": 216,
+      "Pi_core_coord0": 9308,
+      "RD_core_coord0": 9309,
+      "T_val_independent": [
+        "1890",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "54",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "72",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 70,
+      "conditional_core_co_beat": [
+        "3103",
+        "3106"
+      ],
+      "coord0_seat_decl": "0|-::70:176:0:18<4:0:4::18>",
+      "delta_close_FRG": -180,
+      "excess_34": 36,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "35"
+      ],
+      "frg_valence_co_beat": [
+        "2",
+        "3"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Yb_176",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "7",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 2,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 9325,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 174,
+        "ledger_reference_support_sum": 9189,
+        "symbol": "Yb"
+      },
+      "open_valence_gates": 14,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "2",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 2,
+      "outer_seats_s": 4,
+      "outer_standing_pressure": 108,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 70,
+      "rg4_return_edge_count": 69,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 70,
+      "ring_outward_crossings": 70,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(70,106,70)",
+      "support_sum_U": 9325,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "1",
+        "2"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "6",
+        "11"
+      ]
+    },
+    {
+      "A": 197,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-1998",
+        "1"
+      ],
+      "N": 118,
+      "P_load_total": 234,
+      "Pi_core_coord0": 10394,
+      "RD_core_coord0": 10395,
+      "T_val_independent": [
+        "2133",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "135",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "153",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 79,
+      "conditional_core_co_beat": [
+        "1155",
+        "1156"
+      ],
+      "coord0_seat_decl": "0|-::79:197:0:18<13:0:13::18>",
+      "delta_close_FRG": -162,
+      "excess_34": 39,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "5",
+        "79"
+      ],
+      "frg_valence_co_beat": [
+        "5",
+        "6"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Au_197",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "5",
+        "36"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 10447,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 197,
+        "ledger_reference_support_sum": 10447,
+        "symbol": "Au"
+      },
+      "open_valence_gates": 5,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "13",
+        "18"
+      ],
+      "outer_net_chiral_current": 27,
+      "outer_paired_12_duads": 6,
+      "outer_seats_s": 13,
+      "outer_standing_pressure": 351,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 79,
+      "rg4_return_edge_count": 78,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 79,
+      "ring_outward_crossings": 79,
+      "ring_signed_net_crossings": 0,
+      "role": "c18_odd_seat_extension",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(79,118,79)",
+      "support_sum_U": 10447,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        1,
+        0,
+        1
+      ],
+      "valence_S1_S2_duad": [
+        "5",
+        "8"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "51",
+        "80"
+      ]
+    },
+    {
+      "A": 199,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2016",
+        "1"
+      ],
+      "N": 119,
+      "P_load_total": 234,
+      "Pi_core_coord0": 10492,
+      "RD_core_coord0": 10493,
+      "T_val_independent": [
+        "2160",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "144",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "162",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 80,
+      "conditional_core_co_beat": [
+        "10493",
+        "10502"
+      ],
+      "coord0_seat_decl": "0|-::80:199:0:18<14:0:14::18>",
+      "delta_close_FRG": -162,
+      "excess_34": 39,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "15"
+      ],
+      "frg_valence_co_beat": [
+        "16",
+        "19"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Hg_199",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "9"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -3,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 10549,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 202,
+        "ledger_reference_support_sum": 10753,
+        "symbol": "Hg"
+      },
+      "open_valence_gates": 4,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "7",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 7,
+      "outer_seats_s": 14,
+      "outer_standing_pressure": 378,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 80,
+      "rg4_return_edge_count": 79,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 80,
+      "ring_outward_crossings": 80,
+      "ring_signed_net_crossings": 0,
+      "role": "c18_hyperfine_extension",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(80,119,80)",
+      "support_sum_U": 10549,
+      "unpaired_34_hyperfine_contrast": [
+        "411",
+        "46720"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "12",
+        "19"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "9",
+        "14"
+      ]
+    },
+    {
+      "A": 202,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2016",
+        "1"
+      ],
+      "N": 122,
+      "P_load_total": 252,
+      "Pi_core_coord0": 10696,
+      "RD_core_coord0": 10697,
+      "T_val_independent": [
+        "2160",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "144",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "162",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 80,
+      "conditional_core_co_beat": [
+        "10697",
+        "10706"
+      ],
+      "coord0_seat_decl": "0|-::80:202:0:18<14:0:14::18>",
+      "delta_close_FRG": -144,
+      "excess_34": 42,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "15"
+      ],
+      "frg_valence_co_beat": [
+        "16",
+        "19"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Hg_202",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "9"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 10753,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 202,
+        "ledger_reference_support_sum": 10753,
+        "symbol": "Hg"
+      },
+      "open_valence_gates": 4,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "7",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 7,
+      "outer_seats_s": 14,
+      "outer_standing_pressure": 378,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 80,
+      "rg4_return_edge_count": 79,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 80,
+      "ring_outward_crossings": 80,
+      "ring_signed_net_crossings": 0,
+      "role": "c18_paired_extension",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(80,122,80)",
+      "support_sum_U": 10753,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "12",
+        "19"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "9",
+        "14"
+      ]
+    },
+    {
+      "A": 206,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2052",
+        "1"
+      ],
+      "N": 124,
+      "P_load_total": 252,
+      "Pi_core_coord0": 10892,
+      "RD_core_coord0": 10893,
+      "T_val_independent": [
+        "2214",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "162",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "180",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 82,
+      "conditional_core_co_beat": [
+        "3631",
+        "3634"
+      ],
+      "coord0_seat_decl": "0|-::82:206:0:18<16:0:16::18>",
+      "delta_close_FRG": -144,
+      "excess_34": 42,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "3",
+        "41"
+      ],
+      "frg_valence_co_beat": [
+        "6",
+        "7"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Pb_206",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -2,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 10957,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 208,
+        "ledger_reference_support_sum": 11093,
+        "symbol": "Pb"
+      },
+      "open_valence_gates": 2,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "8",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 8,
+      "outer_seats_s": 16,
+      "outer_standing_pressure": 432,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 82,
+      "rg4_return_edge_count": 81,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 82,
+      "ring_outward_crossings": 82,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(82,124,82)",
+      "support_sum_U": 10957,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "9",
+        "14"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "15",
+        "23"
+      ]
+    },
+    {
+      "A": 207,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2052",
+        "1"
+      ],
+      "N": 125,
+      "P_load_total": 258,
+      "Pi_core_coord0": 10960,
+      "RD_core_coord0": 10961,
+      "T_val_independent": [
+        "2214",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "162",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "180",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 82,
+      "conditional_core_co_beat": [
+        "10961",
+        "10970"
+      ],
+      "coord0_seat_decl": "0|-::82:207:0:18<16:0:16::18>",
+      "delta_close_FRG": -138,
+      "excess_34": 43,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "3",
+        "41"
+      ],
+      "frg_valence_co_beat": [
+        "6",
+        "7"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Pb_207",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -1,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 11025,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 208,
+        "ledger_reference_support_sum": 11093,
+        "symbol": "Pb"
+      },
+      "open_valence_gates": 2,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "8",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 8,
+      "outer_seats_s": 16,
+      "outer_standing_pressure": 432,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 82,
+      "rg4_return_edge_count": 81,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 82,
+      "ring_outward_crossings": 82,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(82,125,82)",
+      "support_sum_U": 11025,
+      "unpaired_34_hyperfine_contrast": [
+        "3699",
+        "383104"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "9",
+        "14"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "15",
+        "23"
+      ]
+    },
+    {
+      "A": 208,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2052",
+        "1"
+      ],
+      "N": 126,
+      "P_load_total": 264,
+      "Pi_core_coord0": 11028,
+      "RD_core_coord0": 11029,
+      "T_val_independent": [
+        "2214",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "162",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "180",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 82,
+      "conditional_core_co_beat": [
+        "11029",
+        "11038"
+      ],
+      "coord0_seat_decl": "0|-::82:208:0:18<16:0:16::18>",
+      "delta_close_FRG": -132,
+      "excess_34": 44,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "3",
+        "41"
+      ],
+      "frg_valence_co_beat": [
+        "6",
+        "7"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Pb_208",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 11093,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 208,
+        "ledger_reference_support_sum": 11093,
+        "symbol": "Pb"
+      },
+      "open_valence_gates": 2,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "8",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 8,
+      "outer_seats_s": 16,
+      "outer_standing_pressure": 432,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 82,
+      "rg4_return_edge_count": 81,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 82,
+      "ring_outward_crossings": 82,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(82,126,82)",
+      "support_sum_U": 11093,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "9",
+        "14"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "15",
+        "23"
+      ]
+    },
+    {
+      "A": 209,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2070",
+        "1"
+      ],
+      "N": 126,
+      "P_load_total": 258,
+      "Pi_core_coord0": 11058,
+      "RD_core_coord0": 11059,
+      "T_val_independent": [
+        "2241",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "171",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "189",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 83,
+      "conditional_core_co_beat": [
+        "11059",
+        "11068"
+      ],
+      "coord0_seat_decl": "0|-::83:209:0:18<17:0:17::18>",
+      "delta_close_FRG": -138,
+      "excess_34": 43,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "19",
+        "249"
+      ],
+      "frg_valence_co_beat": [
+        "19",
+        "22"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Bi_209",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "36"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 11127,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 209,
+        "ledger_reference_support_sum": 11127,
+        "symbol": "Bi"
+      },
+      "open_valence_gates": 1,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "17",
+        "18"
+      ],
+      "outer_net_chiral_current": 27,
+      "outer_paired_12_duads": 8,
+      "outer_seats_s": 17,
+      "outer_standing_pressure": 459,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 83,
+      "rg4_return_edge_count": 82,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 83,
+      "ring_outward_crossings": 83,
+      "ring_signed_net_crossings": 0,
+      "role": "c18_open_gate_alpha_contrast",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(83,126,83)",
+      "support_sum_U": 11127,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        1,
+        0,
+        1
+      ],
+      "valence_S1_S2_duad": [
+        "57",
+        "88"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "21",
+        "32"
+      ]
+    },
+    {
+      "A": 210,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2088",
+        "1"
+      ],
+      "N": 126,
+      "P_load_total": 738,
+      "Pi_core_coord0": 11088,
+      "RD_core_coord0": 11089,
+      "T_val_independent": [
+        "2268",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "180",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "198",
+        "1"
+      ],
+      "X_shedding": 342,
+      "Z": 84,
+      "conditional_core_co_beat": [
+        "11089",
+        "11098"
+      ],
+      "coord0_seat_decl": "0|-::84:210:0:18<18:0:18::18>",
+      "delta_close_FRG": 342,
+      "excess_34": 42,
+      "expose_top_triggered": 1,
+      "exposed_outer_rung": 7,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "5",
+        "63"
+      ],
+      "frg_valence_co_beat": [
+        "20",
+        "23"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Po_210",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "0",
+        "1"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 1,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 11161,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 209,
+        "ledger_reference_support_sum": 11093,
+        "symbol": "Po"
+      },
+      "open_valence_gates": 0,
+      "outer_dwell_admissible": 0,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "1",
+        "1"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 9,
+      "outer_seats_s": 18,
+      "outer_standing_pressure": 486,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "CEILING_SATURATED_EXPOSE_TOP_SHEDDING",
+      "retained_inner_rungs": 6,
+      "rg1_direct_edge_count": 84,
+      "rg4_return_edge_count": 83,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 84,
+      "ring_outward_crossings": 84,
+      "ring_signed_net_crossings": 0,
+      "role": "rc052_canonical",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(84,126,84)",
+      "support_sum_U": 11161,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "15",
+        "23"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "33",
+        "50"
+      ]
+    },
+    {
+      "A": 222,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-66312",
+        "29"
+      ],
+      "N": 136,
+      "P_load_total": 300,
+      "Pi_core_coord0": 11828,
+      "RD_core_coord0": 11829,
+      "T_val_independent": [
+        "2322",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "1026",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "54",
+        "1"
+      ],
+      "X_shedding": 0,
+      "Z": 86,
+      "conditional_core_co_beat": [
+        "3943",
+        "3946"
+      ],
+      "coord0_seat_decl": "0|-::86:222:0:20<2:0:2::20>",
+      "delta_close_FRG": -204,
+      "excess_34": 50,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "19",
+        "1247"
+      ],
+      "frg_valence_co_beat": [
+        "38",
+        "67"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "Rn_222",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "9",
+        "20"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 11837,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 222,
+        "ledger_reference_support_sum": 11837,
+        "symbol": "Rn"
+      },
+      "open_valence_gates": 18,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "1",
+        "10"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 1,
+      "outer_seats_s": 2,
+      "outer_standing_pressure": 54,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 86,
+      "rg4_return_edge_count": 85,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 86,
+      "ring_outward_crossings": 86,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_actinide_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(86,136,86)",
+      "support_sum_U": 11837,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "57",
+        "134"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "A": 226,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-67392",
+        "29"
+      ],
+      "N": 138,
+      "P_load_total": 300,
+      "Pi_core_coord0": 12024,
+      "RD_core_coord0": 12025,
+      "T_val_independent": [
+        "2376",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "1512",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "2052",
+        "29"
+      ],
+      "X_shedding": 0,
+      "Z": 88,
+      "conditional_core_co_beat": [
+        "12025",
+        "12034"
+      ],
+      "coord0_seat_decl": "0|-::88:226:0:20<4:0:4::20>",
+      "delta_close_FRG": -204,
+      "excess_34": 50,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "7",
+        "319"
+      ],
+      "frg_valence_co_beat": [
+        "56",
+        "85"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "Ra_226",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "2",
+        "5"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12041,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 226,
+        "ledger_reference_support_sum": 12041,
+        "symbol": "Ra"
+      },
+      "open_valence_gates": 16,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "1",
+        "5"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 2,
+      "outer_seats_s": 4,
+      "outer_standing_pressure": 108,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 88,
+      "rg4_return_edge_count": 87,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 88,
+      "ring_outward_crossings": 88,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_actinide_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(88,138,88)",
+      "support_sum_U": 12041,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "42",
+        "85"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "19",
+        "35"
+      ]
+    },
+    {
+      "A": 232,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-68472",
+        "29"
+      ],
+      "N": 142,
+      "P_load_total": 312,
+      "Pi_core_coord0": 12356,
+      "RD_core_coord0": 12357,
+      "T_val_independent": [
+        "2430",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "1998",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "2538",
+        "29"
+      ],
+      "X_shedding": 0,
+      "Z": 90,
+      "conditional_core_co_beat": [
+        "1373",
+        "1374"
+      ],
+      "coord0_seat_decl": "0|-::90:232:0:20<6:0:6::20>",
+      "delta_close_FRG": -192,
+      "excess_34": 52,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "37",
+        "1305"
+      ],
+      "frg_valence_co_beat": [
+        "74",
+        "103"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "Th_232",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "7",
+        "20"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12381,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 232,
+        "ledger_reference_support_sum": 12381,
+        "symbol": "Th"
+      },
+      "open_valence_gates": 14,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "3",
+        "10"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 3,
+      "outer_seats_s": 6,
+      "outer_standing_pressure": 162,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 90,
+      "rg4_return_edge_count": 89,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 90,
+      "ring_outward_crossings": 90,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_actinide_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(90,142,90)",
+      "support_sum_U": 12381,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "111",
+        "206"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "47",
+        "82"
+      ]
+    },
+    {
+      "A": 235,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-69552",
+        "29"
+      ],
+      "N": 143,
+      "P_load_total": 306,
+      "Pi_core_coord0": 12484,
+      "RD_core_coord0": 12485,
+      "T_val_independent": [
+        "2484",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "2484",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "3024",
+        "29"
+      ],
+      "X_shedding": 0,
+      "Z": 92,
+      "conditional_core_co_beat": [
+        "12485",
+        "12494"
+      ],
+      "coord0_seat_decl": "0|-::92:235:0:20<8:0:8::20>",
+      "delta_close_FRG": -198,
+      "excess_34": 51,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "29"
+      ],
+      "frg_valence_co_beat": [
+        "92",
+        "121"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "U_235",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "3",
+        "10"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -3,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12517,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 238,
+        "ledger_reference_support_sum": 12721,
+        "symbol": "U"
+      },
+      "open_valence_gates": 12,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "2",
+        "5"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 4,
+      "outer_seats_s": 8,
+      "outer_standing_pressure": 216,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 92,
+      "rg4_return_edge_count": 91,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 92,
+      "ring_outward_crossings": 92,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_actinide_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(92,143,92)",
+      "support_sum_U": 12517,
+      "unpaired_34_hyperfine_contrast": [
+        "1233",
+        "270976"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "69",
+        "121"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "28",
+        "47"
+      ]
+    },
+    {
+      "A": 238,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-69552",
+        "29"
+      ],
+      "N": 146,
+      "P_load_total": 324,
+      "Pi_core_coord0": 12688,
+      "RD_core_coord0": 12689,
+      "T_val_independent": [
+        "2484",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "2484",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "3024",
+        "29"
+      ],
+      "X_shedding": 0,
+      "Z": 92,
+      "conditional_core_co_beat": [
+        "12689",
+        "12698"
+      ],
+      "coord0_seat_decl": "0|-::92:238:0:20<8:0:8::20>",
+      "delta_close_FRG": -180,
+      "excess_34": 54,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "1",
+        "29"
+      ],
+      "frg_valence_co_beat": [
+        "92",
+        "121"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "U_238",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "3",
+        "10"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12721,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 238,
+        "ledger_reference_support_sum": 12721,
+        "symbol": "U"
+      },
+      "open_valence_gates": 12,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "2",
+        "5"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 4,
+      "outer_seats_s": 8,
+      "outer_standing_pressure": 216,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 92,
+      "rg4_return_edge_count": 91,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 92,
+      "ring_outward_crossings": 92,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_actinide_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(92,146,92)",
+      "support_sum_U": 12721,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "69",
+        "121"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "28",
+        "47"
+      ]
+    },
+    {
+      "A": 239,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-70632",
+        "29"
+      ],
+      "N": 145,
+      "P_load_total": 306,
+      "Pi_core_coord0": 12680,
+      "RD_core_coord0": 12681,
+      "T_val_independent": [
+        "2538",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "2970",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "3510",
+        "29"
+      ],
+      "X_shedding": 0,
+      "Z": 94,
+      "conditional_core_co_beat": [
+        "1409",
+        "1410"
+      ],
+      "coord0_seat_decl": "0|-::94:239:0:20<10:0:10::20>",
+      "delta_close_FRG": -198,
+      "excess_34": 51,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "55",
+        "1363"
+      ],
+      "frg_valence_co_beat": [
+        "110",
+        "139"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "Pu_239",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "4"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -5,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12721,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 244,
+        "ledger_reference_support_sum": 13061,
+        "symbol": "Pu"
+      },
+      "open_valence_gates": 10,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "1",
+        "2"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 5,
+      "outer_seats_s": 10,
+      "outer_standing_pressure": 270,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "retained_inner_rungs": 8,
+      "rg1_direct_edge_count": 94,
+      "rg4_return_edge_count": 93,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 94,
+      "ring_outward_crossings": 94,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_hinge_seat",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(94,145,94)",
+      "support_sum_U": 12721,
+      "unpaired_34_hyperfine_contrast": [
+        "67815",
+        "12735872"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "165",
+        "278"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "65",
+        "106"
+      ]
+    },
+    {
+      "A": 267,
+      "C_close_FRG": 504,
+      "C_val_cross_return": [
+        "-76032",
+        "29"
+      ],
+      "N": 163,
+      "P_load_total": 894,
+      "Pi_core_coord0": 14204,
+      "RD_core_coord0": 14205,
+      "T_val_independent": [
+        "2808",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "5400",
+        "29"
+      ],
+      "T_val_single_edge_removed": [
+        "5940",
+        "29"
+      ],
+      "X_shedding": 390,
+      "Z": 104,
+      "conditional_core_co_beat": [
+        "4735",
+        "4738"
+      ],
+      "coord0_seat_decl": "0|-::104:267:0:20<20:0:20::20>",
+      "delta_close_FRG": 390,
+      "excess_34": 59,
+      "expose_top_triggered": 1,
+      "exposed_outer_rung": 8,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "25",
+        "377"
+      ],
+      "frg_valence_co_beat": [
+        "200",
+        "229"
+      ],
+      "group_m": 10,
+      "grouped_all_returns_active": 1,
+      "id": "Rf_267",
+      "inner_filled_12_gates": 84,
+      "inner_ring_L": 18,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "0",
+        "1"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 14285,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 267,
+        "ledger_reference_support_sum": 14285,
+        "symbol": "Rf"
+      },
+      "open_valence_gates": 0,
+      "outer_dwell_admissible": 0,
+      "outer_enclosure_L": 20,
+      "outer_gate_density": [
+        "1",
+        "1"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 10,
+      "outer_seats_s": 20,
+      "outer_standing_pressure": 540,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "CEILING_SATURATED_EXPOSE_TOP_SHEDDING",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 104,
+      "rg4_return_edge_count": 103,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 104,
+      "ring_outward_crossings": 104,
+      "ring_signed_net_crossings": 0,
+      "role": "c20_ceiling_endpoint",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(104,163,104)",
+      "support_sum_U": 14285,
+      "unpaired_34_hyperfine_contrast": [
+        "30825",
+        "3522688"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "150",
+        "229"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "55",
+        "83"
+      ]
+    },
+    {
+      "A": 286,
+      "C_close_FRG": 624,
+      "C_val_cross_return": [
+        "-92394",
+        "31"
+      ],
+      "N": 172,
+      "P_load_total": 348,
+      "Pi_core_coord0": 15116,
+      "RD_core_coord0": 15117,
+      "T_val_independent": [
+        "3078",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "3024",
+        "31"
+      ],
+      "T_val_single_edge_removed": [
+        "3618",
+        "31"
+      ],
+      "X_shedding": 0,
+      "Z": 114,
+      "conditional_core_co_beat": [
+        "5039",
+        "5042"
+      ],
+      "coord0_seat_decl": "0|-::114:286:0:22<10:0:10::22>",
+      "delta_close_FRG": -276,
+      "excess_34": 58,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "56",
+        "1767"
+      ],
+      "frg_valence_co_beat": [
+        "112",
+        "143"
+      ],
+      "group_m": 11,
+      "grouped_all_returns_active": 1,
+      "id": "Fl_286",
+      "inner_filled_12_gates": 104,
+      "inner_ring_L": 20,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "3",
+        "11"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -3,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 15157,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 289,
+        "ledger_reference_support_sum": 15361,
+        "symbol": "Fl"
+      },
+      "open_valence_gates": 12,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 22,
+      "outer_gate_density": [
+        "5",
+        "11"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 5,
+      "outer_seats_s": 10,
+      "outer_standing_pressure": 270,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 9,
+      "rg1_direct_edge_count": 114,
+      "rg4_return_edge_count": 113,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 114,
+      "ring_outward_crossings": 114,
+      "ring_signed_net_crossings": 0,
+      "role": "c22_superheavy_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(114,172,114)",
+      "support_sum_U": 15157,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "84",
+        "143"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "67",
+        "110"
+      ]
+    },
+    {
+      "A": 290,
+      "C_close_FRG": 624,
+      "C_val_cross_return": [
+        "-93582",
+        "31"
+      ],
+      "N": 174,
+      "P_load_total": 348,
+      "Pi_core_coord0": 15312,
+      "RD_core_coord0": 15313,
+      "T_val_independent": [
+        "3132",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "3510",
+        "31"
+      ],
+      "T_val_single_edge_removed": [
+        "4104",
+        "31"
+      ],
+      "X_shedding": 0,
+      "Z": 116,
+      "conditional_core_co_beat": [
+        "15313",
+        "15322"
+      ],
+      "coord0_seat_decl": "0|-::116:290:0:22<12:0:12::22>",
+      "delta_close_FRG": -276,
+      "excess_34": 58,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "65",
+        "1798"
+      ],
+      "frg_valence_co_beat": [
+        "130",
+        "161"
+      ],
+      "group_m": 11,
+      "grouped_all_returns_active": 1,
+      "id": "Lv_290",
+      "inner_filled_12_gates": 104,
+      "inner_ring_L": 20,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "5",
+        "22"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": -3,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 15361,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 293,
+        "ledger_reference_support_sum": 15565,
+        "symbol": "Lv"
+      },
+      "open_valence_gates": 10,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 22,
+      "outer_gate_density": [
+        "6",
+        "11"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 6,
+      "outer_seats_s": 12,
+      "outer_standing_pressure": 324,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 9,
+      "rg1_direct_edge_count": 116,
+      "rg4_return_edge_count": 115,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 116,
+      "ring_outward_crossings": 116,
+      "ring_signed_net_crossings": 0,
+      "role": "c22_superheavy_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(116,174,116)",
+      "support_sum_U": 15361,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "195",
+        "322"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "38",
+        "61"
+      ]
+    },
+    {
+      "A": 294,
+      "C_close_FRG": 624,
+      "C_val_cross_return": [
+        "-94770",
+        "31"
+      ],
+      "N": 176,
+      "P_load_total": 348,
+      "Pi_core_coord0": 15508,
+      "RD_core_coord0": 15509,
+      "T_val_independent": [
+        "3186",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "3996",
+        "31"
+      ],
+      "T_val_single_edge_removed": [
+        "4590",
+        "31"
+      ],
+      "X_shedding": 0,
+      "Z": 118,
+      "conditional_core_co_beat": [
+        "15509",
+        "15518"
+      ],
+      "coord0_seat_decl": "0|-::118:294:0:22<14:0:14::22>",
+      "delta_close_FRG": -276,
+      "excess_34": 58,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "74",
+        "1829"
+      ],
+      "frg_valence_co_beat": [
+        "148",
+        "179"
+      ],
+      "group_m": 11,
+      "grouped_all_returns_active": 1,
+      "id": "Og_294",
+      "inner_filled_12_gates": 104,
+      "inner_ring_L": 20,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "2",
+        "11"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 0,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 15565,
+        "ledger_assigned_route": "surplus",
+        "ledger_reference_a": 294,
+        "ledger_reference_support_sum": 15565,
+        "symbol": "Og"
+      },
+      "open_valence_gates": 8,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 22,
+      "outer_gate_density": [
+        "7",
+        "11"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 7,
+      "outer_seats_s": 14,
+      "outer_standing_pressure": 378,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "retained_inner_rungs": 9,
+      "rg1_direct_edge_count": 118,
+      "rg4_return_edge_count": 117,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 118,
+      "ring_outward_crossings": 118,
+      "ring_signed_net_crossings": 0,
+      "role": "c22_superheavy_chain",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(118,176,118)",
+      "support_sum_U": 15565,
+      "unpaired_34_hyperfine_contrast": [
+        "0",
+        "1"
+      ],
+      "unpaired_parity": [
+        0,
+        0,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "111",
+        "179"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "85",
+        "134"
+      ]
+    },
+    {
+      "A": 231,
+      "C_close_FRG": 396,
+      "C_val_cross_return": [
+        "-2052",
+        "1"
+      ],
+      "N": 149,
+      "P_load_total": 402,
+      "Pi_core_coord0": 12592,
+      "RD_core_coord0": 12593,
+      "T_val_independent": [
+        "2214",
+        "1"
+      ],
+      "T_val_recurrent": [
+        "162",
+        "1"
+      ],
+      "T_val_single_edge_removed": [
+        "180",
+        "1"
+      ],
+      "X_shedding": 6,
+      "Z": 82,
+      "conditional_core_co_beat": [
+        "12593",
+        "12602"
+      ],
+      "coord0_seat_decl": "0|-::82:231:0:18<16:0:16::18>",
+      "delta_close_FRG": 6,
+      "excess_34": 67,
+      "expose_top_triggered": 0,
+      "exposed_outer_rung": 0,
+      "frg_operativity_Op": 1,
+      "frg_screening_ratio": [
+        "3",
+        "41"
+      ],
+      "frg_valence_co_beat": [
+        "6",
+        "7"
+      ],
+      "group_m": 9,
+      "grouped_all_returns_active": 1,
+      "id": "Pb_231_overload_control",
+      "inner_filled_12_gates": 66,
+      "inner_ring_L": 16,
+      "inner_ring_seat_admissible": 0,
+      "intra_prep_radial_occupancy_slope": [
+        "1",
+        "18"
+      ],
+      "matter1_ledger_join": {
+        "delta_a_from_ledger_reference": 23,
+        "exact_68_delta_a_shift_verified": 1,
+        "isotope_support_sum_U": 12657,
+        "ledger_assigned_route": "neutral",
+        "ledger_reference_a": 208,
+        "ledger_reference_support_sum": 11093,
+        "symbol": "Pb"
+      },
+      "open_valence_gates": 2,
+      "outer_dwell_admissible": 1,
+      "outer_enclosure_L": 18,
+      "outer_gate_density": [
+        "8",
+        "9"
+      ],
+      "outer_net_chiral_current": 0,
+      "outer_paired_12_duads": 8,
+      "outer_seats_s": 16,
+      "outer_standing_pressure": 432,
+      "readout_kind": "frg_screened_ring_ratio",
+      "regime": "CORE_34_EXCESS_OVERLOAD_OPEN_VALENCE",
+      "retained_inner_rungs": 7,
+      "rg1_direct_edge_count": 82,
+      "rg4_return_edge_count": 81,
+      "rg8_identity_residual": [
+        "0",
+        "1"
+      ],
+      "ring_inward_crossings": 82,
+      "ring_outward_crossings": 82,
+      "ring_signed_net_crossings": 0,
+      "role": "diagnostic_open_valence_overload_control",
+      "single_edge_operativity_Op": 1,
+      "single_edge_operativity_mode": "occupancy_assigned_algebraic_sensitivity",
+      "single_edge_removed_id": "e_outer_peer_0",
+      "species_tuple": "(82,149,82)",
+      "support_sum_U": 12657,
+      "unpaired_34_hyperfine_contrast": [
+        "3699",
+        "383104"
+      ],
+      "unpaired_parity": [
+        0,
+        1,
+        0
+      ],
+      "valence_S1_S2_duad": [
+        "9",
+        "14"
+      ],
+      "valence_S1_S2_restored_residual": [
+        "0",
+        "1"
+      ],
+      "valence_S1_S2_single_edge_removed": [
+        "15",
+        "23"
+      ]
+    }
+  ],
+  "max_group_m": 11,
+  "model_scope_gate": "DECLARED_MULTI_SHELL_FRG_AWARENESS_MODEL",
+  "passivity_audit": {
+    "byte_for_byte_identical": 1,
+    "committed_edge_bytes": 138527,
+    "committed_edge_count": 3084,
+    "committed_edges_trace_off_sha256": "401429ebf16e75722b15538a6493abca9d613d35eed09398c5e50a48e30c7017",
+    "committed_edges_trace_on_sha256": "401429ebf16e75722b15538a6493abca9d613d35eed09398c5e50a48e30c7017",
+    "traced_sensor_bips": 306,
+    "traced_sensor_inward": 541,
+    "traced_sensor_outward": 542,
+    "traced_sensor_signed_net_outward": 1
+  },
+  "physical_prediction": false,
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "schema_version": 1,
+  "single_control_reos_audits": [
+    {
+      "audit_id": "Xe_132_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "16",
+        "1"
+      ],
+      "control_2": [
+        "18",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "1",
+        "4"
+      ],
+      "density_2": [
+        "2",
+        "9"
+      ],
+      "fixed_outer_seats_s": 4,
+      "fixed_species_tuple": "(54,78,54)",
+      "reos_lambda_a": [
+        "1",
+        "72"
+      ],
+      "shedding_1": [
+        "0",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Yb_174_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "18",
+        "1"
+      ],
+      "control_2": [
+        "20",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "2",
+        "9"
+      ],
+      "density_2": [
+        "1",
+        "5"
+      ],
+      "fixed_outer_seats_s": 4,
+      "fixed_species_tuple": "(70,104,70)",
+      "reos_lambda_a": [
+        "1",
+        "90"
+      ],
+      "shedding_1": [
+        "0",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Pb_208_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "18",
+        "1"
+      ],
+      "control_2": [
+        "20",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "8",
+        "9"
+      ],
+      "density_2": [
+        "4",
+        "5"
+      ],
+      "fixed_outer_seats_s": 16,
+      "fixed_species_tuple": "(82,126,82)",
+      "reos_lambda_a": [
+        "2",
+        "45"
+      ],
+      "shedding_1": [
+        "0",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Po_210_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "18",
+        "1"
+      ],
+      "control_2": [
+        "20",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "1",
+        "1"
+      ],
+      "density_2": [
+        "9",
+        "10"
+      ],
+      "fixed_outer_seats_s": 18,
+      "fixed_species_tuple": "(84,126,84)",
+      "reos_lambda_a": [
+        "1",
+        "20"
+      ],
+      "shedding_1": [
+        "342",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "171",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Pu_239_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "20",
+        "1"
+      ],
+      "control_2": [
+        "22",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "1",
+        "2"
+      ],
+      "density_2": [
+        "5",
+        "11"
+      ],
+      "fixed_outer_seats_s": 10,
+      "fixed_species_tuple": "(94,145,94)",
+      "reos_lambda_a": [
+        "1",
+        "44"
+      ],
+      "shedding_1": [
+        "0",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Rf_267_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "20",
+        "1"
+      ],
+      "control_2": [
+        "22",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "1",
+        "1"
+      ],
+      "density_2": [
+        "10",
+        "11"
+      ],
+      "fixed_outer_seats_s": 20,
+      "fixed_species_tuple": "(104,163,104)",
+      "reos_lambda_a": [
+        "1",
+        "22"
+      ],
+      "shedding_1": [
+        "390",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "195",
+        "1"
+      ]
+    },
+    {
+      "audit_id": "Og_294_fixed_inventory_enclosure_step",
+      "comparison_kind": "single_control_occupancy_model_reos",
+      "control_1": [
+        "22",
+        "1"
+      ],
+      "control_2": [
+        "24",
+        "1"
+      ],
+      "control_name": "outer_enclosure_L",
+      "density_1": [
+        "7",
+        "11"
+      ],
+      "density_2": [
+        "7",
+        "12"
+      ],
+      "fixed_outer_seats_s": 14,
+      "fixed_species_tuple": "(118,176,118)",
+      "reos_lambda_a": [
+        "7",
+        "264"
+      ],
+      "shedding_1": [
+        "0",
+        "1"
+      ],
+      "shedding_2": [
+        "0",
+        "1"
+      ],
+      "shedding_reos_lambda_a": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "volume_ii_hold_gate": "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS"
+}
