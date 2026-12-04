@@ -11,7 +11,8 @@
   headers: (),
   cells: (),
   size: 7.4pt,
-  inset: (x: 2.4pt, y: 2.6pt),
+  inset: (x: 2.8pt, y: 2.6pt),
+  column-gutter: 0pt,
   filter-col: none,
   filter-values: none,
 ) = {
@@ -24,6 +25,11 @@
   } else {
     raw-rows
   }
+  let eff-inset = if type(inset) == dictionary {
+    (x: calc.max(2.6pt, inset.at("x", default: 2.8pt)), y: inset.at("y", default: 2.4pt))
+  } else {
+    inset
+  }
   let eff-raw-size = calc.max(5.8pt, size * 0.88)
   let eff-sub-size = calc.max(5.8pt, size * 0.90)
   let eff-leading = if size <= 7.5pt { 0.40em } else { 0.44em }
@@ -33,7 +39,8 @@
   table(
     columns: columns,
     align: align,
-    inset: inset,
+    inset: eff-inset,
+    column-gutter: column-gutter,
     ..(if headers.len() > 0 { (table.header(toprule, ..headers, midrule),) } else { (toprule,) }),
     ..rows.map(r => cells.map(spec => _aod-render-csv-cell(r, spec, eff-sub-size))).flatten(),
     bottomrule,
@@ -61,8 +68,14 @@
   headers: (),
   rows: (),
   size: 7.0pt,
-  inset: (x: 2.2pt, y: 2.3pt),
+  inset: (x: 2.6pt, y: 2.3pt),
+  column-gutter: 0pt,
 ) = {
+  let eff-inset = if type(inset) == dictionary {
+    (x: calc.max(2.4pt, inset.at("x", default: 2.6pt)), y: inset.at("y", default: 2.3pt))
+  } else {
+    inset
+  }
   let eff-raw-size = calc.max(5.8pt, size * 0.88)
   let eff-leading = if size <= 7.5pt { 0.40em } else { 0.44em }
   set text(size: size)
@@ -71,7 +84,8 @@
   table(
     columns: columns,
     align: align,
-    inset: inset,
+    inset: eff-inset,
+    column-gutter: column-gutter,
     ..(if headers.len() > 0 { (table.header(toprule, ..headers, midrule),) } else { (toprule,) }),
     ..rows.flatten(),
     bottomrule,

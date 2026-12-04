@@ -1,4 +1,4 @@
-# Fixture 05: Coupled Light/Heavy Preparation Pilots & Section 11 Common-Gain Countermodel (`manual2/dec/05_coupled_pilots_and_countermodel.dec`).
+# Fixture 05: Coupled Light/Heavy Preparation Pilots & Sec. 7.1 Common-Gain Countermodel (`manual2/dec/05_coupled_pilots_and_countermodel.dec`).
 
 use local::calculus:
     m2_verify_coupled_pilots_and_countermodel
@@ -6,6 +6,10 @@ use local::calculus:
 dec main() -> ():
     let cp = m2_verify_coupled_pilots_and_countermodel()
     assert cp.h1_delta_ko == 779 and cp.h2_delta_ko == 44 and cp.h3_delta_ko == 44
+    assert cp.hdt_1r_var_j == [0, 81, 3721, 3802, 22490, 22571]
+    assert cp.he4_bare.outer_commit == 40661 and cp.he4_neut.outer_commit == 40749
+    assert cp.li7_bare.outer_commit == 42333 and cp.li7_neut.outer_commit == 42465
+    assert cp.q4_survival_s == [1, 1, 1, 5 / 6, 3 / 4, 3 / 5, 19 / 36, 703 / 1680, 211 / 576]
     assert cp.h_neutral_2r.mean_ko == (20593 / 2)
     assert cp.h_neutral_2r.var_j == 162
     assert cp.h_neutral_2r.var_ko == (301401 / 4)

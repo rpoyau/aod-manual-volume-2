@@ -1,7 +1,7 @@
 # Post-Freeze Quarantine & Source-Bound Verifier (`manual2/dec/qext_quarantine.dec`).
 # Enforces SHA-256 authentication on `manual2/data/qext/sources/*`, exact line-locator verification
 # against `ame2020.txt` & `nubase2020.txt`, zero-float exact-`num` 12x12 AME2020 covariance pivot/gate
-# verification (ZERO floats, ZERO `sqrt`), and Section 13 `heavy_metals/*.json` verification.
+# verification (ZERO floats, ZERO `sqrt`), and Section 8 `heavy_metals/*.json` verification.
 
 use aod::sys:
     read_file, sha256_hex, num_to_text
@@ -16,7 +16,7 @@ use dec::stdlib::json:
 use local::roster_1_118:
     M2CompanionSpec, m2_companion_specs
 use local::calculus:
-    M2NuclideEval, M2RosterSummary, M2Heavy23RowEval, M2HeavySection13Summary, M2CoupledSummary,
+    M2NuclideEval, M2RosterSummary, M2Heavy23RowEval, M2HeavySec8Summary, M2CoupledSummary,
     m2_min, m2_max, m2_pow_int, m2_closure_regime_name,
     m2_half_last_digit_compatible, m2_assert_qext_residual_gate
 use dec::stdlib::q4:
@@ -28,7 +28,6 @@ const SHA_HYPERFINE_INV_JSON: [num] = "487f08751082a1fe528c46350b16153984a54d3c1
 const SHA_DT_EXT_JSON: [num] = "30251fef71a7304b3b71830e6c5110398afe9d1604fde0f919cbf4bcfd489f1a"
 const SHA_AME_HEAVY12_COV_JSON: [num] = "c1df74293b148b1a6db1ba84b0ec1c2352c72f0a23843e1c796378de88618016"
 const SHA_PASSIVITY_EDGES: [num] = "401429ebf16e75722b15538a6493abca9d613d35eed09398c5e50a48e30c7017"
-const SHA_HIST_FRG_SHELLS: [num] = "1d9af4580ded57352d0e062e4795d7fa219fdfa04aca80daa8400d38b06c4d52"
 
 struct M2QextSourcesAuth:
     ame_sha: [num]
@@ -76,6 +75,9 @@ struct M2QextCsvAudit:
     precision_rows_verified: num
     companion_rows_verified: num
     h_over_cs_rat: num
+    sn_d_kev: num
+    sn_d_sd_lo_kev: num
+    sn_d_sd_hi_kev: num
 
 struct M2MassCovAudit:
     file_sha: [num]
@@ -476,6 +478,21 @@ dec m2_verify_qext_csvs(root_prefix: [num], auth: M2QextSourcesAuth, roster: M2R
     let cs_q = parse_printed_rational(cs_hz_s, 0)
     let h_cs_q = h1_q / cs_q
     assert h_cs_q == (177550718971 / 1149078971250)
+    let n1_a = m2_parse_ame_line_at(auth.ame_lines, 37)
+    let h1_a = m2_parse_ame_line_at(auth.ame_lines, 38)
+    let h2_a = m2_parse_ame_line_at(auth.ame_lines, 39)
+    assert n1_a.z_num == 0 and n1_a.a_mass == 1 and n1_a.symbol == "n"
+    assert h1_a.z_num == 1 and h1_a.a_mass == 1 and h1_a.symbol == "H"
+    assert h2_a.z_num == 1 and h2_a.a_mass == 2 and h2_a.symbol == "H"
+    let sn_d_q = parse_printed_rational(n1_a.mass_excess_kev, 0) + parse_printed_rational(h1_a.mass_excess_kev, 0) - parse_printed_rational(h2_a.mass_excess_kev, 0)
+    let u_n1 = parse_printed_rational(n1_a.mass_excess_unc_kev, 0)
+    let u_h1 = parse_printed_rational(h1_a.mass_excess_unc_kev, 0)
+    let u_h2 = parse_printed_rational(h2_a.mass_excess_unc_kev, 0)
+    let sn_d_sum = u_n1 + u_h1 + u_h2
+    let sn_d_max = m2_max(u_n1, m2_max(u_h1, u_h2))
+    let sn_d_lo = m2_max(0, (2 * sn_d_max) - sn_d_sum)
+    let sn_d_hi = sn_d_sum
+    assert sn_d_q == (2224566229 / 1000000) and sn_d_lo == (412 / 1000000) and sn_d_hi == (468 / 1000000)
     let fe56_a = m2_parse_ame_line_at(auth.ame_lines, 547)
     let ni62_a = m2_parse_ame_line_at(auth.ame_lines, 629)
     let pb208_a = m2_parse_ame_line_at(auth.ame_lines, 2878)
@@ -501,7 +518,7 @@ dec m2_verify_qext_csvs(root_prefix: [num], auth: M2QextSourcesAuth, roster: M2R
     assert prec_tbl.rows[10][2] == og294_n.half_life_disp and prec_tbl.rows[10][3] == og294_n.half_life_unc
     assert prec_tbl.rows[11][0] == "QEXT-FL298-TARGET" and prec_tbl.rows[11][2] == "unobserved"
     assert m2_rebuild_csv_bytes_loop(prec_tbl, 0, 12, [m2_csv_line(prec_tbl.headers)]) == prec_raw
-    M2QextCsvAudit(sha256_hex(anc_raw), sha256_hex(prec_raw), sha256_hex(comp_raw), 118, 118, 12, 10, h_cs_q)
+    M2QextCsvAudit(sha256_hex(anc_raw), sha256_hex(prec_raw), sha256_hex(comp_raw), 118, 118, 12, 10, h_cs_q, sn_d_q, sn_d_lo, sn_d_hi)
 
 # ============================================================================
 # Section 4: Exact Rational 12x12 AME2020 Mass Covariance Verifier (2c)
@@ -820,7 +837,7 @@ dec m2_verify_heavy_mass_covariance(root_prefix: [num], auth: M2QextSourcesAuth)
     M2MassCovAudit(sha256_hex(mc_raw), psd_rank, diag.compat_cnt, diag.incompat_cnt, 3, 2, v_sn, v_d2n, v_qpu, sigma[9][9])
 
 # ============================================================================
-# Section 5: Section 13 `heavy_metals/{protocol,frg_shells,coupled_heavy,qext_observations,report}.json` (2d)
+# Section 5: Section 8 `heavy_metals/{protocol,frg_shells,coupled_heavy,qext_observations,report}.json` (2d)
 # ============================================================================
 
 dec m2_pad2(v: num) -> [num]:
@@ -977,7 +994,22 @@ dec m2_verify_nubase_crosscheck_step(doc: JsonDoc, nc_arr: [num], rows_23: [M2He
     assert jreq_str(doc, jobj_req(doc, oid, "branches_token")) == nrec.branches_raw
     m2_verify_nubase_crosschecks_loop(doc, nc_arr, rows_23, nub_lines, idx + 1, n)
 
-dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, sec13: M2HeavySection13Summary, coupled: M2CoupledSummary) -> M2HeavySuiteAudit:
+dec m2_verify_protocol_main_files_loop(pr_doc: JsonDoc, mf_arr: [num], root_prefix: [num], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_verify_protocol_main_file_step(pr_doc, mf_arr, root_prefix, idx, n),
+    )
+
+dec m2_verify_protocol_main_file_step(pr_doc: JsonDoc, mf_arr: [num], root_prefix: [num], idx: num, n: num) -> num:
+    let fid = mf_arr[idx]
+    let rel_p = jreq_str(pr_doc, jobj_req(pr_doc, fid, "path"))
+    let exp_sha = jreq_str(pr_doc, jobj_req(pr_doc, fid, "sha256"))
+    assert starts_with(rel_p, "typst/sections/") and (not contains_text(rel_p, ".tex"))
+    assert sha256_hex(read_file(m2_rpath(root_prefix, rel_p))) == exp_sha
+    m2_verify_protocol_main_files_loop(pr_doc, mf_arr, root_prefix, idx + 1, n)
+
+dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, sec8: M2HeavySec8Summary, coupled: M2CoupledSummary) -> M2HeavySuiteAudit:
     let pr_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/heavy_metals/protocol.json"))
     let frg_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/heavy_metals/frg_shells.json"))
     let cp_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/heavy_metals/coupled_heavy.json"))
@@ -1002,25 +1034,41 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert len(jreq_arr(pr_doc, jobj_req(pr_doc, pr_doc.root, "coupled_preparations"))) == 5
     assert len(jreq_arr(pr_doc, jobj_req(pr_doc, pr_doc.root, "stoichiometry_chains"))) == 5
     assert jreq_str(pr_doc, jobj_req(pr_doc, pr_doc.root, "target_access_in_prediction")) == "forbidden"
+    let reg_doc = loads_zero_float(read_file(m2_rpath(root_prefix, "typst/lib/main_registry.json")))
+    let live_main_dig = jreq_str(reg_doc, jobj_req(reg_doc, reg_doc.root, "main_sources_sha256"))
+    let live_ledger_sha = sha256_hex(read_file(m2_rpath(root_prefix, "manual2/data/m1/elements_1_118_primary_ledger.csv")))
+    let live_calc_sha = sha256_hex(read_file(m2_rpath(root_prefix, "manual2/dec/calculus.dec")))
+    let live_fb_sha = sha256_hex(read_file(m2_rpath(root_prefix, "manual2/evidence/foundation_binding.json")))
+    let pr_sb = jobj_req(pr_doc, pr_doc.root, "source_bindings")
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "foundation_source_digest")) == live_main_dig
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "ledger_sha256")) == live_ledger_sha
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "ame2020_sha256")) == auth.ame_sha
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "nubase2020_sha256")) == auth.nubase_sha
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "ame2020_covariance_sha256")) == auth.cov_sha
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "implementation_sha256")) == live_calc_sha
+    assert jreq_str(pr_doc, jobj_req(pr_doc, pr_sb, "producer_binding_sha256")) == live_fb_sha
+    let pr_mf = jreq_arr(pr_doc, jobj_req(pr_doc, pr_sb, "main_files"))
+    assert len(pr_mf) == 3
+    let _pmf = m2_verify_protocol_main_files_loop(pr_doc, pr_mf, root_prefix, 0, 3)
     assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "isotope_count")) == 23
     assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "all_frg_operativity_active")) == 1
     assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "all_rg8_identities_exact")) == 1
-    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "frg_stabilized_count")) == sec13.stabilized_count
-    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "expose_top_shedding_count")) == sec13.expose_top_count
-    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "core_34_overload_open_count")) == sec13.overload_open_count
+    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "frg_stabilized_count")) == sec8.stabilized_count
+    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "expose_top_shedding_count")) == sec8.expose_top_count
+    assert jreq_int(frg_doc, jobj_req(frg_doc, frg_doc.root, "core_34_overload_open_count")) == sec8.overload_open_count
     let j_isos = jreq_arr(frg_doc, jobj_req(frg_doc, frg_doc.root, "isotopes"))
     assert len(j_isos) == 23
-    let _fi = m2_verify_frg_json_isos_loop(frg_doc, j_isos, sec13.rows_23, 0, 23)
+    let _fi = m2_verify_frg_json_isos_loop(frg_doc, j_isos, sec8.rows_23, 0, 23)
     let empty_pa: [[num]] = []
-    let pass_ascii = m2_passivity_ascii_iso_loop(sec13.rows_23, 0, 23, empty_pa)
+    let pass_ascii = m2_passivity_ascii_iso_loop(sec8.rows_23, 0, 23, empty_pa)
     let pass_sha = sha256_hex(pass_ascii)
     let j_pass = jobj_req(frg_doc, frg_doc.root, "passivity_audit")
     assert len(pass_ascii) == 138527 and pass_sha == SHA_PASSIVITY_EDGES
-    assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "committed_edge_count")) == sec13.passivity.edge_count
+    assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "committed_edge_count")) == sec8.passivity.edge_count
     assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "committed_edge_bytes")) == len(pass_ascii)
     assert jreq_str(frg_doc, jobj_req(frg_doc, j_pass, "committed_edges_trace_on_sha256")) == pass_sha
     assert jreq_str(frg_doc, jobj_req(frg_doc, j_pass, "committed_edges_trace_off_sha256")) == pass_sha
-    assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "traced_sensor_bips")) == sec13.passivity.sensor_bips
+    assert jreq_int(frg_doc, jobj_req(frg_doc, j_pass, "traced_sensor_bips")) == sec8.passivity.sensor_bips
     let cp_cases = jreq_arr(cp_doc, jobj_req(cp_doc, cp_doc.root, "cases"))
     assert len(cp_cases) == 5
     assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[0], "conditional_path_probability")), 1) == coupled.xe132_bare.path_prob
@@ -1036,9 +1084,12 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     let cov_aud = m2_verify_heavy_mass_covariance(root_prefix, auth)
     assert jreq_int(qo_doc, jobj_req(qo_doc, qo_doc.root, "empirical_residuals_computed")) == 0
     assert jreq_int(qo_doc, jobj_req(qo_doc, qo_doc.root, "physical_predictions_executed")) == 0
+    assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "frozen_frg_shells_sha256")) == frg_sha
+    assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "frozen_coupled_heavy_sha256")) == cp_sha
+    assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "nubase2020_sha256")) == auth.nubase_sha
     let obs_arr = jreq_arr(qo_doc, jobj_req(qo_doc, qo_doc.root, "qext_heavy_isotope_observations"))
     assert len(obs_arr) == 8
-    let _qo = m2_verify_qext_obs_loop(qo_doc, obs_arr, sec13.rows_23, 0, 8)
+    let _qo = m2_verify_qext_obs_loop(qo_doc, obs_arr, sec8.rows_23, 0, 8)
     let yb_cent = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[0], "measured_value_exact"))
     let yb_f32 = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[1], "measured_value_exact"))
     let yb_f12 = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[2], "measured_value_exact"))
@@ -1047,7 +1098,7 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert yb_weighted == (93978 / 100) and yb_weighted == yb_cent and yb_weighted == jreq_rat_pair(qo_doc, jobj_req(qo_doc, qo_doc.root, "yb171_weighted_centroid_check_MHz"))
     let nc_arr = jreq_arr(qo_doc, jobj_req(qo_doc, qo_doc.root, "nubase2020_ground_crosschecks"))
     assert len(nc_arr) == 22
-    let _nc = m2_verify_nubase_crosschecks_loop(qo_doc, nc_arr, sec13.rows_23, auth.nubase_lines, 0, 22)
+    let _nc = m2_verify_nubase_crosschecks_loop(qo_doc, nc_arr, sec8.rows_23, auth.nubase_lines, 0, 22)
     let bi_obj = jobj_req(qo_doc, qo_doc.root, "bi209_missing_premise_contrast")
     let bi_hl = jreq_str(qo_doc, jobj_req(qo_doc, bi_obj, "nubase_half_life_token"))
     assert jreq_str(qo_doc, jobj_req(qo_doc, bi_obj, "isotope_id")) == "Bi_209"
@@ -1060,9 +1111,8 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert jreq_str(rp_doc, jobj_req(rp_doc, rp_doc.root, "rg12_value_map_status")) == "unbound"
     let r_art = jobj_req(rp_doc, rp_doc.root, "artifact_sha256")
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "protocol.json")) == pr_sha
+    assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "frg_shells.json")) == frg_sha
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "coupled_heavy.json")) == cp_sha
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "mass_covariance.json")) == cov_aud.file_sha
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "qext_observations.json")) == qo_sha
-    let r_frg_sha = jreq_str(rp_doc, jobj_req(rp_doc, r_art, "frg_shells.json"))
-    assert (r_frg_sha == frg_sha) or (r_frg_sha == SHA_HIST_FRG_SHELLS)
     M2HeavySuiteAudit(pr_sha, frg_sha, cp_sha, cov_aud.file_sha, qo_sha, rp_sha, cov_aud, yb_weighted, 8, 22, 1)

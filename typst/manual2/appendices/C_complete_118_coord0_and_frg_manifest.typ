@@ -12,7 +12,7 @@
   columns: (0.32fr, 0.50fr, 0.84fr, 0.56fr, 0.62fr, 1.48fr, 0.86fr, 0.64fr, 0.50fr, 0.48fr, 0.46fr),
   align: (right, left, center, right, right, left, center, right, right, right, right),
   size: 5.9pt,
-  inset: (x: 1.4pt, y: 1.75pt),
+  inset: (x: 2.6pt, y: 1.75pt),
   headers: (
     [$Z$], [Nucl.], [$(n_(33),n_(34),n_(12))$], [$Pi_(upright("tot"))$], [$R D^((0))_(upright("sum"))$], [Coord-0 seat declaration], [$T^0 arrow.r T^(times)$], [$sigma_(upright("FRG"))$], [$lambda_(kappa)$], [$Delta_(upright("cl"))$], [$X_(upright("sh"))$],
   ),

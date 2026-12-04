@@ -12,7 +12,7 @@
     "manual2/data/m1/elements_period_p4_p5.csv": "24d7125b4d8f8c88c17bf36917af3c0a7cdf25144a1bafc705685425ae5292da",
     "manual2/data/m1/elements_period_p6.csv": "d0702b79b8b6b89ba7c78b62a48809fa81960708b36de6d8f0c67eccaefafeaa",
     "manual2/data/m1/elements_period_p7.csv": "c874bdb92db73137ba651d0580cbae197d1428ca0086cfba4788e1be496efcfd",
-    "manual2/data/m1/fixture_registry_live.csv": "24cbfda9eec7f558ee0d8eee727f53ce1ea3a5951473805d0d8010ea07295ced",
+    "manual2/data/m1/fixture_registry_live.csv": "345d4b536ffeac2bee3f13798125bd80264a9f142c4ec60ea82b8e143193100d",
     "manual2/data/m1/frg_heavy_and_superheavy_shells.csv": "52918038e70976ca7672bd1db184ab33a162fd9a6a5d9b7b51eae33c096a7a2e",
     "manual2/data/m1/nuclear_reaction_balances.csv": "3240ec35b48d8130f965791e6500cac94e639a5bd137e4b83fc260c39287bc38",
     "manual2/data/m1/primitives_support_table.csv": "3f38b37109687ba83072c09e9442766109bcdf73d3bf552d4f291874737e2c35",
@@ -38,19 +38,19 @@
     "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec"
   ],
   "heavy_metals_json_sha256": {
-    "coupled_heavy.json": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
+    "coupled_heavy.json": "e48322d3eed9c4fd5dd56ee8ec952a06f935da258c8335b8a26ce6bdfdb54598",
     "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
     "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
-    "protocol.json": "9c5a13e34e204e8b9143aa3b5352406a5ad06df9dad55d0de6de968690c81a1b",
-    "qext_observations.json": "8628bdfb90d3d172c78b38f15691c3110290d0d1c1bf3cc20267ac18ed5c945d",
-    "report.json": "728e6934d1d165657aea76c022af89764fbfdf99fadda82e66fd891c4aeb287a"
+    "protocol.json": "dba63ab637bdcabf6c82fbcf5b4c23cd8ad4cd2e3999a64c977128d96bc31f3b",
+    "qext_observations.json": "59ff994012abb39a260a7f1eecabbd1fe957ee6f9efe4707bf25b3c526337743",
+    "report.json": "23b0a535fe1e879d0ff7ba18f2959924335b2c967ae3018f6188448d802db873"
   },
   "negative_controls_rejected": [
-    "manual2/dec/negative_controls/nc01_hinge_div_trap.dec",
-    "manual2/dec/negative_controls/nc02_invalid_chain_bound.dec",
-    "manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec",
-    "manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec",
-    "manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec"
+    "manual2/dec/nc01_hinge_div_trap.dec",
+    "manual2/dec/nc02_invalid_chain_bound.dec",
+    "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
+    "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
+    "manual2/dec/nc05_unbound_qext_residual_claim.dec"
   ],
   "pure_math_audited_modules": [
     "manual2/dec/calculus.dec",
@@ -74,13 +74,13 @@
     "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
     "manual2/dec/calculus.dec",
     "manual2/dec/cli.dec",
+    "manual2/dec/nc01_hinge_div_trap.dec",
+    "manual2/dec/nc02_invalid_chain_bound.dec",
+    "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
+    "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
+    "manual2/dec/nc05_unbound_qext_residual_claim.dec",
     "manual2/dec/qext_quarantine.dec",
-    "manual2/dec/roster_1_118.dec",
-    "manual2/dec/negative_controls/nc01_hinge_div_trap.dec",
-    "manual2/dec/negative_controls/nc02_invalid_chain_bound.dec",
-    "manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec",
-    "manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec",
-    "manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec"
+    "manual2/dec/roster_1_118.dec"
   ],
   "summary": {
     "active_shell_tier_sum": 118,
@@ -95,7 +95,7 @@
     "frg_showcase_count": 14,
     "heavy_alpha_chain_count": 5,
     "heavy_passivity_committed_edges": 3084,
-    "heavy_section13_isotope_count": 23,
+    "heavy_sec8_isotope_count": 23,
     "hold_gates": [
       "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
       "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION"
@@ -108,7 +108,7 @@
     "rc052_exact_parity": true,
     "reaction_balance_count": 8
   },
-  "upstream_aod_commit": "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a",
-  "upstream_aod_dec_commit": "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee",
+  "upstream_aod_commit": "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c",
+  "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
   "zero_float_json_checked_count": 9
 }

@@ -229,7 +229,7 @@ struct M2CrossSpeciesDiff:
     has_shed_slope: num
     shedding_slope: num
 
-struct M2HeavySection13Summary:
+struct M2HeavySec8Summary:
     rows_23: [M2Heavy23RowEval]
     reos_7: [SingleControlReosAudit]
     reos_ids: [[num]]
@@ -310,15 +310,25 @@ struct M2LightEnsembleMoments:
     var_ko: num
     cov_j_ko: num
 
+struct M2SurvPrefix:
+    r_val: num
+    mu: num
+
 struct M2CoupledSummary:
     h_neutral_2r: M2LightEnsembleMoments
     h1_delta_ko: num
     h2_delta_ko: num
     h3_delta_ko: num
+    hdt_1r_var_j: [num]
     h1_fb_on_ko: num
     h1_fb_off_ko: num
     h1_fb_on_prob: num
     h1_fb_off_prob: num
+    he4_bare: M2CoupledPrepOut
+    he4_neut: M2CoupledPrepOut
+    li7_bare: M2CoupledPrepOut
+    li7_neut: M2CoupledPrepOut
+    q4_survival_s: [num]
     xe132_bare: M2CoupledPrepOut
     xe132_neut: M2CoupledPrepOut
     pb206_neut: M2CoupledPrepOut
@@ -1108,7 +1118,7 @@ dec m2_count_heavy_regimes_loop(rows: [M2Heavy23RowEval], idx: num, n: num, acc:
         ),
     )
 
-dec m2_verify_heavy_section13(elems: [M2NuclideEval]) -> M2HeavySection13Summary:
+dec m2_verify_heavy_sec8(elems: [M2NuclideEval]) -> M2HeavySec8Summary:
     let specs = m2_heavy23_specs()
     let empty_h: [M2Heavy23RowEval] = []
     let rows = m2_eval_heavy23_loop(specs, elems, 0, len(specs), empty_h)
@@ -1160,7 +1170,7 @@ dec m2_verify_heavy_section13(elems: [M2NuclideEval]) -> M2HeavySection13Summary
     let po_bal = eval_po210_boundary_decay_balance()
     let chains = m2_verify_heavy_alpha_chains()
     let pass_aud = m2_eval_heavy_passivity_replay(rows)
-    M2HeavySection13Summary(
+    M2HeavySec8Summary(
         rows,
         reos_list,
         reos_ids,
@@ -1179,7 +1189,7 @@ dec m2_verify_heavy_section13(elems: [M2NuclideEval]) -> M2HeavySection13Summary
     )
 
 # ============================================================================
-# Section 7: Coupled Light & Heavy Recurrence Engine + Section 11 Bridge (1f)
+# Section 7: Coupled Light & Heavy Recurrence Engine + Sec. 7.1 Bridge (1f)
 # ============================================================================
 
 dec m2_decode_ori(x: num) -> num:
@@ -1528,6 +1538,69 @@ dec m2_eval_light_ensemble(z_num: num, a_mass: num, e_cnt: num, rounds: num) -> 
     let p2 = m2_light_ens_pass2_loop(p1.outs, 0, path_cnt, p1.mean_j, p1.mean_ko, M2EnsPass2Acc(0, 0, 0))
     M2LightEnsembleMoments(path_cnt, p1.tot_p, p1.mean_j, p1.mean_c, p1.mean_ko, p1.mean_ni, p2.var_j, p2.var_ko, p2.cov_j_ko)
 
+dec m2_surv_sum_loop(xs: [M2SurvPrefix], idx: num, n: num, acc: num) -> num:
+    select(
+        idx >= n,
+        acc,
+        m2_surv_sum_loop(xs, idx + 1, n, acc + xs[idx].mu),
+    )
+
+dec m2_surv_step_prefixes_loop(xs: [M2SurvPrefix], idx: num, n: num, cap_c: num, lam: num, freeze_step: num, step: num, acc: [M2SurvPrefix]) -> [M2SurvPrefix]:
+    select(
+        idx >= n,
+        acc,
+        m2_surv_step_prefix_one(xs, idx, n, cap_c, lam, freeze_step, step, acc),
+    )
+
+dec m2_surv_step_prefix_one(xs: [M2SurvPrefix], idx: num, n: num, cap_c: num, lam: num, freeze_step: num, step: num, acc: [M2SurvPrefix]) -> [M2SurvPrefix]:
+    let p = xs[idx]
+    let x_h = m2_max(0, abs(p.r_val) - cap_c)
+    let p_step = 1 / (2 + (lam * x_h))
+    let frozen = (freeze_step >= 0) and (step >= freeze_step)
+    let r_plus = select(frozen, p.r_val, p.r_val + 1)
+    let r_minus = select(frozen, p.r_val, p.r_val - 1)
+    let mu_next = p.mu * p_step
+    let next_acc = push(push(acc, M2SurvPrefix(r_plus, mu_next)), M2SurvPrefix(r_minus, mu_next))
+    m2_surv_step_prefixes_loop(xs, idx + 1, n, cap_c, lam, freeze_step, step + 0, next_acc)
+
+struct M2SurvRunOut:
+    s_vals: [num]
+    prefix_cnt_0_to_7: num
+
+dec m2_surv_8steps_loop(states: [M2SurvPrefix], step: num, cap_c: num, lam: num, freeze_step: num, s_acc: [num], pref_acc: num) -> M2SurvRunOut:
+    select(
+        step > 8,
+        M2SurvRunOut(s_acc, pref_acc),
+        m2_surv_8steps_one(states, step, cap_c, lam, freeze_step, s_acc, pref_acc),
+    )
+
+dec m2_surv_8steps_one(states: [M2SurvPrefix], step: num, cap_c: num, lam: num, freeze_step: num, s_acc: [num], pref_acc: num) -> M2SurvRunOut:
+    let empty_p: [M2SurvPrefix] = []
+    let n_st = len(states)
+    let next_st = m2_surv_step_prefixes_loop(states, 0, n_st, cap_c, lam, freeze_step, step, empty_p)
+    let next_s = m2_surv_sum_loop(next_st, 0, len(next_st), 0)
+    m2_surv_8steps_loop(next_st, step + 1, cap_c, lam, freeze_step, push(s_acc, next_s), pref_acc + n_st)
+
+dec m2_eval_q4_survival(r0: num, cap_c: num, lam: num, freeze_step: num) -> M2SurvRunOut:
+    let init_st = [M2SurvPrefix(r0, 1)]
+    m2_surv_8steps_loop(init_st, 1, cap_c, lam, freeze_step, [1], 0)
+
+dec m2_verify_q4_square_survival() -> [num]:
+    # Verify retained Q_4 square return paths gamma_+ = (0000,1000,1001,0001,0000) & gamma_- = (0000,0100,0101,0001,0000)
+    assert q4_flip_axis(0, 3) == 8 and q4_flip_axis(8, 0) == 9 and q4_flip_axis(9, 3) == 1 and q4_flip_axis(1, 0) == 0
+    assert q4_flip_axis(0, 2) == 4 and q4_flip_axis(4, 0) == 5 and q4_flip_axis(5, 2) == 1 and q4_flip_axis(1, 0) == 0
+    let base = m2_eval_q4_survival(0, 1, 1, -1)
+    assert base.prefix_cnt_0_to_7 == 255
+    assert base.s_vals == [1, 1, 1, 5 / 6, 3 / 4, 3 / 5, 19 / 36, 703 / 1680, 211 / 576]
+    assert base.s_vals[6] > (1 / 2) and base.s_vals[7] <= (1 / 2)
+    let lam2 = m2_eval_q4_survival(0, 1, 2, -1)
+    assert lam2.s_vals[4] == (2 / 3) and lam2.s_vals[4] > (1 / 2) and lam2.s_vals[5] == (31 / 64) and lam2.s_vals[5] <= (1 / 2)
+    let c0 = m2_eval_q4_survival(0, 0, 1, -1)
+    assert c0.s_vals[2] == (2 / 3) and c0.s_vals[2] > (1 / 2) and c0.s_vals[3] == (1 / 2)
+    let frz = m2_eval_q4_survival(0, 1, 1, 2)
+    assert frz.s_vals == [1, 1, 1, 1, 1, 1, 1, 1, 1]
+    base.s_vals
+
 dec m2_bridge_freq(nu_cs: num, q_i: num, q_cs: num, z_i: num, lam: num) -> num:
     assert lam >= 0 and q_cs > 0
     nu_cs * (q_i / q_cs) * (1 + (lam * ((55 - z_i) / 54)))
@@ -1539,9 +1612,36 @@ dec m2_verify_coupled_pilots_and_countermodel() -> M2CoupledSummary:
     let h2_e1 = m2_eval_light_ensemble(1, 2, 1, 1)
     let h3_e0 = m2_eval_light_ensemble(1, 3, 0, 1)
     let h3_e1 = m2_eval_light_ensemble(1, 3, 1, 1)
+    assert h1_e0.mean_j == 0 and h1_e1.mean_j == 0 and h2_e0.mean_j == 0 and h2_e1.mean_j == 0 and h3_e0.mean_j == 0 and h3_e1.mean_j == 0
     assert h1_e0.mean_ko == 4910 and h1_e1.mean_ko == 5689 and (h1_e1.mean_ko - h1_e0.mean_ko) == 779
     assert h2_e0.mean_ko == 29261 and h2_e1.mean_ko == 29305 and (h2_e1.mean_ko - h2_e0.mean_ko) == 44
     assert h3_e0.mean_ko == 40357 and h3_e1.mean_ko == 40401 and (h3_e1.mean_ko - h3_e0.mean_ko) == 44
+    let hdt_var_j = [h1_e0.var_j, h1_e1.var_j, h2_e0.var_j, h2_e1.var_j, h3_e0.var_j, h3_e1.var_j]
+    assert hdt_var_j == [0, 81, 3721, 3802, 22490, 22571]
+    # Verify seed-20261111 1-round single-run Table 11 (H/D/T) & Table 12 (He-4, Li-7) bare/neutral pilots
+    let ori_seed = m2_ori_xe132_bare_1r()
+    let h1_b_s = m2_eval_coupled_prep(1, 1, 0, 1, 1, 1, slice(ori_seed, 0, 1))
+    let h1_n_s = m2_eval_coupled_prep(1, 1, 1, 1, 1, 1, slice(ori_seed, 0, 2))
+    let d2_b_s = m2_eval_coupled_prep(1, 2, 0, 1, 1, 1, slice(ori_seed, 0, 2))
+    let d2_n_s = m2_eval_coupled_prep(1, 2, 1, 1, 1, 1, slice(ori_seed, 0, 3))
+    let t3_b_s = m2_eval_coupled_prep(1, 3, 0, 1, 1, 1, slice(ori_seed, 0, 3))
+    let t3_n_s = m2_eval_coupled_prep(1, 3, 1, 1, 1, 1, slice(ori_seed, 0, 4))
+    assert h1_b_s.branch_b == 30 and h1_b_s.structural_rd == 61 and h1_b_s.contact_count == 0 and h1_b_s.outer_commit == 4910 and h1_b_s.signed_j == 0 and h1_b_s.burden_c == 0 and h1_b_s.ref_lo == 1125 and h1_b_s.ref_return_count == 1 and h1_b_s.has_observation == 0
+    assert h1_n_s.branch_b == 34 and h1_n_s.structural_rd == 69 and h1_n_s.contact_count == 6 and h1_n_s.outer_commit == 5689 and h1_n_s.signed_j == 9 and h1_n_s.burden_c == 9 and h1_n_s.ref_lo == 1285 and h1_n_s.ref_return_count == 1 and h1_n_s.has_observation == 0
+    assert d2_b_s.branch_b == 98 and d2_b_s.structural_rd == 197 and d2_b_s.contact_count == 6 and d2_b_s.outer_commit == 29261 and d2_b_s.signed_j == 61 and d2_b_s.burden_c == 61 and d2_b_s.ref_lo == 1797 and d2_b_s.cadence_q == (1 / 7)
+    assert d2_n_s.branch_b == 102 and d2_n_s.structural_rd == 205 and d2_n_s.contact_count == 9 and d2_n_s.outer_commit == 29305 and d2_n_s.signed_j == 70 and d2_n_s.burden_c == 70 and d2_n_s.ref_lo == 1833 and d2_n_s.cadence_q == (1 / 7)
+    assert t3_b_s.branch_b == 166 and t3_b_s.structural_rd == 333 and t3_b_s.contact_count == 9 and t3_b_s.outer_commit == 40357 and t3_b_s.signed_j == 198 and t3_b_s.burden_c == 198 and t3_b_s.ref_lo == 2345 and t3_b_s.cadence_q == (1 / 10)
+    assert t3_n_s.branch_b == 170 and t3_n_s.structural_rd == 341 and t3_n_s.contact_count == 12 and t3_n_s.outer_commit == 40401 and t3_n_s.signed_j == 189 and t3_n_s.burden_c == 207 and t3_n_s.ref_lo == 2381 and t3_n_s.cadence_q == (1 / 10)
+    assert len(t3_n_s.nz_divs) == 4 and t3_n_s.nz_divs[0].div_val == -70 and t3_n_s.nz_divs[1].div_val == -76 and t3_n_s.nz_divs[2].div_val == 137 and t3_n_s.nz_divs[3].div_val == 9
+    let he4_b = m2_eval_coupled_prep(2, 4, 0, 1, 1, 1, slice(ori_seed, 0, 4))
+    let he4_n = m2_eval_coupled_prep(2, 4, 2, 1, 1, 1, slice(ori_seed, 0, 6))
+    let li7_b = m2_eval_coupled_prep(3, 7, 0, 1, 1, 1, slice(ori_seed, 0, 7))
+    let li7_n = m2_eval_coupled_prep(3, 7, 3, 1, 1, 1, slice(ori_seed, 0, 10))
+    assert he4_b.branch_b == 196 and he4_b.structural_rd == 393 and he4_b.inner_reclosures == 4 and he4_b.contact_count == 12 and he4_b.outer_commit == 40661 and he4_b.signed_j == 198 and he4_b.burden_c == 198 and he4_b.cadence_q == (1 / 10)
+    assert he4_n.branch_b == 204 and he4_n.structural_rd == 409 and he4_n.inner_reclosures == 6 and he4_n.contact_count == 18 and he4_n.outer_commit == 40749 and he4_n.signed_j == 268 and he4_n.burden_c == 268 and he4_n.cadence_q == (1 / 10)
+    assert li7_b.branch_b == 362 and li7_b.structural_rd == 725 and li7_b.inner_reclosures == 7 and li7_b.contact_count == 21 and li7_b.outer_commit == 42333 and li7_b.signed_j == -76 and li7_b.burden_c == 198 and li7_b.cadence_q == (1 / 10)
+    assert li7_n.branch_b == 374 and li7_n.structural_rd == 749 and li7_n.inner_reclosures == 10 and li7_n.contact_count == 30 and li7_n.outer_commit == 42465 and li7_n.signed_j == -24 and li7_n.burden_c == 268 and li7_n.cadence_q == (1 / 10)
+    let q4_surv = m2_verify_q4_square_survival()
     let h_fb = m2_eval_light_ensemble(1, 1, 1, 2)
     assert h_fb.path_count == 16 and h_fb.total_prob == 1
     assert h_fb.mean_j == 0 and h_fb.mean_c == 18 and h_fb.mean_ko == (20593 / 2) and h_fb.mean_ni == 4
@@ -1590,10 +1690,16 @@ dec m2_verify_coupled_pilots_and_countermodel() -> M2CoupledSummary:
         h1_e1.mean_ko - h1_e0.mean_ko,
         h2_e1.mean_ko - h2_e0.mean_ko,
         h3_e1.mean_ko - h3_e0.mean_ko,
+        hdt_var_j,
         h1_on.outer_commit,
         h1_off.outer_commit,
         h1_on.path_prob,
         h1_off.path_prob,
+        he4_b,
+        he4_n,
+        li7_b,
+        li7_n,
+        q4_surv,
         xe_b,
         xe_n,
         pb_n,

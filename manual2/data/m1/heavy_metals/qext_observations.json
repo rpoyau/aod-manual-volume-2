@@ -7,8 +7,8 @@
     "nubase_half_life_token": "20.1   Ey 0.8"
   },
   "empirical_residuals_computed": 0,
-  "frozen_coupled_heavy_sha256": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
-  "frozen_frg_shells_sha256": "1d9af4580ded57352d0e062e4795d7fa219fdfa04aca80daa8400d38b06c4d52",
+  "frozen_coupled_heavy_sha256": "e48322d3eed9c4fd5dd56ee8ec952a06f935da258c8335b8a26ce6bdfdb54598",
+  "frozen_frg_shells_sha256": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
   "nubase2020_ground_crosschecks": [
     {
       "A": 132,

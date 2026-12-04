@@ -329,7 +329,7 @@
   },
   "empirical_inputs_read": [],
   "physical_prediction": false,
-  "producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67",
+  "producer_commit": "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c",
   "profile": "matter1:heavy-metals-frg-and-shells:v1",
   "schema_version": 1,
   "xe132_two_round_causal_controls": {

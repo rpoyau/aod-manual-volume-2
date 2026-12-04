@@ -254,20 +254,20 @@
   "profile": "matter1:heavy-metals-frg-and-shells:v1",
   "schema_version": 1,
   "source_bindings": {
-    "ame2020_covariance_sha256": "34683516facd856b240178936632cb7952a1cb65579b3b806db4adc50f63f865",
+    "ame2020_covariance_sha256": "c1df74293b148b1a6db1ba84b0ec1c2352c72f0a23843e1c796378de88618016",
     "ame2020_sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
-    "foundation_source_digest": "5abafca5129d092060a3dd333ba95d11d7ab7a6cf9ec10f011293da7f785123a",
-    "foundation_upstream_head": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67",
-    "implementation_sha256": "bab8eb0f5c1950b73fc5b1965d0cef2a66c0c2006fa6a81b8c43851007c545bb",
-    "ledger_sha256": "e0e27b97f2ccbc6908115277000199a8cc3131f670eaa9d38162d4ba64ce13f0",
+    "foundation_source_digest": "ec37f12cbb971bb722ebe6cf49fb5ff393d5d03bc4e57c1d38b228287554ad33",
+    "foundation_upstream_head": "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c",
+    "implementation_sha256": "71d1a8bcd156455f8c6ce82bf22fcd17d62ebd6dacf10487a2704eb833e5a645",
+    "ledger_sha256": "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba",
     "main_files": [
       {
         "labels": [
           "eq:curling-support-model",
           "eq:expose-inner-lineage"
         ],
-        "path": "sections/05_curl_closure_duon_current.tex",
-        "sha256": "a46d92b6eb2dba5c461b0a8db1e0374384fb578be5c3ebbc8ec62cdd8150a06f"
+        "path": "typst/sections/05_curl_closure_duon_current.typ",
+        "sha256": "a082424f0c0ddc25e332b7853a59f39eab6308151c7577b2af47d6f6f9877e5a"
       },
       {
         "labels": [
@@ -282,8 +282,8 @@
           "eq:frg-value-package",
           "eq:frg-value-map"
         ],
-        "path": "sections/06_field.tex",
-        "sha256": "74f2b76195fe5dd760540cdcf46a72f615022950ab07e38e4585ad77b643de88"
+        "path": "typst/sections/06_field.typ",
+        "sha256": "b446b4f97b8450a4b81f39e45de6c2eefd5edf325187262250f9eaeb3595f2e1"
       },
       {
         "labels": [
@@ -292,12 +292,12 @@
           "eq:awareness-active",
           "eq:operative-source-removal"
         ],
-        "path": "sections/08_awareness_learning_mindfulness.tex",
-        "sha256": "310b4860c1710b8191725d9c40ff1fc05bd45a7ed818f0891e1fbd8fa58feae1"
+        "path": "typst/sections/08_awareness_learning_mindfulness.typ",
+        "sha256": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac"
       }
     ],
     "nubase2020_sha256": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
-    "producer_binding_sha256": "73d17f07afbfa92c3edb0459283088a3e6b4be02727747e8f3277bf6c076193b",
+    "producer_binding_sha256": "37d154b8e6cca28c1eafd6c24229e7866267f69b2c871c3d15e7e52db61550fe",
     "rc052_spec_alignment": {
       "canonical_isotopes": [
         "Xe_132",

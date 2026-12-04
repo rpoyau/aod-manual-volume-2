@@ -1,6 +1,6 @@
-# Negative Control 02: Fail-closed `Choice M1-Chain` bound violation `RD_core < Pi_core + 1` (`manual2/dec/negative_controls/nc02_invalid_chain_bound.dec`).
+# Negative Control 02: Fail-closed `Choice M1-Chain` bound violation `RD_core < Pi_core + 1` (`manual2/dec/nc02_invalid_chain_bound.dec`).
 
-use manual2::dec::calculus:
+use local::calculus:
     m2_verify_chain_bound
 
 dec main() -> ():

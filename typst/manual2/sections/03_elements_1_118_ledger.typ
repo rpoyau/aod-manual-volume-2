@@ -29,7 +29,7 @@ Period 1 ($Z = 1 dots.h 2$) establishes the minimal $1":"2$ baseline at $""^1 up
   size: 6.6pt,
   inset: (x: 1.8pt, y: 2.2pt),
   headers: (
-    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native A$Omega$D core–shell topology], [Ext. tag ($Qext$)],
+    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native #box[A$Omega$D] core–shell topology], [Ext. tag ($Qext$)],
   ),
   cells: (
     "z",
@@ -64,7 +64,7 @@ Periods 4 and 5 ($Z = 19 dots.h 54$) insert the 10-seat $sans("C")_(10)$ decon i
   size: 6.4pt,
   inset: (x: 1.7pt, y: 2.0pt),
   headers: (
-    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native A$Omega$D core–shell topology], [Ext. tag ($Qext$)],
+    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native #box[A$Omega$D] core–shell topology], [Ext. tag ($Qext$)],
   ),
   cells: (
     "z",
@@ -99,7 +99,7 @@ Period 6 ($Z = 55 dots.h 86$) opens at SI frequency normalizer $""^(133) upright
   size: 6.4pt,
   inset: (x: 1.7pt, y: 2.0pt),
   headers: (
-    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native A$Omega$D core–shell topology], [Ext. tag ($Qext$)],
+    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native #box[A$Omega$D] core–shell topology], [Ext. tag ($Qext$)],
   ),
   cells: (
     "z",
@@ -134,7 +134,7 @@ Period 7 ($Z = 87 dots.h 118$) spans primordial actinides $""^(232) upright("Th"
   size: 6.4pt,
   inset: (x: 1.7pt, y: 2.0pt),
   headers: (
-    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native A$Omega$D core–shell topology], [Ext. tag ($Qext$)],
+    [$Z$], [Nucl.], [Element], [$(n_(33),n_(34),n_(12))$], [$n_(34)$ par.], [$bold(u)$], [Ring], [Seat], [$Delta_(upright("cl"))$], [Native #box[A$Omega$D] core–shell topology], [Ext. tag ($Qext$)],
   ),
   cells: (
     "z",

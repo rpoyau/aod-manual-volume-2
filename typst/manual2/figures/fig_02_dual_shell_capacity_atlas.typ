@@ -2,7 +2,7 @@
 #import "/typst/lib/aod_plots.typ": *
 
 #let fig-w = 15.0
-#let fig-h = 10.0
+#let fig-h = 10.2
 
 #let tier-rows = csv("/manual2/data/m1/shell_tier_architecture.csv", row-type: dictionary)
 #let coord-rows = csv("/manual2/data/m1/coord0_enclosure_ladder.csv", row-type: dictionary)
@@ -19,20 +19,20 @@
   #aod-figure-header(
     fig-w,
     [Dual Boundary Capacity Architecture: Main Coord-0 $Gamma_m$ Spine & Choice M1-Shell Tiers],
-    subtitle: [Live CSV verification: $sum_(k=3)^m 2k = m(m+1)-6$ ($6 dots.h 126$) alongside odd-step $2n^2 = E_2 + sans("C")_6 + sans("C")_(10) + sans("C")_(14)$ & active sum $118$],
+    subtitle: [Live CSV verification: $scripts(sum)_(k=3)^m 2k = m(m+1)-6$ ($6 dots.h 126$) alongside odd-step $2n^2 = E_2 + sans("C")_6 + sans("C")_(10) + sans("C")_(14)$ & active sum $118$],
     top-y: 0.24,
     pad-x: 0.35,
     title-size: 8.7pt,
-    subtitle-size: 6.8pt,
-    gap-cm: 0.12,
+    subtitle-size: 6.4pt,
+    gap-cm: 0.24,
     rule: true,
   )
 
   // Panel A: Choice M1-Shell K..Q native 2n^2 vs active Z<=118 occupancy
-  #aod-box-tl(0.38, 1.44, 7.10, 7.22, [], stroke: 0.85pt + aod-pal.navy, fill: white, radius: 4pt)
+  #aod-box-tl(0.38, 1.62, 7.10, 7.22, [], stroke: 0.85pt + aod-pal.navy, fill: white, radius: 4pt)
   #aod-xy-plot(
     x0: 0.44,
-    y0: 1.56,
+    y0: 1.74,
     w: 6.96,
     h: 6.98,
     pad: (left: 0.98, right: 0.30, top: 0.72, bottom: 1.18),
@@ -82,10 +82,10 @@
   )
 
   // Panel B: Main Coord-0 cumulative Gamma_m = m(m+1) - 6 ladder (m = 3..11)
-  #aod-box-tl(7.64, 1.44, 6.98, 7.22, [], stroke: 0.85pt + aod-pal.teal, fill: white, radius: 4pt)
+  #aod-box-tl(7.64, 1.62, 6.98, 7.22, [], stroke: 0.85pt + aod-pal.teal, fill: white, radius: 4pt)
   #aod-xy-plot(
     x0: 7.70,
-    y0: 1.56,
+    y0: 1.74,
     w: 6.84,
     h: 6.98,
     pad: (left: 1.00, right: 0.32, top: 0.72, bottom: 1.18),
@@ -118,8 +118,8 @@
         ys: coord-gamma-ys,
         stroke: 1.1pt + aod-pal.teal,
         marker: "circle",
-        marker-r: 0.085,
-        marker-fill: aod-pal.navy,
+        marker-r: 2.3,
+        marker-color: aod-pal.navy,
       ),
     ),
     legend: (
@@ -127,14 +127,14 @@
       col-w: 3.15,
       size: 6.1pt,
       items: (
-        (kind: "line", color: aod-pal.teal, label: [Coord-0 stack $Gamma_m$]),
+        (kind: "line", color: aod-pal.teal, marker: "circle", label: [Coord-0 stack $Gamma_m$]),
         (kind: "line", color: aod-pal.orange, dash: "dashed", label: [$Z = 118$ ($14 slash 22$ on $sans("C")_(22)$)]),
       ),
     ),
   )
 
   #aod-box-tl(
-    0.38, 8.84, 14.24, 0.88,
+    0.38, 9.02, 14.24, 0.88,
     [#text(size: 6.6pt, weight: "bold")[AF firewall: Coord-0 $sans("C")_(2m)$ owns native FRG ring screening (saturating at $Z = 14, 24, 36, 50, 66, 84, 104$), while Choice M1-Shell partitions harmonic sub-enclosures $E_2, sans("C")_6, sans("C")_(10), sans("C")_(14)$ across Periods 1–7 ($Z = 2, 10, 18, 36, 54, 86, 118$).]],
     stroke: 0.85pt + aod-pal.navy,
     fill: aod-pal.tint-gray,

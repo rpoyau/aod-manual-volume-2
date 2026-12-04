@@ -2,7 +2,7 @@
 
 = Prediction, Fixture, and Hold-Gate Registry <manual2:registry>
 
-#aod-noteblock("Scope")[This registry summarizes all active exact fixtures (#raw("D0")), coupled recurrence & covariance gates, quarantined external comparisons (#raw("O0 / Q_ext")), and explicit hold / unbound-map gates (#raw("HOLD")) in Manual Volume II, binding each record to its required A$Omega$D calculation and #raw("manual2-engine")-verified repository artifact.]
+#aod-noteblock("Scope")[This registry summarizes all active exact fixtures (#raw("D0")), coupled recurrence & covariance gates, quarantined external comparisons (#raw("O0 / Q_ext")), and explicit hold / unbound-map gates (#raw("HOLD")) in Manual Volume II, binding each record to its required #box[A$Omega$D] calculation and #raw("manual2-engine")-verified repository artifact.]
 
 #figure(
   kind: table, [
@@ -13,7 +13,7 @@
   size: 6.8pt,
   inset: (x: 2.0pt, y: 2.3pt),
   headers: (
-    [Record ID], [Class], [Active scope], [Required A$Omega$D calculation / gate], [Verified artifact],
+    [Record ID], [Class], [Active scope], [Required #box[A$Omega$D] calculation / gate], [Verified artifact],
   ),
   cells: (
     (kind: "raw", col: "record_id"),

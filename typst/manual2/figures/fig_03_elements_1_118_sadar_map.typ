@@ -25,22 +25,22 @@
   #aod-figure-header(
     fig-w,
     [118-Element Primary Anchor Map: $3":"4$ Parity Valley & Multi-Shell FRG Closure Margin],
-    subtitle: [Live from #raw("elements_1_118_primary_ledger.csv"): $92$ even-$n_(34)$ vs $26$ odd-$n_(34)$ anchors and $7$ Coord-0 ceiling $op("Expose")^(arrow.b)_(upright("top"))$ spikes],
+    subtitle: [Live #raw("elements_1_118_primary_ledger.csv"): $92$ even-$n_(34)$ vs $26$ odd-$n_(34)$ anchors and $7$ Coord-0 ceiling spikes],
     top-y: 0.24,
     pad-x: 0.35,
     title-size: 8.7pt,
-    subtitle-size: 6.8pt,
-    gap-cm: 0.12,
+    subtitle-size: 6.1pt,
+    gap-cm: 0.14,
     rule: true,
   )
 
   // Panel A: Neutron carrier count n_34 vs Proton carrier count n_33 = Z across Z = 1..118
-  #aod-box-tl(0.38, 1.44, 7.06, 7.36, [], stroke: 0.85pt + aod-pal.navy, fill: white, radius: 4pt)
+  #aod-box-tl(0.38, 1.46, 7.06, 7.34, [], stroke: 0.85pt + aod-pal.navy, fill: white, radius: 4pt)
   #aod-xy-plot(
     x0: 0.44,
-    y0: 1.56,
+    y0: 1.58,
     w: 6.92,
-    h: 7.12,
+    h: 7.10,
     pad: (left: 1.02, right: 0.30, top: 0.72, bottom: 1.18),
     title: [(a) Inventory $(n_(33), n_(34))$ & $n_(34)$ parity],
     title-size: 6.8pt,
@@ -58,8 +58,8 @@
     grid-y: true,
     layers: (
       (type: "line", xs: (0.0, 120.0), ys: (0.0, 120.0), stroke: (paint: aod-pal.slate, thickness: 0.65pt, dash: "dashed")),
-      (type: "scatter", xs: even-xs, ys: even-ns, r: 0.055, fill: aod-pal.navy, stroke: none),
-      (type: "scatter", xs: odd-xs, ys: odd-ns, r: 0.068, fill: aod-pal.orange, stroke: 0.35pt + black),
+      (type: "line", xs: even-xs, ys: even-ns, stroke: none, marker: "circle", marker-color: aod-pal.navy, marker-r: 2.0),
+      (type: "line", xs: odd-xs, ys: odd-ns, stroke: none, marker: "circle", marker-color: aod-pal.orange, marker-r: 2.2),
     ),
     legend: (
       pos: "top-left",
@@ -74,12 +74,12 @@
   )
 
   // Panel B: Multi-shell FRG closure residual Delta_close^FRG across Z = 1..118
-  #aod-box-tl(7.60, 1.44, 7.02, 7.36, [], stroke: 0.85pt + aod-pal.purple, fill: white, radius: 4pt)
+  #aod-box-tl(7.60, 1.46, 7.02, 7.34, [], stroke: 0.85pt + aod-pal.purple, fill: white, radius: 4pt)
   #aod-xy-plot(
     x0: 7.66,
-    y0: 1.56,
+    y0: 1.58,
     w: 6.88,
-    h: 7.12,
+    h: 7.10,
     pad: (left: 1.06, right: 0.30, top: 0.72, bottom: 1.18),
     title: [(b) FRG closure residual $Delta_(upright("close"))^(upright("FRG"))$ ($Z = 1..118$)],
     title-size: 6.8pt,
@@ -98,7 +98,7 @@
     layers: (
       (type: "hline", y: 0.0, stroke: 0.75pt + black),
       (type: "line", xs: all-zs, ys: dclose-ys, stroke: 0.75pt + aod-pal.teal),
-      (type: "scatter", xs: shed-xs, ys: shed-ys, r: 0.082, fill: aod-pal.orange, stroke: 0.45pt + black),
+      (type: "line", xs: shed-xs, ys: shed-ys, stroke: none, marker: "circle", marker-color: aod-pal.orange, marker-r: 2.4),
     ),
     legend: (
       pos: "bottom-left",

@@ -13,6 +13,7 @@ env:
   TYPST_VERSION: "0.15.1"
   TYPST_TARBALL: "typst-x86_64-unknown-linux-musl.tar.xz"
   TYPST_TARBALL_SHA256: "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c"
+  AOD_ROOT: "/tmp/aod-upstream"
 
 jobs:
   matter1-verification-and-publication:
@@ -20,11 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Enforce zero-Rust and zero-Python engine surface hygiene
+      - name: Enforce zero-duplicate-dec, zero-Rust, and zero-Python engine surface hygiene
         run: |
-          test ! -d crates -a ! -d manual2/engine
+          test ! -d dec -a ! -d crates -a ! -d manual2/engine
           test -z "$(find . -path './.git' -prune -o -name '*.rs' -print)"
-          test -z "$(find dec manual2 -name '*.py' -o -name '*.rs' -print)"
+          test -z "$(find manual2 -name '*.py' -o -name '*.rs' -print)"
 
       - name: Install pinned Typst 0.15.1, fonts, and Python test packages
         run: |
@@ -39,13 +40,18 @@ jobs:
           "$HOME/.local/bin/typst" --version
           python3 -m pip install --upgrade pip pypdf pytest
 
-      - name: Verify frozen upstream Main and dec/ SHA-256 foundation binding
+      - name: Checkout pinned upstream rpoyau/aod and verify SHA-256 foundation binding
         run: |
-          python3 scripts/verify_foundation_binding.py --check
+          AOD_COMMIT="$(python3 -c 'import json; print(json.load(open("manual2/evidence/foundation_binding.json"))["upstream_aod_commit"])')"
+          rm -rf /tmp/aod-upstream
+          git init /tmp/aod-upstream
+          git -C /tmp/aod-upstream fetch --depth 1 https://github.com/rpoyau/aod.git "$AOD_COMMIT"
+          git -C /tmp/aod-upstream checkout FETCH_HEAD
+          python3 scripts/verify_foundation_binding.py --check --aod-root /tmp/aod-upstream --require-aod-root
 
       - name: Emit cold-start Stage-0 seed outside workspace and bootstrap self-hosted dec (stage2 == stage3)
         run: |
-          SEED_COMMIT="$(python3 -c 'import json; print(json.load(open("dec/BOOTSTRAP_SEED.json"))["origin_commit"])')"
+          SEED_COMMIT="$(python3 -c 'import json; print(json.load(open("/tmp/aod-upstream/dec/BOOTSTRAP_SEED.json"))["origin_commit"])')"
           rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target /tmp/dec-seed-linux-x86_64
           git init /tmp/aod-dec-seed
           git -C /tmp/aod-dec-seed fetch --depth 1 https://github.com/rpoyau/aod-dec.git "$SEED_COMMIT"
@@ -53,15 +59,16 @@ jobs:
           CARGO_TARGET_DIR=/tmp/aod-dec-seed-target cargo run --release --manifest-path /tmp/aod-dec-seed/Cargo.toml --offline --locked -- bootstrap-verify --compiler /tmp/aod-dec-seed/self_host/dec_seed.dec --emit-stage2 /tmp/dec-seed-linux-x86_64
           rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target
           mkdir -p _build/bin _build/m2/work
-          ./dec/bootstrap.sh /tmp/dec-seed-linux-x86_64 _build/bin/dec
+          /tmp/aod-upstream/dec/bootstrap.sh /tmp/dec-seed-linux-x86_64 _build/bin/dec
           _build/bin/dec version
 
-      - name: Build self-hosted dec tools and manual2-engine and audit manual2/dec/*.dec
+      - name: Build self-hosted dec tools and manual2-engine with -I /tmp/aod-upstream and audit all 15 manual2/dec/*.dec files
         run: |
-          _build/bin/dec build dec/tools/dec_fmt.dec -o _build/bin/dec_fmt
-          _build/bin/dec build dec/tools/dec_audit.dec -o _build/bin/dec_audit
-          _build/bin/dec build dec/tools/dec_audit_pdf.dec -o _build/bin/dec_audit_pdf
-          _build/bin/dec build manual2/dec/cli.dec -o _build/bin/manual2-engine
+          _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_fmt.dec -o _build/bin/dec_fmt
+          _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_audit.dec -o _build/bin/dec_audit
+          _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_audit_pdf.dec -o _build/bin/dec_audit_pdf
+          _build/bin/dec build -I /tmp/aod-upstream manual2/dec/cli.dec -o _build/bin/manual2-engine
+          test "$(ls -1 manual2/dec/*.dec | wc -l)" -eq 15
           _build/bin/dec_fmt check manual2/dec/*.dec
           for f in manual2/dec/*.dec; do
             _build/bin/dec_audit "$f" strict_num
@@ -72,8 +79,8 @@ jobs:
       - name: Verify pure-num manual2-engine double-run determinism and fixtures
         run: |
           mkdir -p _build/m2/work1 _build/m2/work2
-          _build/bin/manual2-engine --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work1 --report _build/m2/run1.json
-          _build/bin/manual2-engine --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work2 --report _build/m2/run2.json
+          _build/bin/manual2-engine --aod-root /tmp/aod-upstream --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work1 --report _build/m2/run1.json
+          _build/bin/manual2-engine --aod-root /tmp/aod-upstream --check-data --verify-fixtures --check-zero-float --stage2-bin _build/bin/dec --work-dir _build/m2/work2 --report _build/m2/run2.json
           cmp _build/m2/run1.json _build/m2/run2.json
 
       - name: Build deterministic paired Typst PDFs and audit manual2.pdf zero-raster compliance
@@ -91,8 +98,8 @@ jobs:
       - name: Run Typst handoff QA and pytest suite (normal and -O)
         run: |
           python3 tests/qa_typst_handoff.py --root . --require-typst --json
-          python3 -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
-          python3 -O -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
+          python3 -B -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
+          python3 -B -O -m pytest -q -o python_files="test_*.py *_test.py qa_*.py"
 
       - name: Upload paired Main and Manual Volume II PDFs and verification reports
         uses: actions/upload-artifact@v4

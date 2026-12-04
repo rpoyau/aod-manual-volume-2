@@ -11,6 +11,9 @@ $ Qext (nu_(Z, AO) ; cal(T)_Z), wide (x_(upright("disp")), u_x, op("unit")(x), o
 
 after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed source strings are retained verbatim without IEEE-754 float round-tripping; #raw("#") marks #raw("AME2020")/#raw("NUBASE2020") systematics estimates, #raw("stbl") marks observational stability, and unacquired primary optical-clock transcriptions remain explicitly held (#tabref("tab:manual2-qext-precision"), #tabref("tab:manual2-qext-companions")).
 
+#[
+#show figure.where(kind: table): set block(breakable: false)
+
 #figure(
   kind: table, [
 #manual2-csv-table(
@@ -18,7 +21,7 @@ after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed sou
   columns: (0.95fr, 0.92fr, 1.15fr, 0.78fr, 0.36fr, 1.38fr, 0.92fr, 1.05fr),
   align: (left, left, right, right, center, left, left, left),
   size: 6.3pt,
-  inset: (x: 1.6pt, y: 2.1pt),
+  inset: (x: 2.6pt, y: 2.1pt),
   headers: (
     [Record ID], [Quantity], [$x_(upright("disp"))$], [$u_x$], [Unit], [Source locator], [Rounding], [Scope],
   ),
@@ -44,7 +47,7 @@ after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed sou
   columns: (0.64fr, 0.88fr, 0.96fr, 0.92fr, 0.86fr, 0.68fr, 1.25fr, 1.35fr),
   align: (left, center, right, right, right, center, left, left),
   size: 6.4pt,
-  inset: (x: 1.7pt, y: 2.1pt),
+  inset: (x: 2.6pt, y: 2.1pt),
   headers: (
     [Isotope], [Tuple], [Mass exc. (keV)], [$B slash A$ (keV)], [$T_(1 slash 2)$], [$J^(pi)$], [Source lines], [$Qext$ gate],
   ),
@@ -62,6 +65,7 @@ after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed sou
   ],
   caption: [Quarantined #raw("AME2020") and #raw("NUBASE2020") lookup summary for the 10 companion and target nuclides, confirming #raw("Fl-298") is absent from $A lt.eq 295$ evaluations (live from #raw("qext_companion_targets.csv")).],
 ) <tab:manual2-qext-companions>
+]
 
 
 == Complete 118-Element Quarantined #raw("AME2020") & #raw("NUBASE2020") Join <manual2:app:qext-118>

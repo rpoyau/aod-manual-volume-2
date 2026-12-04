@@ -1,6 +1,6 @@
-# Negative Control 05: Fail-closed unbound `lambda_Y` Q_ext residual gate rejecting numeric residual (`manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec`).
+# Negative Control 05: Fail-closed unbound `lambda_Y` Q_ext residual gate rejecting numeric residual (`manual2/dec/nc05_unbound_qext_residual_claim.dec`).
 
-use manual2::dec::calculus:
+use local::calculus:
     m2_assert_qext_residual_gate
 
 dec main() -> ():

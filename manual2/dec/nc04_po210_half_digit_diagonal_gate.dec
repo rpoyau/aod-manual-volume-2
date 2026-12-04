@@ -1,6 +1,6 @@
-# Negative Control 04: Fail-closed half-last-digit diagonal covariance gate rejecting Po-210 (`manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec`).
+# Negative Control 04: Fail-closed half-last-digit diagonal covariance gate rejecting Po-210 (`manual2/dec/nc04_po210_half_digit_diagonal_gate.dec`).
 
-use manual2::dec::calculus:
+use local::calculus:
     m2_assert_half_last_digit_gate
 
 dec main() -> ():

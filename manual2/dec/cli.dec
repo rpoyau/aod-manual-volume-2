@@ -4,7 +4,7 @@
 use aod::sys:
     cli_args, read_file, write_file, write_stdout, num_to_text, sha256_hex, exec_capture, exec_status
 use dec::stdlib::text:
-    join_text, starts_with, contains_text, strip_comment, trim_left,
+    join_text, starts_with, contains_text, strip_comment, trim_left, trim_ws,
     json_kv_str, json_kv_num, json_kv_raw
 use dec::stdlib::csv:
     CsvTable, parse_csv
@@ -14,17 +14,17 @@ use local::roster_1_118:
     M2CompanionSpec, M2FixtureRegistryRow, m2_companion_specs, m2_fixture_registry_rows
 use local::calculus:
     M2PrimitiveEval, M2PrimitivesAudit, M2ShellTierEval, M2Coord0RungEval, M2DualShellAudit,
-    M2NuclideEval, M2RosterSummary, M2ReactionEval, M2HeavySection13Summary, M2CoupledSummary,
+    M2NuclideEval, M2RosterSummary, M2ReactionEval, M2HeavySec8Summary, M2CoupledSummary,
     m2_closure_regime_name, m2_verify_primitives_and_tau_split, m2_verify_dual_shell_capacities,
     m2_verify_elements_and_companions, m2_verify_reaction_balances, m2_verify_heavy_alpha_chains,
-    m2_verify_heavy_section13, m2_verify_coupled_pilots_and_countermodel
+    m2_verify_heavy_sec8, m2_verify_coupled_pilots_and_countermodel
 use local::qext_quarantine:
     M2QextSourcesAuth, M2QextCsvAudit, M2MassCovAudit, M2HeavySuiteAudit,
     m2_rpath, m2_fmt_rat_slash, m2_fmt_int_or_rat, m2_csv_line, m2_fast_split_lines,
     m2_verify_qext_sources, m2_verify_qext_csvs, m2_verify_heavy_metals_suite
 
-const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a"
-const M2_CLI_UPSTREAM_DEC_COMMIT: [num] = "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee"
+const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c"
+const M2_CLI_UPSTREAM_DEC_COMMIT: [num] = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 const M2_CLI_SCHEMA_V2: [num] = "aod.manual2.dec.engine.report.v2"
 
 struct M2CliConfig:
@@ -35,6 +35,7 @@ struct M2CliConfig:
     write_engine_report: num
     explicit_mode: num
     root_dir: [num]
+    aod_root: [num]
     stage2_bin: [num]
     work_dir: [num]
     has_report: num
@@ -58,7 +59,7 @@ struct M2CliZeroFloatOut:
     json_checked: num
 
 # ============================================================================
-# Section 1: CLI Argument Parser & Output Path Guard
+# Section 1: CLI Argument Parser, Upstream `aod_root` Probe & Output Path Guard
 # ============================================================================
 
 dec m2_cli_is_allowed_report_path(p: [num]) -> num:
@@ -79,6 +80,38 @@ dec m2_cli_ensure_parent_dir(file_path: [num]) -> num:
         exec_status("/bin/mkdir", ["-p", slice(file_path, 0, sp)]),
     )
 
+dec m2_cli_probe_aod_root_loop(cands: [[num]], idx: num, n: num) -> [num]:
+    select(
+        idx >= n,
+        "",
+        m2_cli_probe_aod_root_step(cands, idx, n),
+    )
+
+dec m2_cli_probe_aod_root_step(cands: [[num]], idx: num, n: num) -> [num]:
+    let cand = cands[idx]
+    let ok = exec_status("/usr/bin/test", ["-f", join_text([cand, "/dec/src/dec.dec"])]) == 0
+    select(
+        ok,
+        cand,
+        m2_cli_probe_aod_root_loop(cands, idx + 1, n),
+    )
+
+dec m2_cli_resolve_aod_root(explicit_aod_root: [num], root_dir: [num]) -> [num]:
+    select(
+        len(explicit_aod_root) > 0,
+        explicit_aod_root,
+        m2_cli_resolve_aod_root_env_or_probe(root_dir),
+    )
+
+dec m2_cli_resolve_aod_root_env_or_probe(root_dir: [num]) -> [num]:
+    let env_ok = exec_status("/usr/bin/printenv", ["AOD_ROOT"]) == 0
+    let env_val = select(env_ok, trim_ws(exec_capture("/usr/bin/printenv", ["AOD_ROOT"])), "")
+    select(
+        len(env_val) > 0,
+        env_val,
+        m2_cli_probe_aod_root_loop(["../aod", join_text([root_dir, "/../aod"]), "/tmp/aod-upstream"], 0, 3),
+    )
+
 dec m2_cli_parse_args_loop(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     select(
         idx >= n,
@@ -90,16 +123,16 @@ dec m2_cli_parse_arg_step(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> 
     let a = args[idx]
     select(
         a == "--list-checks",
-        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(1, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(1, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
         select(
             a == "--check-data",
-            m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+            m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
             select(
                 a == "--verify-fixtures",
-                m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, 1, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+                m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, 1, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
                 select(
                     a == "--check-zero-float" or a == "--check-strict-num",
-                    m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, 1, cfg.write_engine_report, 1, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+                    m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, 1, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
                     m2_cli_parse_kv_arg(args, idx, n, cfg, a),
                 ),
             ),
@@ -109,7 +142,7 @@ dec m2_cli_parse_arg_step(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> 
 dec m2_cli_parse_kv_arg(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [num]) -> M2CliConfig:
     select(
         a == "--write-engine-report",
-        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, 1, 1, 1, 1, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, 1, 1, 1, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
         select(
             a == "--stage2-bin",
             m2_cli_take_stage2(args, idx, n, cfg),
@@ -119,7 +152,11 @@ dec m2_cli_parse_kv_arg(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [n
                 select(
                     a == "--root",
                     m2_cli_take_root(args, idx, n, cfg),
-                    m2_cli_take_report(args, idx, n, cfg, a),
+                    select(
+                        a == "--aod-root",
+                        m2_cli_take_aod_root(args, idx, n, cfg),
+                        m2_cli_take_report(args, idx, n, cfg, a),
+                    ),
                 ),
             ),
         ),
@@ -127,30 +164,35 @@ dec m2_cli_parse_kv_arg(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [n
 
 dec m2_cli_take_stage2(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, args[idx + 1], cfg.work_dir, cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, args[idx + 1], cfg.work_dir, cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_workdir(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.stage2_bin, args[idx + 1], cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, args[idx + 1], cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_root(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, args[idx + 1], cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, args[idx + 1], cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
+
+dec m2_cli_take_aod_root(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
+    assert (idx + 1) < n
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, args[idx + 1], cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_report(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [num]) -> M2CliConfig:
     assert a == "--report" and ((idx + 1) < n)
     let rp = args[idx + 1]
     assert m2_cli_is_allowed_report_path(rp)
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.stage2_bin, cfg.work_dir, 1, rp))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, 1, rp))
 
 dec m2_cli_parse_args() -> M2CliConfig:
     let args = cli_args()
-    let dflt = M2CliConfig(0, 0, 0, 0, 0, 0, ".", "_build/bin/dec", "_build/m2/work", 0, "")
+    let dflt = M2CliConfig(0, 0, 0, 0, 0, 0, ".", "", "_build/bin/dec", "_build/m2/work", 0, "")
     let parsed = m2_cli_parse_args_loop(args, 1, len(args), dflt)
+    let res_aod = m2_cli_resolve_aod_root(parsed.aod_root, parsed.root_dir)
     select(
         parsed.explicit_mode == 1,
-        parsed,
-        M2CliConfig(0, 1, 1, 1, 0, 1, parsed.root_dir, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
+        M2CliConfig(parsed.list_checks, parsed.check_data, parsed.verify_fixtures, parsed.check_zero_float, parsed.write_engine_report, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
+        M2CliConfig(0, 1, 1, 1, 0, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
     )
 
 # ============================================================================
@@ -482,7 +524,7 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     let roster = m2_verify_elements_and_companions()
     let rxns = m2_verify_reaction_balances()
     let _chains = m2_verify_heavy_alpha_chains()
-    let sec13 = m2_verify_heavy_section13(roster.elements)
+    let sec8 = m2_verify_heavy_sec8(roster.elements)
     let coupled = m2_verify_coupled_pilots_and_countermodel()
     let h_prim = "clause,p_order,q_base,q_pow_p,pi_support,hinge_symbol,hinge_value,rd_single_hinge,c6_clipped_rho,c6_pressure_sup,c6_overhang_sup,sector_role\n"
     let h_tier = "tier_index,tier_label,shell_code,n_index,native_2n2,active_table_cap,active_cap_int,cumulative_active_z,native_subring_partition,active_subring_handoff,boundary_closure_form,ext_subshell_tag\n"
@@ -538,7 +580,7 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     ]
     let auth = m2_verify_qext_sources(root_dir)
     let qcsv = m2_verify_qext_csvs(root_dir, auth, roster)
-    let hm = m2_verify_heavy_metals_suite(root_dir, auth, sec13, coupled)
+    let hm = m2_verify_heavy_metals_suite(root_dir, auth, sec8, coupled)
     let _er = select(
         check_report_on_disk == 1,
         m2_cli_verify_committed_report(root_dir, csv_paths, csv_shas, auth, qcsv, hm),
@@ -569,30 +611,30 @@ dec m2_cli_neg_stems() -> [[num]]:
         "nc05_unbound_qext_residual_claim",
     ]
 
-dec m2_cli_verify_pos_loop(stems: [[num]], root_dir: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
+dec m2_cli_verify_pos_loop(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
     let empty_n: [[num]] = []
     select(
         idx >= n,
         M2CliFixturesOut(acc_paths, acc_shas, empty_n),
-        m2_cli_verify_pos_step(stems, root_dir, stage2_bin, work_dir, idx, n, acc_paths, acc_shas),
+        m2_cli_verify_pos_step(stems, root_dir, aod_root, stage2_bin, work_dir, idx, n, acc_paths, acc_shas),
     )
 
-dec m2_cli_verify_pos_step(stems: [[num]], root_dir: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
+dec m2_cli_verify_pos_step(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
     let stem = stems[idx]
     let rel_dec = join_text(["manual2/dec/", stem, ".dec"])
     let rel_out = join_text(["manual2/dec/", stem, ".stdout"])
     let src_p = m2_rpath(root_dir, rel_dec)
     let exp_p = m2_rpath(root_dir, rel_out)
     let elf_p = join_text([work_dir, "/pos_", num_to_text(idx + 1)])
-    let b_rc = exec_status(stage2_bin, ["build", "-I", root_dir, src_p, "-o", elf_p])
+    let b_rc = exec_status(stage2_bin, ["build", "-I", aod_root, src_p, "-o", elf_p])
     assert b_rc == 0
-    let empty_args: [[num]] = []
-    let got_out = exec_capture(elf_p, empty_args)
+    let got_out = exec_capture(elf_p, [root_dir])
     let exp_out = read_file(exp_p)
     assert got_out == exp_out
     m2_cli_verify_pos_loop(
         stems,
         root_dir,
+        aod_root,
         stage2_bin,
         work_dir,
         idx + 1,
@@ -601,33 +643,36 @@ dec m2_cli_verify_pos_step(stems: [[num]], root_dir: [num], stage2_bin: [num], w
         push(acc_shas, sha256_hex(got_out)),
     )
 
-dec m2_cli_verify_neg_loop(stems: [[num]], root_dir: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]]) -> [[num]]:
+dec m2_cli_verify_neg_loop(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]]) -> [[num]]:
     select(
         idx >= n,
         acc_paths,
-        m2_cli_verify_neg_step(stems, root_dir, stage2_bin, work_dir, idx, n, acc_paths),
+        m2_cli_verify_neg_step(stems, root_dir, aod_root, stage2_bin, work_dir, idx, n, acc_paths),
     )
 
-dec m2_cli_verify_neg_step(stems: [[num]], root_dir: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]]) -> [[num]]:
+dec m2_cli_verify_neg_step(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]]) -> [[num]]:
     let stem = stems[idx]
-    let rel_nc = join_text(["manual2/dec/negative_controls/", stem, ".dec"])
+    let rel_nc = join_text(["manual2/dec/", stem, ".dec"])
     let src_p = m2_rpath(root_dir, rel_nc)
     let elf_p = join_text([work_dir, "/neg_", num_to_text(idx + 1)])
-    let b_rc = exec_status(stage2_bin, ["build", "-I", root_dir, src_p, "-o", elf_p])
+    let b_rc = exec_status(stage2_bin, ["build", "-I", aod_root, src_p, "-o", elf_p])
     assert b_rc == 0
     let empty_args: [[num]] = []
     let r_rc = exec_status(elf_p, empty_args)
     assert r_rc != 0
-    m2_cli_verify_neg_loop(stems, root_dir, stage2_bin, work_dir, idx + 1, n, push(acc_paths, rel_nc))
+    m2_cli_verify_neg_loop(stems, root_dir, aod_root, stage2_bin, work_dir, idx + 1, n, push(acc_paths, rel_nc))
 
-dec m2_cli_run_verify_fixtures(root_dir: [num], stage2_bin: [num], work_dir: [num]) -> M2CliFixturesOut:
+dec m2_cli_run_verify_fixtures(root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num]) -> M2CliFixturesOut:
+    assert len(aod_root) > 0
+    let aod_ok = exec_status("/usr/bin/test", ["-f", join_text([aod_root, "/dec/src/dec.dec"])])
+    assert aod_ok == 0
     let mk_rc = exec_status("/bin/mkdir", ["-p", work_dir])
     assert mk_rc == 0
     let pstems = m2_cli_pos_stems()
     let nstems = m2_cli_neg_stems()
     let empty_s: [[num]] = []
-    let pos_res = m2_cli_verify_pos_loop(pstems, root_dir, stage2_bin, work_dir, 0, len(pstems), empty_s, empty_s)
-    let neg_paths = m2_cli_verify_neg_loop(nstems, root_dir, stage2_bin, work_dir, 0, len(nstems), empty_s)
+    let pos_res = m2_cli_verify_pos_loop(pstems, root_dir, aod_root, stage2_bin, work_dir, 0, len(pstems), empty_s, empty_s)
+    let neg_paths = m2_cli_verify_neg_loop(nstems, root_dir, aod_root, stage2_bin, work_dir, 0, len(nstems), empty_s)
     M2CliFixturesOut(pos_res.pos_paths, pos_res.pos_stdout_shas, neg_paths)
 
 # ============================================================================
@@ -801,6 +846,7 @@ dec m2_cli_audit_json_step(root_dir: [num], paths: [[num]], idx: num, n: num) ->
     m2_cli_audit_jsons_loop(root_dir, paths, idx + 1, n)
 
 dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
+    assert exec_status("/usr/bin/test", ["-d", m2_rpath(root_dir, "dec")]) != 0
     let strict_paths = [
         "manual2/dec/01_matter1_primitives_and_parity.dec",
         "manual2/dec/02_shell_tiers_and_coord0_seating.dec",
@@ -810,13 +856,13 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
         "manual2/dec/calculus.dec",
         "manual2/dec/cli.dec",
+        "manual2/dec/nc01_hinge_div_trap.dec",
+        "manual2/dec/nc02_invalid_chain_bound.dec",
+        "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
+        "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
+        "manual2/dec/nc05_unbound_qext_residual_claim.dec",
         "manual2/dec/qext_quarantine.dec",
         "manual2/dec/roster_1_118.dec",
-        "manual2/dec/negative_controls/nc01_hinge_div_trap.dec",
-        "manual2/dec/negative_controls/nc02_invalid_chain_bound.dec",
-        "manual2/dec/negative_controls/nc03_po212_under_po210_decl_mismatch.dec",
-        "manual2/dec/negative_controls/nc04_po210_half_digit_diagonal_gate.dec",
-        "manual2/dec/negative_controls/nc05_unbound_qext_residual_claim.dec",
     ]
     let pure_paths = [
         "manual2/dec/calculus.dec",
@@ -884,7 +930,7 @@ dec m2_cli_build_list_checks_json() -> [num]:
         "dual_shells_2n2_and_coord0_gamma_m",
         "elements_1_118_and_companions_ledger",
         "carrier_reactions_8_and_heavy_alpha_chains_5",
-        "heavy_metals_section13_23rows_reos_passivity",
+        "heavy_metals_sec8_23rows_reos_passivity",
         "coupled_light_16path_and_heavy_collisions_countermodel",
         "qext_sources_sha256_and_118_anchor_line_locators",
         "ame2020_heavy12_exact_rational_covariance",
@@ -962,7 +1008,7 @@ dec m2_cli_build_data_fields_present(d: M2CliDataOut) -> [num]:
         json_kv_num("frg_showcase_count", 14), ", ",
         json_kv_num("heavy_alpha_chain_count", 5), ", ",
         json_kv_num("heavy_passivity_committed_edges", 3084), ", ",
-        json_kv_num("heavy_section13_isotope_count", 23), ", ",
+        json_kv_num("heavy_sec8_isotope_count", 23), ", ",
         json_kv_raw("hold_gates", m2_cli_json_str_arr(["HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS", "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION"])), ", ",
         json_kv_num("odd_n34_count", 26), ", ",
         json_kv_num("primary_element_count", 118), ", ",
@@ -1036,7 +1082,7 @@ dec m2_cli_empty_data_out() -> M2CliDataOut:
     let en: [JsonNode] = []
     let empty_doc = JsonDoc(1, 0, 0, en)
     let auth = M2QextSourcesAuth("", "", "", "", "", es, es, empty_doc, empty_doc, empty_doc)
-    let qcsv = M2QextCsvAudit("", "", "", 0, 0, 0, 0, 0)
+    let qcsv = M2QextCsvAudit("", "", "", 0, 0, 0, 0, 0, 0, 0, 0)
     let cov = M2MassCovAudit("", 0, 0, 0, 0, 0, 0, 0, 0, 0)
     let hm = M2HeavySuiteAudit("", "", "", "", "", "", cov, 0, 0, 0, 0)
     M2CliDataOut(es, es, auth, qcsv, hm)
@@ -1050,7 +1096,7 @@ dec m2_cli_run_checks_and_emit(cfg: M2CliConfig) -> num:
     )
     let f_out = select(
         cfg.verify_fixtures == 1,
-        m2_cli_run_verify_fixtures(cfg.root_dir, cfg.stage2_bin, cfg.work_dir),
+        m2_cli_run_verify_fixtures(cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir),
         M2CliFixturesOut(empty_s, empty_s, empty_s),
     )
     let z_out = select(

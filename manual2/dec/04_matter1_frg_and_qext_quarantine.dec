@@ -1,5 +1,7 @@
 # Fixture 04: Matter I FRG Showcase Shells & Post-Freeze Q_ext Quarantine (`manual2/dec/04_matter1_frg_and_qext_quarantine.dec`).
 
+use aod::sys:
+    cli_args
 use dec::stdlib::text:
     parse_printed_rational
 use local::calculus:
@@ -8,6 +10,8 @@ use local::qext_quarantine:
     m2_verify_qext_sources, m2_verify_qext_csvs
 
 dec main() -> ():
+    let args = cli_args()
+    let root = select(len(args) >= 2, args[1], ".")
     let roster = m2_verify_elements_and_companions()
     let sh = roster.frg_showcase
     assert len(sh) == 14
@@ -20,11 +24,12 @@ dec main() -> ():
     assert sh[11].delta_close_frg == 390 and sh[11].x_shedding_frg == 390
     assert sh[12].hyperfine_34_contrast == (2877 / 687952) and sh[12].x_shedding_frg == 0
     assert sh[13].frg_screening == (74 / 1829) and sh[13].reos_lambda == (2 / 11) and sh[13].delta_close_frg == -276
-    let auth = m2_verify_qext_sources(".")
-    let qcsv = m2_verify_qext_csvs(".", auth, roster)
+    let auth = m2_verify_qext_sources(root)
+    let qcsv = m2_verify_qext_csvs(root, auth, roster)
     assert qcsv.ame_matched_118 == 118 and qcsv.nubase_matched_118 == 118
     assert qcsv.precision_rows_verified == 12 and qcsv.companion_rows_verified == 10
     assert qcsv.h_over_cs_rat == (177550718971 / 1149078971250)
+    assert qcsv.sn_d_kev == (2224566229 / 1000000) and qcsv.sn_d_sd_lo_kev == (412 / 1000000) and qcsv.sn_d_sd_hi_kev == (468 / 1000000)
     let cs_si_hz = parse_printed_rational("9192631770", 0)
     let yb_shift_mhz = parse_printed_rational("-509.98", 0)
     assert cs_si_hz == 9192631770 and yb_shift_mhz == (-25499 / 50)

@@ -12,17 +12,32 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _ensure_dec_bin(root: Path) -> Path:
+def _resolve_aod_root(root: Path) -> Path:
+    env_aod = os.environ.get("AOD_ROOT", "").strip()
+    candidates: list[Path] = []
+    if env_aod:
+        candidates.append(Path(env_aod))
+    candidates.extend([root.parent / "aod", Path("/tmp/aod-upstream")])
+    for cand in candidates:
+        if (cand / "dec" / "src" / "dec.dec").is_file():
+            return cand.resolve()
+    raise AssertionError(
+        "Upstream rpoyau/aod root containing dec/src/dec.dec not found via AOD_ROOT, ../aod, or /tmp/aod-upstream"
+    )
+
+
+def _ensure_dec_bin(root: Path, aod_root: Path) -> Path:
     env_bin = os.environ.get("AOD_DEC_BIN")
     if env_bin and Path(env_bin).is_file():
-        return Path(env_bin)
+        return Path(env_bin).resolve()
     built = root / "_build" / "bin" / "dec"
     if built.is_file() and os.access(built, os.X_OK):
         return built
     seed_elf = Path("/tmp/dec-seed-linux-x86_64")
     if seed_elf.is_file():
+        built.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
-            ["/bin/sh", str(root / "dec" / "bootstrap.sh"), str(seed_elf), str(built)],
+            ["/bin/sh", str(aod_root / "dec" / "bootstrap.sh"), str(seed_elf), str(built)],
             cwd=root,
             capture_output=True,
             text=True,
@@ -32,38 +47,34 @@ def _ensure_dec_bin(root: Path) -> Path:
         return built
     tmp_dec = Path("/tmp/dec_bin")
     if tmp_dec.is_file() and os.access(tmp_dec, os.X_OK):
-        built.parent.mkdir(parents=True, exist_ok=True)
-        proc = subprocess.run([str(tmp_dec), str(root / "dec" / "src" / "dec.dec"), str(built)], cwd=root, capture_output=True, text=True)
-        if proc.returncode == 0 and built.is_file():
-            built.chmod(0o755)
-            return built
         return tmp_dec
-    raise AssertionError("Self-hosted dec binary not found at _build/bin/dec, /tmp/dec-seed-linux-x86_64, or /tmp/dec_bin")
+    raise AssertionError("Self-hosted dec binary not found at AOD_DEC_BIN, _build/bin/dec, /tmp/dec-seed-linux-x86_64, or /tmp/dec_bin")
 
 
-def _ensure_built_dec_target(dec_bin: Path, root: Path, src_rel: str, out_name: str) -> Path:
+def _ensure_built_dec_target(dec_bin: Path, root: Path, aod_root: Path, src_path: Path, out_name: str) -> Path:
     out_bin = root / "_build" / "bin" / out_name
-    src_path = root / src_rel
-    dec_sources = list((root / "dec").rglob("*.dec")) + list((root / "manual2" / "dec").glob("*.dec"))
+    dec_sources = list((aod_root / "dec").rglob("*.dec")) + list((root / "manual2" / "dec").glob("*.dec"))
     newest_src = max(p.stat().st_mtime for p in dec_sources if p.is_file())
     if not out_bin.is_file() or out_bin.stat().st_mtime < newest_src:
         out_bin.parent.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
-            [str(dec_bin), "build", str(src_path), "-o", str(out_bin)],
+            [str(dec_bin), "build", "-I", str(aod_root), str(src_path), "-o", str(out_bin)],
             cwd=root,
             capture_output=True,
             text=True,
         )
         if proc.returncode != 0 or not out_bin.is_file():
-            raise AssertionError(f"dec build failed for {src_rel}:\n{proc.stdout}\n{proc.stderr}")
+            raise AssertionError(f"dec build failed for {src_path}:\n{proc.stdout}\n{proc.stderr}")
         out_bin.chmod(0o755)
     return out_bin
 
 
 class TestPublicationAndParity(unittest.TestCase):
-    def test_01_zero_rust_and_zero_python_engine_surface(self) -> None:
+    def test_01_zero_duplicate_dec_zero_rust_and_zero_python_engine_surface(self) -> None:
+        self.assertFalse((ROOT / "dec").exists(), "Duplicate local dec/ directory must not exist at repository root")
         self.assertFalse((ROOT / "crates").exists(), "Retired crates/ directory must not exist")
         self.assertFalse((ROOT / "manual2" / "engine").exists(), "Retired manual2/engine/ directory must not exist")
+        self.assertFalse((ROOT / "manual2" / "dec" / "negative_controls").exists(), "Flattened negative_controls/ directory must not exist")
 
         rs_files = [
             p.relative_to(ROOT).as_posix()
@@ -72,16 +83,23 @@ class TestPublicationAndParity(unittest.TestCase):
         ]
         self.assertEqual(rs_files, [], f"Forbidden .rs files in repository: {rs_files}")
 
-        py_in_dec_or_m2 = [
+        py_in_m2 = [
             p.relative_to(ROOT).as_posix()
-            for sub in ("dec", "manual2")
-            for p in (ROOT / sub).rglob("*.py")
+            for p in (ROOT / "manual2").rglob("*.py")
         ]
-        self.assertEqual(py_in_dec_or_m2, [], f"Forbidden .py files inside dec/ or manual2/: {py_in_dec_or_m2}")
+        self.assertEqual(py_in_m2, [], f"Forbidden .py files inside manual2/: {py_in_m2}")
 
     def test_02_frozen_upstream_foundation_binding_passes(self) -> None:
+        aod_root = _resolve_aod_root(ROOT)
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "verify_foundation_binding.py"), "--check"],
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "verify_foundation_binding.py"),
+                "--check",
+                "--aod-root",
+                str(aod_root),
+                "--require-aod-root",
+            ],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -89,30 +107,31 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a")
-        self.assertEqual(data["upstream_aod_dec_commit"], "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee")
+        self.assertEqual(data["upstream_aod_commit"], "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c")
+        self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
-        self.assertEqual(data["frozen_dec_file_count"], 18)
-        self.assertEqual(data["frozen_upstream_file_count"], 78)
+        self.assertGreaterEqual(data["upstream_dec_file_count"], 18)
+        self.assertTrue(data["upstream_dec_verified"])
 
     def test_03_pure_num_dec_audits_and_manual2_engine_double_run_determinism(self) -> None:
-        dec_bin = _ensure_dec_bin(ROOT)
-        dec_fmt = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_fmt.dec", "dec_fmt")
-        dec_audit = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_audit.dec", "dec_audit")
-        engine_bin = _ensure_built_dec_target(dec_bin, ROOT, "manual2/dec/cli.dec", "manual2-engine")
+        aod_root = _resolve_aod_root(ROOT)
+        dec_bin = _ensure_dec_bin(ROOT, aod_root)
+        dec_fmt = _ensure_built_dec_target(dec_bin, ROOT, aod_root, aod_root / "dec" / "tools" / "dec_fmt.dec", "dec_fmt")
+        dec_audit = _ensure_built_dec_target(dec_bin, ROOT, aod_root, aod_root / "dec" / "tools" / "dec_audit.dec", "dec_audit")
+        engine_bin = _ensure_built_dec_target(dec_bin, ROOT, aod_root, ROOT / "manual2" / "dec" / "cli.dec", "manual2-engine")
 
-        pos_dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
-        self.assertGreaterEqual(len(pos_dec_files), 10)
+        dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
+        self.assertEqual(len(dec_files), 15)
 
         fmt_proc = subprocess.run(
-            [str(dec_fmt), "check", *[str(p) for p in pos_dec_files]],
+            [str(dec_fmt), "check", *[str(p) for p in dec_files]],
             cwd=ROOT,
             capture_output=True,
             text=True,
         )
         self.assertEqual(fmt_proc.returncode, 0, f"dec_fmt check failed:\n{fmt_proc.stdout}\n{fmt_proc.stderr}")
 
-        for p in pos_dec_files:
+        for p in dec_files:
             aud_proc = subprocess.run([str(dec_audit), str(p), "strict_num"], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(aud_proc.returncode, 0, f"dec_audit strict_num failed on {p}:\n{aud_proc.stderr}")
 
@@ -135,6 +154,8 @@ class TestPublicationAndParity(unittest.TestCase):
                 p = subprocess.run(
                     [
                         str(engine_bin),
+                        "--aod-root",
+                        str(aod_root),
                         "--check-data",
                         "--verify-fixtures",
                         "--check-zero-float",
@@ -162,8 +183,11 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(committed_rep["schema"], "aod.manual2.dec.engine.report.v2")
 
     def test_04_paired_typst_double_build_and_zero_raster_pdf_audit(self) -> None:
-        dec_bin = _ensure_dec_bin(ROOT)
-        dec_audit_pdf = _ensure_built_dec_target(dec_bin, ROOT, "dec/tools/dec_audit_pdf.dec", "dec_audit_pdf")
+        aod_root = _resolve_aod_root(ROOT)
+        dec_bin = _ensure_dec_bin(ROOT, aod_root)
+        dec_audit_pdf = _ensure_built_dec_target(
+            dec_bin, ROOT, aod_root, aod_root / "dec" / "tools" / "dec_audit_pdf.dec", "dec_audit_pdf"
+        )
 
         with tempfile.TemporaryDirectory() as tmp1, tempfile.TemporaryDirectory() as tmp2:
             p1 = subprocess.run(

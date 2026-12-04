@@ -57,7 +57,7 @@ Every nuclear fusion, $alpha$-emission, and weak $beta^(-)$ transmutation step a
 
 $ sum_i bold(n)(nu_i^(upright("in"))) + k_(beta^(-))(+1, -1, +1) = sum_j bold(n)(nu_j^(upright("out"))), wide Delta Pi_(E_2^0) = 34 k_(beta^(-)), wide Delta R D_(E_2^0) = 67 k_(beta^(-)), $ <eq:manual2-reaction-balance>
 
-preserving baryon count $B = n_(33) + n_(34)$ and net neutrality $n_(33) - n_(12)$ identically. In particular, $""^(210) upright("Po")$ $alpha$-decay balances componentwise as $(84, 126, 84) - (82, 124, 82) - (2, 2, 0) = (0, 0, 2)$, confirming that two outer $1":"2$ boundary carriers are shed/re-seated alongside the $alpha^(2+)$ core (#tabref("tab:manual2-reactions")).
+preserving baryon count $B = n_(33) + n_(34)$ and net neutrality $n_(33) - n_(12)$ identically. In particular, $""^(210) upright("Po")$ #box[$alpha$-decay] balances componentwise as $(84, 126, 84) - (82, 124, 82) - (2, 2, 0) = (0, 0, 2)$, confirming that two outer $1":"2$ boundary carriers are shed/re-seated alongside the $alpha^(2+)$ core (#tabref("tab:manual2-reactions")).
 
 #figure(
   kind: table, [
@@ -83,7 +83,7 @@ preserving baryon count $B = n_(33) + n_(34)$ and net neutrality $n_(33) - n_(12
   ),
 )
   ],
-  caption: [Deterministic carrier, baryon, neutrality, and open-duon support balances across 8 fusion, $alpha$-decay, and $beta^(-)$ transmutation benchmarks (live from #raw("nuclear_reaction_balances.csv")).],
+  caption: [Deterministic carrier, baryon, neutrality, and open-duon support balances across 8 fusion, #box[$alpha$-decay], and $beta^(-)$ transmutation benchmarks (live from #raw("nuclear_reaction_balances.csv")).],
 ) <tab:manual2-reactions>
 
 #aod-paragraph[Falsification.]

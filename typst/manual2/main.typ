@@ -5,7 +5,7 @@
 #page(numbering: none)[
   #v(1fr)
   #align(center)[
-    #text(size: 17pt)[Alpha$arrow.l.r$Omega Dynamics (A$Omega$D)]
+    #text(size: 17pt)[Alpha$arrow.l.r$Omega Dynamics (#box[A$Omega$D])]
     #v(0.35em)
     #text(size: 14pt)[The Hidden Temporal Dynamics of Stokes]
     #v(0.45em)

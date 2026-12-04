@@ -17,20 +17,21 @@
   },
   "scientific_foundation": {
     "repository": "https://github.com/rpoyau/aod",
-    "branch_at_binding": "dev",
-    "commit": "d88254ac6f879b5d32fd695db3f0ef14fbec0f6a",
-    "tree": "d69adf171b027d938615d57bfaae435be2f3f36d",
+    "branch_at_binding": "feat/aod-dec-selfhost-reference-engine",
+    "commit": "c287fd7096b1ca13e41b1424fe3aa6efa4beda4c",
+    "tree": "a0f39bb264415e388cb87b92141274fd92c4fb24",
     "foundation_binding": "manual2/evidence/foundation_binding.json",
-    "verifier": "scripts/verify_foundation_binding.py"
+    "verifier": "scripts/verify_foundation_binding.py",
+    "upstream_dec_include_flag": "-I $AOD_ROOT",
+    "self_hosted_compiler_in_aod": "dec/src/dec.dec"
   },
   "dec_bootstrap_seed_origin": {
     "repository": "https://github.com/rpoyau/aod-dec",
     "branch_at_binding": "feat/stage0-bootstrap-seed-only",
-    "commit": "539e4dce1eaa2cd974ec277a186f02bebf9ec4ee",
-    "tree": "577511a8543e35663fd81399df8c62e33d699c0f",
-    "bootstrap_manifest": "dec/BOOTSTRAP_SEED.json",
-    "bootstrap_script": "dec/bootstrap.sh",
-    "self_hosted_compiler": "dec/src/dec.dec",
+    "commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
+    "tree": "05435fb595957fb8eeaa48c56281e74b3d9688d2",
+    "bootstrap_manifest_in_aod": "dec/BOOTSTRAP_SEED.json",
+    "bootstrap_script_in_aod": "dec/bootstrap.sh",
     "manual2_engine_entry": "manual2/dec/cli.dec"
   }
 }

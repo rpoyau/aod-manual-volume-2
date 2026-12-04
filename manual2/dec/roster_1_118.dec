@@ -453,14 +453,14 @@ dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
         M2FixtureRegistryRow(
             "M1-COUPLED-05",
             "D0",
-            "Light H/D/T & heavy Xe/Pb/Po coupled pilots + Sec. 11 bridge",
+            "Light H/D/T & heavy Xe/Pb/Po coupled pilots + Sec. 7.1 bridge",
             "16-path H-neutral Cov(J,k_o)=4941/2, Po-210/Pb-206 (250,268) collision, D/H=3/22 & T/H=3/35",
             "heavy_metals/coupled_heavy.json + manual2/dec/05_coupled_pilots_and_countermodel.dec",
         ),
         M2FixtureRegistryRow(
             "M1-HEAVY-COV-06",
             "D0/O0",
-            "23-row Sec. 13 heavy FRG & 12x12 AME2020 covariance",
+            "23-row Sec. 8 heavy FRG & 12x12 AME2020 covariance",
             "Op=1 on 23 rows, U=12721 collision, REOS s/(L(L+2)), 3084-edge replay, PSD rank 12 (8/4 gate)",
             "heavy_metals/mass_covariance.json + manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
         ),

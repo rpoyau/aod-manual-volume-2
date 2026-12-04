@@ -114,6 +114,8 @@ class TestQExtQuarantineAndSources(unittest.TestCase):
     def test_heavy_qext_8_observations_null_residuals_and_bi209_contrast(self) -> None:
         qext = json.loads((HEAVY_DIR / "qext_observations.json").read_text(encoding="utf-8"))
         self.assertEqual(qext["empirical_residuals_computed"], 0)
+        self.assertEqual(qext["frozen_frg_shells_sha256"], _sha256(HEAVY_DIR / "frg_shells.json"))
+        self.assertEqual(qext["frozen_coupled_heavy_sha256"], _sha256(HEAVY_DIR / "coupled_heavy.json"))
         obs = qext["qext_heavy_isotope_observations"]
         self.assertEqual(len(obs), 8)
 
@@ -144,7 +146,7 @@ class TestQExtQuarantineAndSources(unittest.TestCase):
         self.assertEqual(rep["counts"]["ame2020_heavy_nuclides"], 12)
         self.assertEqual(rep["counts"]["ame2020_covariance_adopted_reductions"], 3)
         self.assertEqual(rep["counts"]["qext_quarantined_observations"], 8)
-        for fname in ("coupled_heavy.json", "mass_covariance.json", "protocol.json", "qext_observations.json"):
+        for fname in ("coupled_heavy.json", "frg_shells.json", "mass_covariance.json", "protocol.json", "qext_observations.json"):
             self.assertEqual(_sha256(HEAVY_DIR / fname), rep["artifact_sha256"][fname], f"Tampered {fname}")
 
 

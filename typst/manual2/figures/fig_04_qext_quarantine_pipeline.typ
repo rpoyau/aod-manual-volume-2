@@ -10,11 +10,11 @@
   #aod-figure-header(
     fig-w,
     [Self-Hosted Pure-#raw("num") #raw("dec") Pipeline: Fixed-Point Bootstrap, #raw("manual2-engine"), & $sans("Q")_(upright("ext"))$ Firewall],
-    subtitle: [Zero IEEE-754 floats, zero Rust crates, and zero Python inside #raw("dec/") or #raw("manual2/") (`stage2 == stage3` static ELF64)],
+    subtitle: [Zero IEEE-754 floats, zero local #raw("dec/") copy, zero Rust crates, & zero Python in #raw("manual2/") (`stage2 == stage3` ELF64)],
     top-y: 0.24,
     pad-x: 0.35,
     title-size: 8.2pt,
-    subtitle-size: 6.5pt,
+    subtitle-size: 6.3pt,
     gap-cm: 0.11,
     rule: true,
   )
@@ -23,12 +23,12 @@
   #aod-box-tl(
     0.42, 1.72, 3.10, 4.55,
     [#text(size: 6.3pt)[
-      *1. #raw("dec") Fixed-Point Seed* \
+      *1. Upstream #raw("aod/dec")* \
+      • #raw("$AOD_ROOT/dec/bootstrap.sh") \
       • #raw("BOOTSTRAP_SEED.json") \
-      • #raw("./dec/bootstrap.sh") \
       • `stage1 -> stage2 -> stage3` \
       • `SHA256(s2) == SHA256(s3)` \
-      • Static libc-free ELF64 \
+      • `dec build -I $AOD_ROOT` \
       • #raw("dec_fmt") & #raw("dec_audit")
     ]],
     stroke: 0.9pt + aod-pal.navy,
@@ -46,8 +46,8 @@
       *2. Pure-#raw("num") #raw("manual2-engine")* \
       • #raw("roster_1_118.dec") (#raw("pure_math")) \
       • #raw("calculus.dec") (#raw("pure_math")) \
-      • #raw("01..06_*.dec") + #raw("nc01..nc05") \
-      • 118 anchors + 23 heavy FRG \
+      • #raw("manual2/dec/01..06_*.dec") \
+      • #raw("manual2/dec/nc01..nc05_*.dec") \
       • `run1.json == run2.json`
     ]],
     stroke: 0.9pt + aod-pal.teal,

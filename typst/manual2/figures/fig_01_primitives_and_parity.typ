@@ -92,9 +92,9 @@
     7.70, 1.98, 6.74, 2.06,
     [#text(size: 6.3pt)[
       *Typed carrier hinge seats (Main §3.5 & App. B):* \
-      • *$3":"3$ Proton carrier:* $Pi = #p-33.pi_support$, $R D = #p-33.rd_single_hinge$, free-seat $H_(mu)^([1]) = 1$ \
-      • *$3":"4$ Neutron carrier:* $Pi = #p-34.pi_support$, $R D = #p-34.rd_single_hinge$, seated cycle $H_(mu)^(upright("cyc")) = 1$ \
-      • *$1":"2$ Boundary carrier:* $Pi = #p-12.pi_support$, $R D = #p-12.rd_single_hinge$, free-seat $H_(mu)^([2]) = 1$
+      • *$3":"3$ Proton carrier:* $Pi = #p-33.pi_support$, $R D = #p-33.rd_single_hinge$, free-seat #box[$H_(mu)^([1]) = 1$] \
+      • *$3":"4$ Neutron carrier:* $Pi = #p-34.pi_support$, $R D = #p-34.rd_single_hinge$, seated cycle #box[$H_(mu)^(upright("cyc")) = 1$] \
+      • *$1":"2$ Boundary carrier:* $Pi = #p-12.pi_support$, $R D = #p-12.rd_single_hinge$, free-seat #box[$H_(mu)^([2]) = 1$]
     ]],
     stroke: 0.75pt + aod-pal.blue,
     fill: white,
@@ -108,7 +108,7 @@
     [#text(size: 6.3pt)[
       *Even $n_(34)$ ($u_(34) = 0$, $92 slash 118$ primary anchors):* \
       • Opposite-handed $(+1, -1)$ $3":"4$ pairs cancel propagating chiral current ($J^(upright("prop"))_(34,upright("pair")) = 0$) while retaining standing pressure $P^(D,upright("stand"))_(34) > 0$. \
-      • Unpaired $3":"4$ contrast $= 0 slash 1$ (e.g. $""^4$He, $""^(56)$Fe, $""^(174)$Yb, $""^(208)$Pb, $""^(294)$Og).
+      • Unpaired $3":"4$ contrast $= 0 slash 1$ (e.g. #box[$""^4$He], #box[$""^(56)$Fe], #box[$""^(174)$Yb], #box[$""^(208)$Pb], #box[$""^(294)$Og]).
     ]],
     stroke: 0.75pt + aod-pal.teal,
     fill: aod-pal.tint-green,
@@ -121,7 +121,7 @@
     7.70, 6.40, 6.74, 1.96,
     [#text(size: 6.3pt)[
       *Odd $n_(34)$ ($u_(34) = 1$, $26 slash 118$ primary anchors):* \
-      • Unpaired $3":"4$ branch exports active beat contrast $sigma_(upright("FRG")) dot (137 slash 128 - 137 slash 146) = sigma_(upright("FRG")) dot 1233 slash 9344$ into shell ($""^9$Be, $""^(98)$Tc, $""^(195)$Pt, $""^(289)$Fl).
+      • Unpaired $3":"4$ branch exports active beat contrast $sigma_(upright("FRG")) dot (137 slash 128 - 137 slash 146) = sigma_(upright("FRG")) dot 1233 slash 9344$ into shell (#box[$""^9$Be], #box[$""^(98)$Tc], #box[$""^(195)$Pt], #box[$""^(289)$Fl]).
     ]],
     stroke: 0.75pt + aod-pal.orange,
     fill: white,
