@@ -1,0 +1,335 @@
+\section{Multi-Gate FRG Shells and Heavy-Metal Diagnostics}
+\label{manual2:heavy-metal-frg}
+
+\aodnoteblock{Record classes and data}{This application combines a D0 exact
+internal multi-gate Fractal Field Ring Gate (FRG) and single-edge operativity
+fixture across enclosures $\mathsf{C}_{16}$ through $\mathsf{C}_{22}$, five
+coupled bare/neutral heavy-metal trajectories, five declared neutral-atom
+$\alpha$-decay stoichiometric balances, a 12-nuclide AME2020 covariance gate,
+and eight quarantined $\Qext$ heavy-isotope target records. Physical readout
+maps remain unbound and all empirical residuals remain uncomputed.}
+
+\subsection{Declared multi-$1{:}2$ FRG screening, single-edge operativity and ceiling exposure}
+\label{manual2:heavy-frg-derivation}
+
+\paragraph{Setup.}
+Consider a neutral multi-shell species inventory $(n_{3{:}3},n_{3{:}4},n_{1{:}2})=(Z,A-Z,Z)$
+with $Z\ge 7$ and $A\ge Z$. Following \mainsection{subsec:coord-zero-support-enclosure-grouping}
+and \eqnref{eq:matter1-gamma-m}, let $m\ge 4$ be the unique group index satisfying
+$\Gamma_{m-1}<Z\le\Gamma_m$, with inner filled gate count $\Gamma_{m-1}$, outer
+enclosure order $L=2m\ge 8$, occupied outer seats $s=Z-\Gamma_{m-1}\in\{1,\dots,L\}$,
+and open valence gates $g_{\mathrm{open}}=L-s$. Each isotope identifier is
+checked for uniqueness and exact $(Z,A)$ agreement with its Coord-0 seat
+declaration $0\mid-::Z:A:0:L\langle s:0:s::L\rangle$ before any ledger or
+external target join.
+
+From \mainequation{eq:curling-support-model}, the primitives $(1{:}2,3{:}3,3{:}4)$
+have $(\Pi,RD)=(4,9),(30,61),(68,137)$. On heavy enclosures $L\ge 16>RD(1{:}2)=9$,
+declare the single-gate $1{:}2$ unit $p_{1{:}2}=C_3\min(RD(1{:}2),L)=27$ and
+outer peer ring factor $\kappa_L=L/(L+9)$. This specializes the ring gate of
+\mainequation{eq:frg-gate-contribution}, \mainequation{eq:frg-independent-gate-sum},
+\mainequation{eq:frg-cross-return-contribution}, \mainequation{eq:frg-recurrent-ring-value}
+and \mainequation{eq:frg-identity} by assigning $Z$ direct gate-to-bin terms of
+$+p_{1{:}2}$, $\Gamma_{m-1}$ inner-shielding return terms of $-p_{1{:}2}$, and
+$s-1$ outer-peer return terms of $-\kappa_L p_{1{:}2}$.
+
+\paragraph{Derivation.}
+Summing the declared edge contributions gives
+\begin{align}
+  T_{\mathrm{val}}^0 &= Z p_{1{:}2}, &
+  C_{\mathrm{val}}^{\times} &= -\Gamma_{m-1}p_{1{:}2}-(s-1)\kappa_L p_{1{:}2},
+  \label{eq:manual2-heavy-frg-sums}\\
+  T_{\mathrm{val}}^{\times} &= T_{\mathrm{val}}^0+C_{\mathrm{val}}^{\times}
+  = p_{1{:}2}\left(1+\frac{9(s-1)}{L+9}\right)>0, &
+  \bigl(T_{\mathrm{val}}^{\times}-T_{\mathrm{val}}^0\bigr)-C_{\mathrm{val}}^{\times} &= 0.
+  \label{eq:manual2-heavy-frg-recurrent}
+\end{align}
+Define the screening ratio $\sigma_{\mathrm{FRG}}=T_{\mathrm{val}}^{\times}/T_{\mathrm{val}}^0$,
+valence co-beat $B_{\mathrm{val}}=T_{\mathrm{val}}^{\times}/(T_{\mathrm{val}}^{\times}+p_{1{:}2})$,
+and duad ratio $D_{S_1\to S_2}=\tfrac{3}{4}B_{\mathrm{val}}\in\mathbb{Q}_{>0}$.
+Under \mainequation{eq:awareness-state-factorization},
+\mainequation{eq:awareness-active} and \mainequation{eq:operative-source-removal},
+removing a single return relation $e^*$ with weight $w(e^*)=-\kappa_L p_{1{:}2}$
+(for $s\ge 2$) or $-p_{1{:}2}$ (for $s=1$) yields $T_{\mathrm{val}}^{\times,-e^*}=T_{\mathrm{val}}^{\times}-w(e^*)>T_{\mathrm{val}}^{\times}$,
+strictly changing $D_{S_1\to S_2}$ while exact restoration returns zero residual;
+thus $\operatorname{Op}_{e^*}=1$ across every evaluated configuration.
+
+For the core inventory $(Z,N)$ with $N=A-Z$, the conditional single-hinge
+Coord-0 core duration is $RD_{\mathrm{core}}^0=30Z+68N+1$, satisfying the exact
+Matter~I reference identity \eqnref{eq:matter1-support-sum}:
+\begin{equation}
+  U(Z,A,s)=RD_{\mathrm{core}}^0(Z,A)+4s=U(Z,A_{\mathrm{ref}},s)+68(A-A_{\mathrm{ref}}).
+  \label{eq:manual2-heavy-support-join}
+\end{equation}
+Define the conditional core-dressed co-beat $B_{\mathrm{core}}^+=RD_{\mathrm{core}}^0/(RD_{\mathrm{core}}^0+9)$
+and odd-$N$ unpaired $3{:}4$ contrast
+\begin{equation}
+  \Delta_{3{:}4}^{\mathrm{hyp}} = (N\bmod 2)\,\sigma_{\mathrm{FRG}}
+  \left(\frac{137}{137-9}-\frac{137}{137+9}\right)
+  = (N\bmod 2)\,\sigma_{\mathrm{FRG}}\frac{1233}{9344}.
+  \label{eq:manual2-heavy-hyperfine-contrast}
+\end{equation}
+With $\mathsf{C}_6$ unit drop $\delta_6=7\min(137,6)-6\min(61,6)=6$ and outer
+dwell indicator $a_{\mathrm{dwell}}=\mathbf{1}_{g_{\mathrm{open}}\ge 1}$, the
+declared multi-shell load and shedding excess of \mainequation{eq:shedding-excess} are
+\begin{equation}
+  P_{\mathrm{load}}=6(N-Z)+(1-a_{\mathrm{dwell}})p_{1{:}2}L,\qquad
+  C_{\mathrm{close,FRG}}=6\Gamma_{m-1},\qquad
+  X_{\mathrm{shedding}}=\max\bigl(0,P_{\mathrm{load}}-C_{\mathrm{close,FRG}}\bigr).
+  \label{eq:manual2-heavy-shedding}
+\end{equation}
+Top-rung exposure $\operatorname{Expose}^{\downarrow}_{\mathrm{top}}$
+(\mainequation{eq:expose-inner-lineage}) triggers at rung $m-2$ if and only if
+$X_{\mathrm{shedding}}>0$ and $g_{\mathrm{open}}=0$; positive surplus with
+$g_{\mathrm{open}}\ge 1$ defines the distinct open-valence core-overload regime.
+
+Holding the species tuple $(Z,N,Z)$ and seat count $s$ fixed while stepping the
+sole enclosure control $L\mapsto L+2$ gives the occupancy-model single-control
+response
+\begin{align}
+  \lambda_{\rho}(L\to L+2) &= -\frac{s/(L+2)-s/L}{2}=\frac{s}{L(L+2)}, \nonumber\\
+  \lambda_{X}(L\to L+2) &= -\frac{X_{\mathrm{shedding}}(L+2)-X_{\mathrm{shedding}}(L)}{2},
+  \label{eq:manual2-heavy-reos}
+\end{align}
+kept distinct from descriptive finite differences across unequal species tuples.
+
+\paragraph{Specialization.}
+The protocol evaluates 22 neutral ground-state heavy, actinide and superheavy
+isotopes across $\mathsf{C}_{16}$ through $\mathsf{C}_{22}$ together with one
+open-valence overload control. Table~\ref{tab:manual2-heavy-frg-ledger} lists
+representative rows. Even--even $^{174}\mathrm{Yb}$ and $^{176}\mathrm{Yb}$
+both have $\Delta_{3{:}4}^{\mathrm{hyp}}=0$ while $B_{\mathrm{core}}^+$ shifts
+by $9309/9318-9173/9182=102/7129823$. Likewise, $^{238}\mathrm{U}$
+($\mathsf{C}_{20}$, $s=8$) and $^{239}\mathrm{Pu}$ ($\mathsf{C}_{20}$ hinge
+seat $s=10$) share the identical static support sum $U=12\,721$ under
+\eqnref{eq:manual2-heavy-support-join}, whereas their recurrent FRG ring values
+separate to $2484/29$ and $2970/29$. Both named heavy group-boundary endpoints,
+$^{210}\mathrm{Po}$ ($Z=84$, $\mathsf{C}_{18}$) and $^{267}\mathrm{Rf}$
+($Z=104$, $\mathsf{C}_{20}$), saturate $g_{\mathrm{open}}=0$ with
+$X_{\mathrm{shedding}}=342$ (exposing rung $7$) and $X_{\mathrm{shedding}}=390$
+(exposing rung $8$). By contrast, the overloaded open-valence control
+$(82,149,82)$ has $g_{\mathrm{open}}=2$, $X_{\mathrm{shedding}}=6$ and zero
+top-rung exposure. Replaying $3\,108$ $Q_4\times\mu$ carrier edges across all
+23 configurations with inline sensor tracing enabled versus disabled yields
+byte-identical edge streams.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrlrrlrrr@{}}
+\toprule
+Isotope & Ring & $s$ & $g_{\mathrm{open}}$ & $T_{\mathrm{val}}^0\to T_{\mathrm{val}}^{\times}$ & $\sigma_{\mathrm{FRG}}$ & $D_{S_1\to S_2}$ & $\Delta_{3{:}4}^{\mathrm{hyp}}$ & $U$ & $X_{\mathrm{shed}}$ & $\lambda_{\rho}$\\
+\midrule
+$^{132}\mathrm{Xe}$ & $\mathsf{C}_{16}$ & $4$ & $12$ & $1458\to 1404/25$ & $26/675$ & $39/77$ & $0$ & $8339$ & $0$ & $1/72$\\
+$^{171}\mathrm{Yb}$ & $\mathsf{C}_{18}$ & $4$ & $14$ & $1890\to 54$ & $1/35$ & $1/2$ & $1233/327040$ & $8985$ & $0$ & $1/90$\\
+$^{174}\mathrm{Yb}$ & $\mathsf{C}_{18}$ & $4$ & $14$ & $1890\to 54$ & $1/35$ & $1/2$ & $0$ & $9189$ & $0$ & $1/90$\\
+$^{176}\mathrm{Yb}$ & $\mathsf{C}_{18}$ & $4$ & $14$ & $1890\to 54$ & $1/35$ & $1/2$ & $0$ & $9325$ & $0$ & $1/90$\\
+$^{199}\mathrm{Hg}$ & $\mathsf{C}_{18}$ & $14$ & $4$ & $2160\to 144$ & $1/15$ & $12/19$ & $411/46720$ & $10549$ & $0$ & $7/180$\\
+$^{207}\mathrm{Pb}$ & $\mathsf{C}_{18}$ & $16$ & $2$ & $2214\to 162$ & $3/41$ & $9/14$ & $3699/383104$ & $11025$ & $0$ & $2/45$\\
+$^{208}\mathrm{Pb}$ & $\mathsf{C}_{18}$ & $16$ & $2$ & $2214\to 162$ & $3/41$ & $9/14$ & $0$ & $11093$ & $0$ & $2/45$\\
+$^{209}\mathrm{Bi}$ & $\mathsf{C}_{18}$ & $17$ & $1$ & $2241\to 171$ & $19/249$ & $57/88$ & $0$ & $11127$ & $0$ & $17/360$\\
+$^{210}\mathrm{Po}$ & $\mathsf{C}_{18}$ & $18$ & $0$ & $2268\to 180$ & $5/63$ & $15/23$ & $0$ & $11161$ & $342$ & $1/20$\\
+$^{238}\mathrm{U}$  & $\mathsf{C}_{20}$ & $8$ & $12$ & $2484\to 2484/29$ & $1/29$ & $69/121$ & $0$ & $12721$ & $0$ & $1/55$\\
+$^{239}\mathrm{Pu}$ & $\mathsf{C}_{20}$ & $10$ & $10$ & $2538\to 2970/29$ & $55/1363$ & $165/278$ & $67815/12735872$ & $12721$ & $0$ & $1/44$\\
+$^{267}\mathrm{Rf}$ & $\mathsf{C}_{20}$ & $20$ & $0$ & $2808\to 5400/29$ & $25/377$ & $150/229$ & $30825/3522688$ & $14285$ & $390$ & $1/22$\\
+$^{294}\mathrm{Og}$ & $\mathsf{C}_{22}$ & $14$ & $8$ & $3186\to 3996/31$ & $74/1829$ & $111/179$ & $0$ & $15565$ & $0$ & $7/132$\\
+$\mathrm{Pb\text{-}231}^*$ & $\mathsf{C}_{18}$ & $16$ & $2$ & $2214\to 162$ & $3/41$ & $9/14$ & $3699/383104$ & $12657$ & $6$ & $2/45$\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Representative multi-$1{:}2$ FRG and occupancy-response values.}
+Every row satisfies $(T_{\mathrm{val}}^{\times}-T_{\mathrm{val}}^0)-C_{\mathrm{val}}^{\times}=0$
+and single-edge $\operatorname{Op}_{e^*}=1$. Here $\lambda_{\rho}$ denotes the
+fixed-inventory occupancy response \eqnref{eq:manual2-heavy-reos}; $\mathrm{Pb\text{-}231}^*$
+is the open-valence core-overload control $(82,149,82)$ with zero top-rung exposure.}
+\label{tab:manual2-heavy-frg-ledger}
+\end{table}
+
+\subsection{Coupled heavy-metal preparations and stoichiometric $\alpha$-decay balances}
+\label{manual2:heavy-coupled-and-stoichiometry}
+
+\paragraph{Setup.}
+Apply the coupled finite recurrence protocol of \secref{manual2:coupled-preparation-pilots}
+at seed $20261111$ to five heavy preparations: bare and neutral $^{132}\mathrm{Xe}$,
+neutral $^{206}\mathrm{Pb}$, and bare and neutral $^{210}\mathrm{Po}$, together
+with a two-round matched causal control on neutral $^{132}\mathrm{Xe}$. Separately,
+declare the three-channel neutral-atom $\alpha$-decay decomposition
+\begin{equation}
+  (Z,N,Z)\longrightarrow (Z-2,N-2,Z-2)+(2,2,0)+(0,0,2)
+  \label{eq:manual2-heavy-alpha-stoichiometry}
+\end{equation}
+across $^{210}\mathrm{Po}\to{}^{206}\mathrm{Pb}$, $^{226}\mathrm{Ra}\to{}^{222}\mathrm{Rn}$,
+$^{239}\mathrm{Pu}\to{}^{235}\mathrm{U}$, $^{294}\mathrm{Og}\to{}^{290}\mathrm{Lv}$,
+and $^{290}\mathrm{Lv}\to{}^{286}\mathrm{Fl}$.
+
+\paragraph{Derivation.}
+In each coupled trajectory, oriented internal channel responses sum to zero
+across the full constituent ring while individual channel divergences remain
+nonzero. In \eqnref{eq:manual2-heavy-alpha-stoichiometry}, $(2,2,0)$ accounts for
+the bare $\alpha$ core and $(0,0,2)$ accounts for the two boundary $1{:}2$
+carriers required to leave a neutral daughter atom, yielding exact nuclear
+residual $(0,0)$ and neutral-atom species residual $(0,0,0)$.
+
+\paragraph{Specialization.}
+Table~\ref{tab:manual2-coupled-heavy} reports the five one-round trajectories.
+Adding the $54$ electrons to bare $^{132}\mathrm{Xe}$ increases $B$ by $216$,
+shifts $k_o$ by $+2\,376$, and changes $(J,C)$ from $(76,198)$ to $(128,268)$.
+Crucially, neutral $^{210}\mathrm{Po}$ ($294$ constituents) and its neutral
+daughter $^{206}\mathrm{Pb}$ ($288$ constituents) produce the identical one-round
+scalar pair $(J,C)=(250,268)$ and local cadence $1/16$, while their outward
+supports ($B=11\,424$ versus $11\,220$), outer commit cuts ($k_o=154\,101$ versus
+$152\,037$) and retained trajectories remain distinct. Scalar $(J,C)$ summaries
+therefore cannot substitute for the retained preparation history. In the
+two-round neutral $^{132}\mathrm{Xe}$ control, disabling feedback after the
+common first round changes the second-round outer commit cut from $167\,275$ to
+$129\,737$ along the same forced orientation path, while disabling the passive
+observer leaves both the trajectory and final RNG state unchanged.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+Preparation & Constituents & $B$ & $RD_{\mathrm{outer}}$ & $k_o$ & $J$ & $C$ & $\sum\operatorname{div}$ & Cadence\\
+\midrule
+$^{132}\mathrm{Xe}$ bare    & $132$ & $6\,924$  & $13\,849$ & $108\,453$ & $76$  & $198$ & $0$ & $1/13$\\
+$^{132}\mathrm{Xe}$ neutral & $186$ & $7\,140$  & $14\,281$ & $110\,829$ & $128$ & $268$ & $0$ & $1/13$\\
+$^{206}\mathrm{Pb}$ neutral & $288$ & $11\,220$ & $22\,441$ & $152\,037$ & $250$ & $268$ & $0$ & $1/16$\\
+$^{210}\mathrm{Po}$ bare    & $210$ & $11\,088$ & $22\,177$ & $150\,405$ & $198$ & $198$ & $0$ & $1/16$\\
+$^{210}\mathrm{Po}$ neutral & $294$ & $11\,424$ & $22\,849$ & $154\,101$ & $250$ & $268$ & $0$ & $1/16$\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Coupled heavy-metal preparations.} One inner round at seed
+$20261111$. Neutral $^{210}\mathrm{Po}$ and $^{206}\mathrm{Pb}$ share $(J,C)=(250,268)$
+while retaining distinct $B$, $k_o$ and trajectory digests.}
+\label{tab:manual2-coupled-heavy}
+\end{table}
+
+\subsection{Heavy-nuclide AME2020 covariance gate and quarantined $\Qext$ observations}
+\label{manual2:heavy-covariance-and-qext}
+
+\paragraph{Setup.}
+After freezing the native FRG and coupled outputs, evaluate five mass-number-balanced
+combinations ($\sum_i c_i A_i=0$) on the 12-nuclide block
+$\{n,\allowbreak{}^4\mathrm{He},\allowbreak{}^{132}\mathrm{Xe},\allowbreak{}^{171,174,176}\mathrm{Yb},\allowbreak{}^{206,207,208}\mathrm{Pb},\allowbreak{}^{210}\mathrm{Po},\allowbreak{}^{235}\mathrm{U},\allowbreak{}^{239}\mathrm{Pu}\}$
+from the retained AME2020 atomic-mass and covariance files of
+\secref{manual2:element-properties}, and bind eight heavy-isotope optical and
+$\alpha$-decay records under $\Qext$ (\appref{manual2:app:quarantined-external}).
+
+\paragraph{Derivation.}
+The 12-nuclide published covariance block in $(10^{-9}\,\mathrm{u})^2$ is
+symmetric and positive definite with exact rank $12$. Applying the nearest
+half-last-digit diagonal compatibility test of \secref{manual2:element-properties}
+admits $\{n,\allowbreak{}^4\mathrm{He},\allowbreak{}^{132}\mathrm{Xe},\allowbreak{}^{206,207,208}\mathrm{Pb},\allowbreak{}^{235}\mathrm{U},\allowbreak{}^{239}\mathrm{Pu}\}$
+and rejects $\{^{171,174,176}\mathrm{Yb},\allowbreak{}^{210}\mathrm{Po}\}$: for example,
+$^{210}\mathrm{Po}$ has diagonal variance $3\,028\,643/2\,(10^{-9}\,\mathrm{u})^2$,
+whose square root $1\,230.5777\dots$ exceeds the half-last-digit upper bound
+$1\,230.5$ of the printed $1\,230\times 10^{-9}\,\mathrm{u}$ uncertainty.
+Compatible combinations propagate through \mainsection{prop:m3-finite-law} and
+agree identically with direct $c^{\mathsf T}\Sigma c$ arithmetic; incompatible
+combinations remain held with only their conditional mass-excess standard-deviation
+ranges retained.
+
+\paragraph{Specialization.}
+Table~\ref{tab:manual2-heavy-covariance} shows how off-diagonal AME2020
+correlations compress $\sigma\bigl(S_n({}^{208}\mathrm{Pb})\bigr)$ to
+$55.78151697\times 10^{-9}\,\mathrm{u}$ despite individual $^{207,208}\mathrm{Pb}$
+uncertainties near $1\,231\times 10^{-9}\,\mathrm{u}$, and admits
+$Q_{\alpha}({}^{239}\mathrm{Pu}\to{}^{235}\mathrm{U}+{}^4\mathrm{He})$ while
+holding $Q_{\alpha}({}^{210}\mathrm{Po}\to{}^{206}\mathrm{Pb}+{}^4\mathrm{He})$
+and the $^{176,174}\mathrm{Yb}$ pair difference.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Combination & $\Delta\mathrm{ME}$ (keV) & Conditional SD range (keV) & Covariance status & $\sigma_{\Sigma}$ ($10^{-9}\,\mathrm{u}$)\\
+\midrule
+$S_n({}^{208}\mathrm{Pb})$ & $7\,367.86906$ & $[0.00056,\,2.29544]$ & Adopted & $55.78151697$\\
+$\Delta_{2n}({}^{208,207,206}\mathrm{Pb})$ & $-630.089$ & $[0.002,\,4.586]$ & Adopted & $116.5834465$\\
+$Q_{\alpha}({}^{239}\mathrm{Pu}\to{}^{235}\mathrm{U})$ & $5\,244.52213$ & $[0.00385,\,2.22815]$ & Adopted & $221.7876829$\\
+$Q_{\alpha}({}^{210}\mathrm{Po}\to{}^{206}\mathrm{Pb})$ & $5\,407.53013$ & $[0.00185,\,2.29015]$ & Held ($^{210}\mathrm{Po}$) & ---\\
+$\Delta_{2n}({}^{176,174}\mathrm{Yb})$ & $-12\,689.43712$ & $[0.00212,\,0.02588]$ & Held ($^{174,176}\mathrm{Yb}$) & ---\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Heavy-nuclide mass reductions and covariance gate.} Published
+$(10^{-9}\,\mathrm{u})^2$ covariance is propagated only when every participating
+nuclide satisfies nearest half-last-digit diagonal compatibility.}
+\label{tab:manual2-heavy-covariance}
+\end{table}
+
+Table~\ref{tab:manual2-heavy-qext} records the eight quarantined $\Qext$
+observations. For the inverted $^{171}\mathrm{Yb}$ $398.8\,\mathrm{nm}$
+($6s^2\;{}^1S_0\to 6s6p\;{}^1P_1$) doublet, the $(2F'+1)$-weighted average of
+$F'=3/2$ ($+833.24\,\mathrm{MHz}$) and $F'=1/2$ ($+1152.86\,\mathrm{MHz}$)
+reproduces the $+939.78\,\mathrm{MHz}$ centroid identically. Cross-checking all
+22 ground-state nuclides against NUBASE2020 exposes a direct missing-premise
+contrast on $^{209}\mathrm{Bi}$ ($g_{\mathrm{open}}=1$): its static FRG surplus
+is $X_{\mathrm{shedding}}=0$, whereas NUBASE2020 records slow $\alpha$ decay
+with $T_{1/2}=20.1(8)\,\mathrm{Ey}$. Zero static FRG surplus therefore does not
+imply physical nuclear stability.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Comparison & Line / channel & Value $\pm u$ & Unit & Native candidate & Map / residual\\
+\midrule
+$^{171}\mathrm{Yb}$ vs $^{174}\mathrm{Yb}$ & $398.8\,\mathrm{nm}$ centroid & $+939.78\pm 0.54$ & MHz & $\Delta_{3{:}4}^{\mathrm{hyp}}=1233/327040$ & Unbound / null\\
+$^{171}\mathrm{Yb}(F'{=}\tfrac{3}{2})$ vs $^{174}\mathrm{Yb}$ & $398.8\,\mathrm{nm}$ lower HFS & $+833.24\pm 0.75$ & MHz & $1233/327040$ (unsplit) & Unbound / null\\
+$^{171}\mathrm{Yb}(F'{=}\tfrac{1}{2})$ vs $^{174}\mathrm{Yb}$ & $398.8\,\mathrm{nm}$ upper HFS & $+1152.86\pm 0.60$ & MHz & $1233/327040$ (unsplit) & Unbound / null\\
+$^{176}\mathrm{Yb}$ vs $^{174}\mathrm{Yb}$ & $398.8\,\mathrm{nm}$ even--even & $-509.98\pm 0.75$ & MHz & $\Delta B_{\mathrm{core}}^+=102/7129823$ & Unbound / null\\
+$^{207}\mathrm{Pb}$ vs $^{208}\mathrm{Pb}$ & $283.3\,\mathrm{nm}$ centroid & $-46.6\pm 0.6$ & $10^{-3}\,\mathrm{cm}^{-1}$ & $\Delta_{3{:}4}^{\mathrm{hyp}}=3699/383104$ & Unbound / null\\
+$^{207}\mathrm{Pb}$ (low) vs $^{208}\mathrm{Pb}$ & $283.3\,\mathrm{nm}$ lower HFS & $-340.2\pm 0.7$ & $10^{-3}\,\mathrm{cm}^{-1}$ & $3699/383104$ (unsplit) & Unbound / null\\
+$^{207}\mathrm{Pb}$ (high) vs $^{208}\mathrm{Pb}$ & $283.3\,\mathrm{nm}$ upper HFS & $+100.1\pm 0.7$ & $10^{-3}\,\mathrm{cm}^{-1}$ & $3699/383104$ (unsplit) & Unbound / null\\
+$^{210}\mathrm{Po}\to{}^{206}\mathrm{Pb}+\alpha$ & $\alpha$ daughter, $T_{1/2}$ & $138.3763\pm 0.0025$ & d & $X_{\mathrm{shed}}=342$; $(0,0,0)$ bal. & Unbound / null\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Quarantined $\Qext$ heavy-isotope observations.} Every record
+verifies $(Z,A)$ endpoint identities before attachment; output projection
+$\lambda_{\mathcal{Y}}$ in \mainequation{eq:frg-value-map} remains unbound and
+all residuals remain null.}
+\label{tab:manual2-heavy-qext}
+\end{table}
+
+\paragraph{Calibration.}
+The FRG ratios $\sigma_{\mathrm{FRG}}$, $D_{S_1\to S_2}$, $\Delta_{3{:}4}^{\mathrm{hyp}}$
+and $\Delta B_{\mathrm{core}}^+$ are dimensionless native expressions under
+\mainequation{eq:frg-value-package}. Mapping them to optical field/mass shifts,
+hyperfine doublet splittings or decay half-lives requires binding the output
+projection $\lambda_{\mathcal{Y}}$ of \mainequation{eq:frg-value-map}, an
+excited-state doublet splitting law, and a dynamical nuclear loss/clock law.
+Single-atom shedding surplus $X_{\mathrm{shedding}}=342$ and stoichiometric
+balance \eqnref{eq:manual2-heavy-alpha-stoichiometry} do not determine an
+ensemble decay rate.
+
+\paragraph{Falsification.}
+Supplying $^{212}\mathrm{Po}$ under the $^{210}\mathrm{Po}$ identifier,
+$^{208}\mathrm{Pb}$ under $^{206}\mathrm{Pb}$, duplicate $(Z,A)$ inventories,
+swapped $^{171}\mathrm{Yb}$ $F'=3/2$ and $F'=1/2$ components, unbalanced
+neutral-atom decay channels omitting $(0,0,2)$, open-valence overload claiming
+top-rung exposure, cross-species differences relabelled as single-control
+occupancy responses, forced covariance adoption on $^{210}\mathrm{Po}$ or
+$^{174,176}\mathrm{Yb}$, or any numeric $\Qext$ residual fails verification
+without rewriting persisted inputs.
+
+\aodprovenance{The protocol, FRG shell evaluations, coupled heavy trajectories,
+AME2020 covariance gate, $\Qext$ observations and summary report reside in
+\path{manual2/data/m1/heavy_metals/}, generated and verified by
+\path{manual2/scripts/matter1_heavy_metals.py}. Exact rational invariants align
+with Manual~I \texttt{RC-052}. Imported equations:
+\mainequation{eq:curling-support-model}, \mainequation{eq:expose-inner-lineage},
+\mainequation{eq:shedding-excess}, \mainequation{eq:frg-gate-contribution},
+\mainequation{eq:frg-independent-gate-sum}, \mainequation{eq:frg-cross-return-contribution},
+\mainequation{eq:frg-recurrent-ring-value}, \mainequation{eq:frg-identity},
+\mainequation{eq:frg-value-package}, \mainequation{eq:frg-value-map},
+\mainequation{eq:awareness-state-factorization}, \mainequation{eq:awareness-active},
+\mainequation{eq:operative-source-removal}, \mainsection{prop:m3-finite-law}.}
+
+\aodliteraturenote{Ytterbium $398.8\,\mathrm{nm}$ isotope shifts and inverted
+$^{171}\mathrm{Yb}$ hyperfine components: Banerjee et al.~\cite{banerjee2003yb}.
+Lead $283.3\,\mathrm{nm}$ isotope shifts and hyperfine components: Moscatelli
+et al.~\cite{moscatelli1982pb}. Evaluated $^{210}\mathrm{Po}$ $\alpha$-decay
+half-life: Kondev~\cite{kondev2025nds206}; ground-state cross-checks and atomic
+masses/covariances: NUBASE2020~\cite{isotopes-nubase2020} and
+AME2020~\cite{iupac-ame-i,iupac-ame}.}

@@ -1,0 +1,609 @@
+{
+  "bi209_missing_premise_contrast": {
+    "diagnosis": "Zero static FRG ring-closure surplus on an open valence ring does not imply infinite nuclear lifetime; physical alpha decay requires a nuclear barrier/loss law and realized time map.",
+    "frg_X_shedding": 0,
+    "frg_open_valence_gates": 1,
+    "isotope_id": "Bi_209",
+    "nubase_half_life_token": "20.1   Ey 0.8"
+  },
+  "empirical_residuals_computed": 0,
+  "frozen_coupled_heavy_sha256": "7cc883be080a2fe6e4221aae2259d45426570bcc47f71ba57dc13b5de0355751",
+  "frozen_frg_shells_sha256": "1d9af4580ded57352d0e062e4795d7fa219fdfa04aca80daa8400d38b06c4d52",
+  "nubase2020_ground_crosschecks": [
+    {
+      "A": 132,
+      "Z": 54,
+      "branches_token": "IS=26.909 55",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl",
+      "id": "Xe_132",
+      "nubase_line": 2638,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 171,
+      "Z": 70,
+      "branches_token": "IS=14.086 140",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "half_life_token": "stbl",
+      "id": "Yb_171",
+      "nubase_line": 3721,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "1/2-*"
+    },
+    {
+      "A": 174,
+      "Z": 70,
+      "branches_token": "IS=32.025 80",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl",
+      "id": "Yb_174",
+      "nubase_line": 3804,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 176,
+      "Z": 70,
+      "branches_token": "IS=12.995 83;2B- ?;A ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl       >160Py",
+      "id": "Yb_176",
+      "nubase_line": 3869,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 197,
+      "Z": 79,
+      "branches_token": "IS=100",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl",
+      "id": "Au_197",
+      "nubase_line": 4512,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "3/2+*"
+    },
+    {
+      "A": 199,
+      "Z": 80,
+      "branches_token": "IS=16.94 12",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "half_life_token": "stbl",
+      "id": "Hg_199",
+      "nubase_line": 4569,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "1/2-*"
+    },
+    {
+      "A": 202,
+      "Z": 80,
+      "branches_token": "IS=29.74 13",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl",
+      "id": "Hg_202",
+      "nubase_line": 4654,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 206,
+      "Z": 82,
+      "branches_token": "IS=24.1 30;A ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl       >2.5Zy",
+      "id": "Pb_206",
+      "nubase_line": 4781,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 207,
+      "Z": 82,
+      "branches_token": "IS=22.1 50;A ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "half_life_token": "stbl       >1.9Zy",
+      "id": "Pb_207",
+      "nubase_line": 4806,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "1/2-*"
+    },
+    {
+      "A": 208,
+      "Z": 82,
+      "branches_token": "IS=52.4 70;A ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "stbl       >2.6Zy",
+      "id": "Pb_208",
+      "nubase_line": 4828,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 209,
+      "Z": 83,
+      "branches_token": "IS=100;A=100",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "20.1   Ey 0.8",
+      "id": "Bi_209",
+      "nubase_line": 4850,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "9/2-*"
+    },
+    {
+      "A": 210,
+      "Z": 84,
+      "branches_token": "A=100",
+      "frg_X_shedding": 342,
+      "frg_regime": "CEILING_SATURATED_EXPOSE_TOP_SHEDDING",
+      "half_life_token": "138.376  d 0.002",
+      "id": "Po_210",
+      "nubase_line": 4876,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 222,
+      "Z": 86,
+      "branches_token": "A=100",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "3.8215 d 0.0002",
+      "id": "Rn_222",
+      "nubase_line": 5117,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 226,
+      "Z": 88,
+      "branches_token": "A=100;14C=2.6e-9 6;2B- ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "1.600 ky 0.007",
+      "id": "Ra_226",
+      "nubase_line": 5169,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 232,
+      "Z": 90,
+      "branches_token": "IS=99.98 2;A=100;SF=1.1e-9 4;24Ne+26Ne<2.78e-10;2B- ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "14.0   Gy 0.1",
+      "id": "Th_232",
+      "nubase_line": 5242,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 235,
+      "Z": 92,
+      "branches_token": "IS=0.7204 6;A=100;SF=7e-9 2;20Ne=8e-10 4;25Ne~8e-10;28Mg=8e-10",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "half_life_token": "704     My 1",
+      "id": "U_235",
+      "nubase_line": 5280,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "7/2-*"
+    },
+    {
+      "A": 238,
+      "Z": 92,
+      "branches_token": "IS=99.2742 10;A=100;SF=5.44e-5 7;2B-=2.2e-10 3",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "4.463 Gy 0.003",
+      "id": "U_238",
+      "nubase_line": 5320,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 239,
+      "Z": 94,
+      "branches_token": "A=100;SF=3.1e-10 6",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_UNPAIRED_34_HYPERFINE",
+      "half_life_token": "24.11  ky 0.03",
+      "id": "Pu_239",
+      "nubase_line": 5336,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "1/2+*"
+    },
+    {
+      "A": 267,
+      "Z": 104,
+      "branches_token": "SF=100",
+      "frg_X_shedding": 390,
+      "frg_regime": "CEILING_SATURATED_EXPOSE_TOP_SHEDDING",
+      "half_life_token": "2.5    h 1.5",
+      "id": "Rf_267",
+      "nubase_line": 5708,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": ""
+    },
+    {
+      "A": 286,
+      "Z": 114,
+      "branches_token": "A=59 11;SF=41 11",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "130     ms 30",
+      "id": "Fl_286",
+      "nubase_line": 5837,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 290,
+      "Z": 116,
+      "branches_token": "A~100; SF ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "9     ms 3",
+      "id": "Lv_290",
+      "nubase_line": 5854,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    },
+    {
+      "A": 294,
+      "Z": 118,
+      "branches_token": "A~100; SF ?",
+      "frg_X_shedding": 0,
+      "frg_regime": "FRG_STABILIZED_PAIRED_CLOCK_SHELL",
+      "half_life_token": "0.7  ms 0.3",
+      "id": "Og_294",
+      "nubase_line": 5867,
+      "scope": "crosscheck_only_no_half_life_or_spin_promotion",
+      "spin_parity": "0+"
+    }
+  ],
+  "nubase2020_sha256": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
+  "physical_predictions_executed": 0,
+  "profile": "matter1:heavy-metals-frg-and-shells:v1",
+  "qext_clock_gate": "QUARANTINED_QEXT_OBSERVATIONS_RECORDED_RESIDUAL_UNCOMPUTED",
+  "qext_heavy_isotope_observations": [
+    {
+      "apparatus_observable": "398.8 nm (6s2 1S0 -> 6s6p 1P1) centroid",
+      "bib_key": "banerjee2003yb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Yb-171 vs Yb-174",
+      "measured_value_exact": [
+        "46989",
+        "50"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=1233/327040",
+      "observation_id": "yb_398nm_171_centroid_vs_174",
+      "observation_map_status": "UNBOUND_M1_OPTICAL_ISOTOPE_CENTROID_MAP",
+      "precision_6tuple": {
+        "round": "fixed_2_dp",
+        "scope": "measured",
+        "src": "Banerjee_et_al_2003_EPL63_340",
+        "u_x": "0.54",
+        "unit": "MHz",
+        "x_disp": "+939.78"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "27",
+        "50"
+      ],
+      "verified_za_endpoints": [
+        [
+          70,
+          171
+        ],
+        [
+          70,
+          174
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "398.8 nm inverted HFS lower component",
+      "bib_key": "banerjee2003yb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Yb-171(F'=3/2) vs Yb-174",
+      "measured_value_exact": [
+        "20831",
+        "25"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=1233/327040 (unsplit)",
+      "observation_id": "yb_398nm_171_F3_2_vs_174",
+      "observation_map_status": "UNBOUND_M1_HYPERFINE_DOUBLET_SPLITTING_MAP",
+      "precision_6tuple": {
+        "round": "fixed_2_dp",
+        "scope": "measured",
+        "src": "Banerjee_et_al_2003_EPL63_340",
+        "u_x": "0.75",
+        "unit": "MHz",
+        "x_disp": "+833.24"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "3",
+        "4"
+      ],
+      "verified_za_endpoints": [
+        [
+          70,
+          171
+        ],
+        [
+          70,
+          174
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "398.8 nm inverted HFS upper component",
+      "bib_key": "banerjee2003yb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Yb-171(F'=1/2) vs Yb-174",
+      "measured_value_exact": [
+        "57643",
+        "50"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=1233/327040 (unsplit)",
+      "observation_id": "yb_398nm_171_F1_2_vs_174",
+      "observation_map_status": "UNBOUND_M1_HYPERFINE_DOUBLET_SPLITTING_MAP",
+      "precision_6tuple": {
+        "round": "fixed_2_dp",
+        "scope": "measured",
+        "src": "Banerjee_et_al_2003_EPL63_340",
+        "u_x": "0.60",
+        "unit": "MHz",
+        "x_disp": "+1152.86"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "3",
+        "5"
+      ],
+      "verified_za_endpoints": [
+        [
+          70,
+          171
+        ],
+        [
+          70,
+          174
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "398.8 nm even-even centroid shift",
+      "bib_key": "banerjee2003yb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Yb-176 vs Yb-174",
+      "measured_value_exact": [
+        "-25499",
+        "50"
+      ],
+      "native_d0_candidate": "parity_contrast=0/1;delta_B_plus_core=102/7129823",
+      "observation_id": "yb_398nm_176_even_even_vs_174",
+      "observation_map_status": "UNBOUND_M1_CORE_DRESSED_EVEN_EVEN_SHIFT_MAP",
+      "precision_6tuple": {
+        "round": "fixed_2_dp",
+        "scope": "measured",
+        "src": "Banerjee_et_al_2003_EPL63_340",
+        "u_x": "0.75",
+        "unit": "MHz",
+        "x_disp": "-509.98"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "3",
+        "4"
+      ],
+      "verified_za_endpoints": [
+        [
+          70,
+          176
+        ],
+        [
+          70,
+          174
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "283.3 nm (6p2 3P0 -> 6p7s 3P1) centroid",
+      "bib_key": "moscatelli1982pb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Pb-207 vs Pb-208",
+      "measured_value_exact": [
+        "-233",
+        "5"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=3699/383104",
+      "observation_id": "pb_283nm_207_centroid_vs_208",
+      "observation_map_status": "UNBOUND_M1_OPTICAL_ISOTOPE_CENTROID_MAP",
+      "precision_6tuple": {
+        "round": "fixed_1_dp",
+        "scope": "measured",
+        "src": "Moscatelli_et_al_1982_JOSA72_918",
+        "u_x": "0.6",
+        "unit": "10^-3 cm^-1",
+        "x_disp": "-46.6"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "3",
+        "5"
+      ],
+      "verified_za_endpoints": [
+        [
+          82,
+          207
+        ],
+        [
+          82,
+          208
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "283.3 nm hyperfine lower component (shared HFS scale)",
+      "bib_key": "moscatelli1982pb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Pb-207(low) vs Pb-208",
+      "measured_value_exact": [
+        "-1701",
+        "5"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=3699/383104 (unsplit)",
+      "observation_id": "pb_283nm_207_low_comp_vs_208",
+      "observation_map_status": "UNBOUND_M1_HYPERFINE_SHARED_SCALE_MAP",
+      "precision_6tuple": {
+        "round": "fixed_1_dp",
+        "scope": "measured",
+        "src": "Moscatelli_et_al_1982_JOSA72_918",
+        "u_x": "0.7",
+        "unit": "10^-3 cm^-1",
+        "x_disp": "-340.2"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "7",
+        "10"
+      ],
+      "verified_za_endpoints": [
+        [
+          82,
+          207
+        ],
+        [
+          82,
+          208
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "283.3 nm hyperfine upper component (shared HFS scale)",
+      "bib_key": "moscatelli1982pb",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Pb-207(high) vs Pb-208",
+      "measured_value_exact": [
+        "1001",
+        "10"
+      ],
+      "native_d0_candidate": "unpaired_34_contrast=3699/383104 (unsplit)",
+      "observation_id": "pb_283nm_207_high_comp_vs_208",
+      "observation_map_status": "UNBOUND_M1_HYPERFINE_SHARED_SCALE_MAP",
+      "precision_6tuple": {
+        "round": "fixed_1_dp",
+        "scope": "measured",
+        "src": "Moscatelli_et_al_1982_JOSA72_918",
+        "u_x": "0.7",
+        "unit": "10^-3 cm^-1",
+        "x_disp": "+100.1"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "7",
+        "10"
+      ],
+      "verified_za_endpoints": [
+        [
+          82,
+          207
+        ],
+        [
+          82,
+          208
+        ]
+      ]
+    },
+    {
+      "apparatus_observable": "alpha-decay daughter & parent half-life",
+      "bib_key": "kondev2025nds206",
+      "boundary_scope": "B_ext=Q_ext",
+      "comparison_status": "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED",
+      "data_support_class": null,
+      "intended_comparison_class": "O0",
+      "isotope_comparison": "Po-210 -> Pb-206 + alpha",
+      "measured_value_exact": [
+        "1383763",
+        "10000"
+      ],
+      "native_d0_candidate": "X_shedding=342;atom_stoich=(82,124,82)+(2,2,0)+(0,0,2)",
+      "observation_id": "po210_alpha_decay_daughter_and_t12",
+      "observation_map_status": "STOICHIOMETRY_BALANCED_DECAY_TRACE_AND_SURVIVAL_MAP_UNBOUND",
+      "precision_6tuple": {
+        "round": "fixed_4_dp",
+        "scope": "measured",
+        "src": "Kondev_2025_NDS201_346_ENSDF",
+        "u_x": "0.0025",
+        "unit": "d",
+        "x_disp": "138.3763"
+      },
+      "record_form": "Measured target record",
+      "signed_residual": null,
+      "uncertainty_exact": [
+        "1",
+        "400"
+      ],
+      "verified_za_endpoints": [
+        [
+          84,
+          210
+        ],
+        [
+          82,
+          206
+        ]
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "yb171_weighted_centroid_check_MHz": [
+    "46989",
+    "50"
+  ]
+}

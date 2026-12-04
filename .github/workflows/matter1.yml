@@ -61,6 +61,8 @@ jobs:
           python -B -O manual2/scripts/verify_matter1_coupled_preparations.py | tee /tmp/matter1-checks/coupled-preparations-optimized.json
           python -B manual2/scripts/verify_matter1_preparation_workflow.py | tee /tmp/matter1-checks/preparation-workflow.json
           python -B -O manual2/scripts/verify_matter1_preparation_workflow.py | tee /tmp/matter1-checks/preparation-workflow-optimized.json
+          python -B manual2/scripts/verify_matter1_heavy_metals.py | tee /tmp/matter1-checks/heavy-metals.json
+          python -B -O manual2/scripts/verify_matter1_heavy_metals.py | tee /tmp/matter1-checks/heavy-metals-optimized.json
           python -B manual2/scripts/verify_matter1_ledger.py | tee /tmp/matter1-checks/ledger.json
           python -B -O manual2/scripts/verify_matter1_ledger.py --check-data | tee /tmp/matter1-checks/ledger-optimized.json
           python -B manual2/scripts/check_matter1_figure.py | tee /tmp/matter1-checks/figure.json
@@ -114,6 +116,7 @@ jobs:
             manual2/data/m1/properties/
             manual2/data/m1/coupled_preparations/
             manual2/data/m1/preparation_workflow/
+            manual2/data/m1/heavy_metals/
             manual2/data/m1/folding/
             manual2/data/m1/hyperfine/
             manual2/data/m1/stateful/
