@@ -64,7 +64,7 @@
     "typst/sections/08_awareness_learning_mindfulness.typ": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac"
   },
   "schema": "aod.manual2.foundation-binding.v3",
-  "upstream_aod_commit": "2ac0fea83cd0d506b76c3a85e50b73c7b9c92e73",
+  "upstream_aod_commit": "94e279012123eb1fd2f4cb6f239f863988cd1109",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
   "upstream_aod_dec_repository": "https://github.com/rpoyau/aod-dec",
   "upstream_aod_main_sources_sha256": "42e3b6eefd85c90e3c64318daf555574727282f74504d46db56ad364a7155f9b",
