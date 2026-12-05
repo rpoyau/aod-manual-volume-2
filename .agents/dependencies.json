@@ -18,8 +18,8 @@
   "scientific_foundation": {
     "repository": "https://github.com/rpoyau/aod",
     "branch_at_binding": "feat/aod-dec-selfhost-reference-engine",
-    "commit": "94e279012123eb1fd2f4cb6f239f863988cd1109",
-    "tree": "560521dc7745cb9f07d8abe630b35587fe1ca01a",
+    "commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
+    "tree": "bf90eff00d97337445cdd827359b3681f1f7a1fc",
     "foundation_binding": "manual2/evidence/foundation_binding.json",
     "verifier": "scripts/verify_foundation_binding.py",
     "upstream_dec_include_flag": "-I $AOD_ROOT",

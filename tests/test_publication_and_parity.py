@@ -107,7 +107,7 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "94e279012123eb1fd2f4cb6f239f863988cd1109")
+        self.assertEqual(data["upstream_aod_commit"], "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb")
         self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
         self.assertGreaterEqual(data["upstream_dec_file_count"], 18)
@@ -220,6 +220,197 @@ class TestPublicationAndParity(unittest.TestCase):
             self.assertEqual(aud_json["raster_violations"], 0)
             self.assertTrue(aud_json["deterministic_match"])
             self.assertEqual(aud_json["status"], "PASS")
+
+    def test_05_hostile_qext_csv_header_and_cell_mutations_fail_closed(self) -> None:
+        import csv
+        import hashlib
+        import io
+
+        aod_root = _resolve_aod_root(ROOT)
+        dec_bin = _ensure_dec_bin(ROOT, aod_root)
+        engine_bin = _ensure_built_dec_target(dec_bin, ROOT, aod_root, ROOT / "manual2" / "dec" / "cli.dec", "manual2-engine")
+
+        def _sha256_bytes(data: bytes) -> str:
+            return hashlib.sha256(data).hexdigest()
+
+        def _swap_csv_headers(raw_csv: str, col_a: str, col_b: str) -> str:
+            lines = raw_csv.splitlines(keepends=True)
+            hdr = next(csv.reader([lines[0]]))
+            ia = hdr.index(col_a)
+            ib = hdr.index(col_b)
+            hdr[ia], hdr[ib] = hdr[ib], hdr[ia]
+            buf = io.StringIO()
+            csv.writer(buf, lineterminator="\n").writerow(hdr)
+            return buf.getvalue() + "".join(lines[1:])
+
+        def _mutate_csv_cell(raw_csv: str, key_col: str, key_val: str, target_col: str, new_val: str) -> str:
+            reader = csv.reader(io.StringIO(raw_csv))
+            hdr = next(reader)
+            ki = hdr.index(key_col)
+            ti = hdr.index(target_col)
+            rows = list(reader)
+            mutated = False
+            for r in rows:
+                if r[ki] == key_val:
+                    self.assertNotEqual(r[ti], new_val)
+                    r[ti] = new_val
+                    mutated = True
+            self.assertTrue(mutated, f"Row {key_col}={key_val!r} not found")
+            buf = io.StringIO()
+            writer = csv.writer(buf, lineterminator="\n")
+            writer.writerow(hdr)
+            writer.writerows(rows)
+            return buf.getvalue()
+
+        def _make_workspace(
+            case_dir: Path,
+            qext_overrides: dict[str, str] | None = None,
+            heavy_overrides: dict[str, dict] | None = None,
+        ) -> Path:
+            ws = case_dir / "ws"
+            (ws / "manual2" / "data" / "qext").mkdir(parents=True, exist_ok=True)
+            (ws / "manual2" / "data" / "m1" / "heavy_metals").mkdir(parents=True, exist_ok=True)
+            (ws / "typst").symlink_to(ROOT / "typst")
+            (ws / "manual2" / "dec").symlink_to(ROOT / "manual2" / "dec")
+            (ws / "manual2" / "evidence").symlink_to(ROOT / "manual2" / "evidence")
+            (ws / "manual2" / "data" / "qext" / "sources").symlink_to(ROOT / "manual2" / "data" / "qext" / "sources")
+
+            for p in (ROOT / "manual2" / "data" / "m1").glob("*.csv"):
+                (ws / "manual2" / "data" / "m1" / p.name).symlink_to(p)
+
+            rep_obj = json.loads((ROOT / "manual2" / "data" / "m1" / "matter1_engine_report.json").read_text(encoding="utf-8"))
+
+            q_ovr = qext_overrides or {}
+            for qname in ("qext_isotope_anchors_1_118.csv", "qext_companion_targets.csv", "qext_precision_records.csv"):
+                dst = ws / "manual2" / "data" / "qext" / qname
+                if qname in q_ovr:
+                    raw_b = q_ovr[qname].encode("utf-8")
+                    dst.write_bytes(raw_b)
+                    rep_obj["generated_csv_sha256"][f"manual2/data/qext/{qname}"] = _sha256_bytes(raw_b)
+                else:
+                    dst.symlink_to(ROOT / "manual2" / "data" / "qext" / qname)
+
+            h_ovr = dict(heavy_overrides or {})
+            hm_bytes: dict[str, bytes] = {}
+            for hname in ("protocol.json", "frg_shells.json", "coupled_heavy.json", "mass_covariance.json", "qext_observations.json"):
+                if hname in h_ovr:
+                    hm_bytes[hname] = (json.dumps(h_ovr[hname], indent=2, sort_keys=True) + "\n").encode("utf-8")
+                else:
+                    hm_bytes[hname] = (ROOT / "manual2" / "data" / "m1" / "heavy_metals" / hname).read_bytes()
+
+            if "frg_shells.json" in h_ovr or "coupled_heavy.json" in h_ovr or "qext_observations.json" in h_ovr:
+                qo_obj = json.loads(hm_bytes["qext_observations.json"].decode("utf-8"))
+                qo_obj["frozen_frg_shells_sha256"] = _sha256_bytes(hm_bytes["frg_shells.json"])
+                qo_obj["frozen_coupled_heavy_sha256"] = _sha256_bytes(hm_bytes["coupled_heavy.json"])
+                hm_bytes["qext_observations.json"] = (json.dumps(qo_obj, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+            hm_rep_obj = json.loads((ROOT / "manual2" / "data" / "m1" / "heavy_metals" / "report.json").read_text(encoding="utf-8"))
+            if h_ovr:
+                for hname, hb in hm_bytes.items():
+                    hm_rep_obj["artifact_sha256"][hname] = _sha256_bytes(hb)
+            hm_bytes["report.json"] = (
+                (json.dumps(hm_rep_obj, indent=2, sort_keys=True) + "\n").encode("utf-8")
+                if h_ovr
+                else (ROOT / "manual2" / "data" / "m1" / "heavy_metals" / "report.json").read_bytes()
+            )
+
+            for hname, hb in hm_bytes.items():
+                (ws / "manual2" / "data" / "m1" / "heavy_metals" / hname).write_bytes(hb)
+                rep_obj["heavy_metals_json_sha256"][hname] = _sha256_bytes(hb)
+
+            (ws / "manual2" / "data" / "m1" / "matter1_engine_report.json").write_text(
+                json.dumps(rep_obj, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            return ws
+
+        def _run_check_data(ws: Path, out_report: Path) -> subprocess.CompletedProcess[str]:
+            return subprocess.run(
+                [
+                    str(engine_bin),
+                    "--root",
+                    str(ws),
+                    "--aod-root",
+                    str(aod_root),
+                    "--check-data",
+                    "--report",
+                    str(out_report),
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+
+        prec_orig = (ROOT / "manual2" / "data" / "qext" / "qext_precision_records.csv").read_text(encoding="utf-8")
+        comp_orig = (ROOT / "manual2" / "data" / "qext" / "qext_companion_targets.csv").read_text(encoding="utf-8")
+        anc_orig = (ROOT / "manual2" / "data" / "qext" / "qext_isotope_anchors_1_118.csv").read_text(encoding="utf-8")
+        coup_orig = json.loads((ROOT / "manual2" / "data" / "m1" / "heavy_metals" / "coupled_heavy.json").read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+            clean_ws = _make_workspace(tmp_p / "clean")
+            clean_proc = _run_check_data(clean_ws, tmp_p / "build" / "clean.json")
+            self.assertEqual(clean_proc.returncode, 0, f"Baseline symlinked workspace must pass:\n{clean_proc.stderr}")
+
+            coup_mut = json.loads(json.dumps(coup_orig))
+            coup_mut["cases"][0]["outer_commit"] += 1
+
+            hostile_cases: list[tuple[str, dict[str, str], dict[str, dict]]] = [
+                (
+                    "swap_prec_x_disp_unit",
+                    {"qext_precision_records.csv": _swap_csv_headers(prec_orig, "x_disp", "unit")},
+                    {},
+                ),
+                (
+                    "swap_comp_mass_binding_headers",
+                    {"qext_companion_targets.csv": _swap_csv_headers(comp_orig, "ame_mass_excess_kev", "ame_binding_per_a_kev")},
+                    {},
+                ),
+                (
+                    "mutate_prec_unit_hz_to_kev",
+                    {"qext_precision_records.csv": _mutate_csv_cell(prec_orig, "record_id", "QEXT-H1-HFS", "unit", "keV")},
+                    {},
+                ),
+                (
+                    "swap_anc_ame_nubase_locator_headers",
+                    {"qext_isotope_anchors_1_118.csv": _swap_csv_headers(anc_orig, "ame_locator", "nubase_locator")},
+                    {},
+                ),
+                (
+                    "mutate_coupled_heavy_outer_commit",
+                    {},
+                    {"coupled_heavy.json": coup_mut},
+                ),
+            ]
+
+            for name, q_ovr, h_ovr in hostile_cases:
+                ws = _make_workspace(tmp_p / name, qext_overrides=q_ovr, heavy_overrides=h_ovr)
+                proc = _run_check_data(ws, tmp_p / "build" / f"{name}.json")
+                self.assertNotEqual(proc.returncode, 0, f"Hostile mutation {name} unexpectedly passed --check-data!")
+
+            zf_ws = _make_workspace(tmp_p / "zf_float_in_report")
+            bad_rep = json.loads((zf_ws / "manual2" / "data" / "m1" / "matter1_engine_report.json").read_text(encoding="utf-8"))
+            bad_rep["injected_float"] = 1.25
+            (zf_ws / "manual2" / "data" / "m1" / "matter1_engine_report.json").write_text(
+                json.dumps(bad_rep, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            zf_proc = subprocess.run(
+                [
+                    str(engine_bin),
+                    "--root",
+                    str(zf_ws),
+                    "--aod-root",
+                    str(aod_root),
+                    "--check-zero-float",
+                    "--report",
+                    str(tmp_p / "build" / "zf_bad.json"),
+                ],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(zf_proc.returncode, 0, "Injected float in matter1_engine_report.json passed --check-zero-float!")
 
 
 if __name__ == "__main__":

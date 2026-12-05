@@ -8,6 +8,6 @@ QEXT-NI62-BEA,62Ni B/A,8794.5555,0.0069,keV,AME2020 line 629,printed 4-dp keV,me
 QEXT-PB208-MASS,208Pb mass excess,-21748.519,1.148,keV,AME2020 line 2878,printed keV,measured_external_target
 QEXT-PO210-HL,210Po T_1/2,138.376 d,0.002,d,NUBASE2020 line 4876,printed NUBASE2020,measured_external_target
 QEXT-PO209-HL,209Po T_1/2,124 y,3,y,NUBASE2020 line 4851,printed NUBASE2020,measured_external_companion
-QEXT-YB176-174-SHIFT,176Yb - 174Yb shift,-509.98,not_transcribed,MHz,HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION,2-dp MHz benchmark target,held_pending_primary_optical_source
+QEXT-YB176-174-398NM,176Yb - 174Yb shift,-509.98,0.75,MHz,Banerjee_et_al_2003_EPL63_340,reported_2dp,quarantined_optical_shift_map_unbound
 QEXT-OG294-HL,294Og T_1/2,0.7 ms,0.3,ms,NUBASE2020 line 5867,printed NUBASE2020,measured_external_target
 QEXT-FL298-TARGET,298Fl spherical target,unobserved,not_applicable,-,Absent from AME2020 & NUBASE2020 (A<=295),none,predicted_target_not_measured

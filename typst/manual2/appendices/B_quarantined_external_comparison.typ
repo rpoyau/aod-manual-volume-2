@@ -9,7 +9,7 @@ External atomic masses, nuclear binding energies, half-lives, and hyperfine freq
 
 $ Qext (nu_(Z, AO) ; cal(T)_Z), wide (x_(upright("disp")), u_x, op("unit")(x), op("src")(x), op("round")(x), op("scope")(x)), $ <eq:manual2-qext-six-tuple>
 
-after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed source strings are retained verbatim without IEEE-754 float round-tripping; #raw("#") marks #raw("AME2020")/#raw("NUBASE2020") systematics estimates, #raw("stbl") marks observational stability, and unacquired primary optical-clock transcriptions remain explicitly held (#tabref("tab:manual2-qext-precision"), #tabref("tab:manual2-qext-companions")).
+after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed source strings are retained verbatim without IEEE-754 float round-tripping; #raw("#") marks #raw("AME2020")/#raw("NUBASE2020") systematics estimates, #raw("stbl") marks observational stability, primary optical-shift transcriptions with unbound output projection $lambda_(cal(Y))$ (#mainequation("main:eq:frg-value-map")) remain quarantined without empirical residuals, and unmeasured spherical targets remain explicitly held (#tabref("tab:manual2-qext-precision"), #tabref("tab:manual2-qext-companions")).
 
 #[
 #show figure.where(kind: table): set block(breakable: false)
@@ -37,7 +37,7 @@ after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed sou
   ),
 )
   ],
-  caption: [Quarantined 6-tuple precision benchmark records across BIPM $""^(133) upright("Cs")$, Hellwig $""^1 upright("H")$, Wineland–Ramsey $""^2 upright("H")$, #raw("AME2020") $""^(56) upright("Fe")$/$""^(62) upright("Ni")$/$""^(208) upright("Pb")$, #raw("NUBASE2020") $""^(210,209) upright("Po")$/$""^(294) upright("Og")$, and held $""^(176) upright("Yb") - ""^(174) upright("Yb")$ / $""^(298) upright("Fl")$ targets (live from #raw("qext_precision_records.csv")).],
+  caption: [Quarantined 6-tuple precision benchmark records across BIPM $""^(133) upright("Cs")$, Hellwig $""^1 upright("H")$, Wineland–Ramsey $""^2 upright("H")$, #raw("AME2020") $""^(56) upright("Fe")$/$""^(62) upright("Ni")$/$""^(208) upright("Pb")$, #raw("NUBASE2020") $""^(210,209) upright("Po")$/$""^(294) upright("Og")$, Banerjee $""^(176) upright("Yb") - ""^(174) upright("Yb")$ ($398.8 thin upright("nm")$ shift, $lambda_(cal(Y))$ unbound), and predicted unmeasured $""^(298) upright("Fl")$ (live from #raw("qext_precision_records.csv")).],
 ) <tab:manual2-qext-precision>
 
 #figure(
@@ -98,6 +98,6 @@ after all native carrier, parity, Coord-0, and FRG manifests freeze. Printed sou
   caption: [Post-freeze #raw("AME2020") and #raw("NUBASE2020") external join across all 118 primary nuclide anchors ($118 slash 118$ matched with exact line locators; #raw("#") denotes source systematics; live from #raw("qext_isotope_anchors_1_118.csv")).],
 ) <tab:manual2-qext-118>
 
-#aod-provenance[#mainsection("main:subsec:external-comparison-quarantine")\; #secref("manual2:scope")\; #secref("manual2:ci-engine").]
+#aod-provenance[#mainsection("main:subsec:external-comparison-quarantine")\; #mainequation("main:eq:frg-value-map")\; #secref("manual2:scope")\; #secref("manual2:ci-engine")\; #secref("manual2:heavy-covariance-and-qext").]
 
-#aod-literature-note[SI $""^(133) upright("Cs")$ defining constant: BIPM #aod-cite("bipm-second")\; NIST-F2 fountain budget: Heavner et al. #aod-cite("heavner-nist-f2-2014"). Hydrogen, deuterium, and tritium hyperfine measurements and compilations: Hellwig et al. #aod-cite("hellwig1970")\; Wineland and Ramsey #aod-cite("wineland1972")\; Mathur et al. #aod-cite("mathur1967")\; Kramida #aod-cite("kramida2010"). Atomic masses, nuclear binding energies, and ground-state half-lives: Huang et al. #aod-cite("iupac-ame-i")\; Wang et al. #aod-cite("isotopes-ame2020")\; Kondev et al. #aod-cite("isotopes-nubase2020")\; NNDC ENSDF #aod-cite("isotopes-ensdf"). Atomic spectral configurations: Kramida et al. #aod-cite("nist-asd"). Superheavy synthesis: Gates et al. #aod-cite("gates-lv-2024").]
+#aod-literature-note[SI $""^(133) upright("Cs")$ defining constant: BIPM #aod-cite("bipm-second")\; NIST-F2 fountain budget: Heavner et al. #aod-cite("heavner-nist-f2-2014"). Hydrogen, deuterium, and tritium hyperfine measurements and compilations: Hellwig et al. #aod-cite("hellwig1970")\; Wineland and Ramsey #aod-cite("wineland1972")\; Mathur et al. #aod-cite("mathur1967")\; Kramida #aod-cite("kramida2010"). Ytterbium $398.8 thin upright("nm")$ isotope shifts: Banerjee et al. #aod-cite("banerjee2003yb"). Atomic masses, nuclear binding energies, and ground-state half-lives: Huang et al. #aod-cite("iupac-ame-i")\; Wang et al. #aod-cite("isotopes-ame2020")\; Kondev et al. #aod-cite("isotopes-nubase2020")\; NNDC ENSDF #aod-cite("isotopes-ensdf"). Atomic spectral configurations: Kramida et al. #aod-cite("nist-asd"). Superheavy synthesis: Gates et al. #aod-cite("gates-lv-2024").]

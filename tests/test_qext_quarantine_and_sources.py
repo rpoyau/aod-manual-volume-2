@@ -77,6 +77,11 @@ class TestQExtQuarantineAndSources(unittest.TestCase):
 
         prec_by_id = {r["record_id"]: r for r in _read_csv(QEXT_DIR / "qext_precision_records.csv")}
         self.assertEqual(prec_by_id["QEXT-FL298-TARGET"]["scope"], "predicted_target_not_measured")
+        yb_prec = prec_by_id["QEXT-YB176-174-398NM"]
+        self.assertEqual(
+            (yb_prec["x_disp"], yb_prec["u_x"], yb_prec["unit"], yb_prec["src_locator"], yb_prec["round_rule"], yb_prec["scope"]),
+            ("-509.98", "0.75", "MHz", "Banerjee_et_al_2003_EPL63_340", "reported_2dp", "quarantined_optical_shift_map_unbound"),
+        )
         comp_by_id = {r["isotope_id"]: r for r in _read_csv(QEXT_DIR / "qext_companion_targets.csv")}
         self.assertEqual(comp_by_id["Fl-298"]["ame_mass_excess_kev"], "ABSENT")
 

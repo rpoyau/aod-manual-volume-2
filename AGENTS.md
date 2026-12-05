@@ -1,6 +1,6 @@
 # Repository Instructions (`rpoyau/aod-manual-volume-2`)
 
-Maintain **Manual Volume II — Elementary Matter 1–118** as a downstream Typst-first execution package paired against frozen **Alpha↔Omega Dynamics (`rpoyau/aod@94e279012123eb1fd2f4cb6f239f863988cd1109`)** and the self-hosted pure-`num` **`dec`** compiler (`$AOD_ROOT/dec/src/dec.dec`, cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f`).
+Maintain **Manual Volume II — Elementary Matter 1–118** as a downstream Typst-first execution package paired against frozen **Alpha↔Omega Dynamics (`rpoyau/aod@ca1ba4bbe93942d7d0e4718abd57681b6146b2cb`)** and the self-hosted pure-`num` **`dec`** compiler (`$AOD_ROOT/dec/src/dec.dec`, cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f`).
 
 ## Core Firewalls
 

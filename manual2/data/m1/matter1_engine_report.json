@@ -19,7 +19,7 @@
     "manual2/data/m1/shell_tier_architecture.csv": "ceb1aef319747e69eb89b1ede1439029bb2f92a7d6f947ba0768700dcc90674c",
     "manual2/data/qext/qext_companion_targets.csv": "d3c2a471104464dd21a9b7b613abfa41ecda862ec6c3d7031e5e6845645b06de",
     "manual2/data/qext/qext_isotope_anchors_1_118.csv": "cecd6e757fbb89420b57b988f0f3fd40447efcd5d6188770152f032214b02bb7",
-    "manual2/data/qext/qext_precision_records.csv": "57a6346f21f0ba7ea5726be5f47dc56becd1aee520f60ac1984752aa759a57c0"
+    "manual2/data/qext/qext_precision_records.csv": "4b23b4f76eae6f02801460291a060408c61c88174a8736af49dbb1ff3eb0b38a"
   },
   "golden_fixture_stdout_sha256": {
     "manual2/dec/01_matter1_primitives_and_parity.dec": "c9aa701937f932a51542bd7832d8d5cd1253faa8d105eedbf14419b4ce88de2b",
@@ -38,12 +38,12 @@
     "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec"
   ],
   "heavy_metals_json_sha256": {
-    "coupled_heavy.json": "b558b88a6707d69d7cb342b698e75e8e57265d1c167595720974ab9b5ded3cc7",
+    "coupled_heavy.json": "79262fbfdaa0e10a07bd761a9c32443297345504a39a6e03a1038c181282cfc9",
     "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
     "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
-    "protocol.json": "60ae44593aae7c577779332f0b26268680f49a25019995035b664bcb7ed43652",
-    "qext_observations.json": "903cdc1317417a954c88b325b63d0aef107bef7e5c3ffa49f9b56262798e3dbc",
-    "report.json": "8d7b34911ea005d33074d3840cc7c3cb1d398b534032a5b49a7af2c3a97ed415"
+    "protocol.json": "3edee60556314ecf43cc7dc4bba486a0cfa6e5aa29b64a68bfd6217c6b031b9a",
+    "qext_observations.json": "7e9a74bb4ac9da7f87fffcebdfd59abf9bea32c81d48d50d863f735027da0b3b",
+    "report.json": "614b6a4755e4ed04f0916cb2671bf599de78abf235dee9ae1365ba3faf648d3a"
   },
   "negative_controls_rejected": [
     "manual2/dec/nc01_hinge_div_trap.dec",
@@ -108,7 +108,7 @@
     "rc052_exact_parity": true,
     "reaction_balance_count": 8
   },
-  "upstream_aod_commit": "94e279012123eb1fd2f4cb6f239f863988cd1109",
+  "upstream_aod_commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
-  "zero_float_json_checked_count": 9
+  "zero_float_json_checked_count": 12
 }

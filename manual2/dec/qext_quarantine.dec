@@ -13,10 +13,13 @@ use dec::stdlib::json:
     JK_NULL, JK_BOOL, JK_INT, JK_STR, JK_ARR, JK_OBJ,
     JsonDoc, loads_zero_float, jobj_req, jreq_int, jreq_bool, jreq_str, jreq_arr,
     jreq_rat_pair, json_dumps_pretty
+use dec::stdlib::cluster_sadar:
+    SingleControlReosAudit
 use local::roster_1_118:
-    M2CompanionSpec, m2_companion_specs
+    M2CompanionSpec, M2HeavyIsoSpec, M2AlphaChainSpec, m2_companion_specs
 use local::calculus:
-    M2NuclideEval, M2RosterSummary, M2Heavy23RowEval, M2HeavySec8Summary, M2CoupledSummary,
+    M2NuclideEval, M2RosterSummary, M2AlphaStoichEval, M2Heavy23RowEval, M2CrossSpeciesDiff,
+    M2HeavySec8Summary, M2CoupledDivEntry, M2CoupledPrepOut, M2CoupledSummary,
     m2_min, m2_max, m2_pow_int, m2_closure_regime_name,
     m2_half_last_digit_compatible, m2_assert_qext_residual_gate
 use dec::stdlib::q4:
@@ -361,6 +364,20 @@ dec m2_nubase_absent_scan_step(nub_lines: [[num]], idx: num, n: num, target_z: n
 # Section 3: Quarantine Q_ext CSV Verifiers (2b)
 # ============================================================================
 
+dec m2_strs_eq_loop(a: [[num]], b: [[num]], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        select(a[idx] == b[idx], m2_strs_eq_loop(a, b, idx + 1, n), 0),
+    )
+
+dec m2_strs_eq(a: [[num]], b: [[num]]) -> num:
+    select(
+        len(a) != len(b),
+        0,
+        m2_strs_eq_loop(a, b, 0, len(a)),
+    )
+
 dec m2_parse_prefixed_line(loc: [num], prefix: [num]) -> num:
     assert starts_with(loc, prefix)
     let p_len = len(prefix)
@@ -375,12 +392,15 @@ dec m2_verify_anchor_row_loop(tbl: CsvTable, elems: [M2NuclideEval], auth: M2Qex
 
 dec m2_verify_anchor_row_step(tbl: CsvTable, elems: [M2NuclideEval], auth: M2QextSourcesAuth, idx: num, n: num, acc_lines: [[num]]) -> [[num]]:
     let row = tbl.rows[idx]
+    assert len(row) == 11
     let el = elems[idx]
     let exp_nuc = join_text([num_to_text(el.mass_a), el.symbol])
     let exp_inv = join_text(["(", num_to_text(el.n_33), ",", num_to_text(el.n_34), ",", num_to_text(el.n_12), ")"])
     assert row[0] == num_to_text(el.z_num) and row[1] == exp_nuc and row[2] == exp_inv
     let ame_ln = m2_parse_prefixed_line(row[6], "ame2020:L")
     let nub_ln = m2_parse_prefixed_line(row[9], "nubase2020:L")
+    assert row[6] == concat("ame2020:L", num_to_text(ame_ln))
+    assert row[9] == concat("nubase2020:L", num_to_text(nub_ln))
     let arec = m2_parse_ame_line_at(auth.ame_lines, ame_ln)
     let nrec = m2_parse_nubase_line_at(auth.nubase_lines, nub_ln)
     assert arec.z_num == el.z_num and arec.a_mass == el.mass_a
@@ -388,8 +408,21 @@ dec m2_verify_anchor_row_step(tbl: CsvTable, elems: [M2NuclideEval], auth: M2Qex
     assert row[3] == arec.binding_per_a_kev and row[4] == arec.binding_per_a_unc_kev
     assert row[5] == arec.atomic_mass_micro_u and row[10] == arec.value_kind
     assert row[7] == nrec.half_life_disp and row[8] == nrec.jpi_disp
-    let rebuilt = m2_csv_line(row)
-    m2_verify_anchor_row_loop(tbl, elems, auth, idx + 1, n, push(acc_lines, rebuilt))
+    let exp_row = [
+        num_to_text(el.z_num),
+        exp_nuc,
+        exp_inv,
+        arec.binding_per_a_kev,
+        arec.binding_per_a_unc_kev,
+        arec.atomic_mass_micro_u,
+        row[6],
+        nrec.half_life_disp,
+        nrec.jpi_disp,
+        row[9],
+        arec.value_kind,
+    ]
+    assert m2_strs_eq(row, exp_row) == 1
+    m2_verify_anchor_row_loop(tbl, elems, auth, idx + 1, n, push(acc_lines, m2_csv_line(exp_row)))
 
 dec m2_find_json_by_str_loop(doc: JsonDoc, items: [num], idx: num, n: num, key: [num], target: [num]) -> num:
     assert idx < n
@@ -409,25 +442,27 @@ dec m2_verify_companion_qext_loop(tbl: CsvTable, specs: [M2CompanionSpec], comps
 
 dec m2_verify_companion_qext_step(tbl: CsvTable, specs: [M2CompanionSpec], comps: [M2NuclideEval], auth: M2QextSourcesAuth, idx: num, n: num, acc_lines: [[num]]) -> [[num]]:
     let row = tbl.rows[idx]
+    assert len(row) == 8
     let sp = specs[idx]
     let cp = comps[idx]
     let exp_inv = join_text(["(", num_to_text(cp.n_33), ",", num_to_text(cp.n_34), ",", num_to_text(cp.n_12), ")"])
     assert row[0] == sp.isotope_id and row[1] == exp_inv and row[7] == sp.qext_gate
-    let _checked = select(
+    let exp_row = select(
         sp.isotope_id == "Fl-298",
-        m2_verify_fl298_absent_row(row, auth),
-        m2_verify_present_companion_row(row, sp, auth),
+        m2_verify_fl298_absent_row(row, sp, exp_inv, auth),
+        m2_verify_present_companion_row(row, sp, exp_inv, auth),
     )
-    m2_verify_companion_qext_loop(tbl, specs, comps, auth, idx + 1, n, push(acc_lines, m2_csv_line(row)))
+    assert m2_strs_eq(row, exp_row) == 1
+    m2_verify_companion_qext_loop(tbl, specs, comps, auth, idx + 1, n, push(acc_lines, m2_csv_line(exp_row)))
 
-dec m2_verify_fl298_absent_row(row: [[num]], auth: M2QextSourcesAuth) -> num:
+dec m2_verify_fl298_absent_row(row: [[num]], sp: M2CompanionSpec, exp_inv: [num], auth: M2QextSourcesAuth) -> [[num]]:
     assert row[2] == "ABSENT" and row[3] == "ABSENT" and row[4] == "ABSENT" and row[5] == "-"
     assert row[6] == "HOLD_NOT_IN_AME2020_OR_NUBASE2020"
     let _a = m2_ame_absent_scan_loop(auth.ame_lines, 0, len(auth.ame_lines), 114, 298)
     let _b = m2_nubase_absent_scan_loop(auth.nubase_lines, 0, len(auth.nubase_lines), 114, 298)
-    1
+    [sp.isotope_id, exp_inv, "ABSENT", "ABSENT", "ABSENT", "-", "HOLD_NOT_IN_AME2020_OR_NUBASE2020", sp.qext_gate]
 
-dec m2_verify_present_companion_row(row: [[num]], sp: M2CompanionSpec, auth: M2QextSourcesAuth) -> num:
+dec m2_verify_present_companion_row(row: [[num]], sp: M2CompanionSpec, exp_inv: [num], auth: M2QextSourcesAuth) -> [[num]]:
     let loc = row[6]
     let semi = find_char(loc, 59, 0)
     assert semi > 0
@@ -435,20 +470,28 @@ dec m2_verify_present_companion_row(row: [[num]], sp: M2CompanionSpec, auth: M2Q
     let nub_part = slice(loc, semi + 1, len(loc))
     let ame_ln = m2_parse_prefixed_line(ame_part, "ame:L")
     let nub_ln = m2_parse_prefixed_line(nub_part, "nub:L")
+    let exp_loc = join_text(["ame:L", num_to_text(ame_ln), ";nub:L", num_to_text(nub_ln)])
+    assert loc == exp_loc
     let arec = m2_parse_ame_line_at(auth.ame_lines, ame_ln)
     let nrec = m2_parse_nubase_line_at(auth.nubase_lines, nub_ln)
     assert arec.z_num == sp.z_num and arec.a_mass == sp.mass_a
     assert nrec.z_num == sp.z_num and nrec.a_mass == sp.mass_a
     assert row[2] == arec.mass_excess_kev and row[3] == arec.binding_per_a_kev
     assert row[4] == nrec.half_life_disp and row[5] == nrec.jpi_disp
-    1
+    [sp.isotope_id, exp_inv, arec.mass_excess_kev, arec.binding_per_a_kev, nrec.half_life_disp, nrec.jpi_disp, exp_loc, sp.qext_gate]
 
-dec m2_rebuild_csv_bytes_loop(tbl: CsvTable, idx: num, n: num, acc: [[num]]) -> [num]:
+dec m2_verify_prec_rows_loop(tbl: CsvTable, exp_rows: [[[num]]], idx: num, n: num, acc_lines: [[num]]) -> [num]:
     select(
         idx >= n,
-        join_text(acc),
-        m2_rebuild_csv_bytes_loop(tbl, idx + 1, n, push(acc, m2_csv_line(tbl.rows[idx]))),
+        join_text(acc_lines),
+        m2_verify_prec_row_step(tbl, exp_rows, idx, n, acc_lines),
     )
+
+dec m2_verify_prec_row_step(tbl: CsvTable, exp_rows: [[[num]]], idx: num, n: num, acc_lines: [[num]]) -> [num]:
+    let got_r = tbl.rows[idx]
+    let exp_r = exp_rows[idx]
+    assert len(got_r) == 8 and m2_strs_eq(got_r, exp_r) == 1
+    m2_verify_prec_rows_loop(tbl, exp_rows, idx + 1, n, push(acc_lines, m2_csv_line(exp_r)))
 
 dec m2_verify_qext_csvs(root_prefix: [num], auth: M2QextSourcesAuth, roster: M2RosterSummary) -> M2QextCsvAudit:
     let anc_raw = read_file(m2_rpath(root_prefix, "manual2/data/qext/qext_isotope_anchors_1_118.csv"))
@@ -457,27 +500,69 @@ dec m2_verify_qext_csvs(root_prefix: [num], auth: M2QextSourcesAuth, roster: M2R
     let anc_tbl = parse_csv(anc_raw)
     let prec_tbl = parse_csv(prec_raw)
     let comp_tbl = parse_csv(comp_raw)
-    assert len(anc_tbl.rows) == 118 and len(anc_tbl.headers) == 11
-    assert len(prec_tbl.rows) == 12 and len(prec_tbl.headers) == 8
-    assert len(comp_tbl.rows) == 10 and len(comp_tbl.headers) == 8
-    let anc_rebuilt = m2_verify_anchor_row_loop(anc_tbl, roster.elements, auth, 0, 118, [m2_csv_line(anc_tbl.headers)])
+    let exp_anc_hdr = [
+        "z",
+        "nuclide",
+        "inventory_tuple",
+        "ame_binding_per_a_kev",
+        "ame_binding_unc_kev",
+        "ame_atomic_mass_micro_u",
+        "ame_locator",
+        "nubase_half_life",
+        "nubase_jpi",
+        "nubase_locator",
+        "qext_status",
+    ]
+    let exp_comp_hdr = [
+        "isotope_id",
+        "inventory_tuple",
+        "ame_mass_excess_kev",
+        "ame_binding_per_a_kev",
+        "nubase_half_life",
+        "nubase_jpi",
+        "source_locator",
+        "qext_gate",
+    ]
+    let exp_prec_hdr = [
+        "record_id",
+        "nuclide_or_pair",
+        "x_disp",
+        "u_x",
+        "unit",
+        "src_locator",
+        "round_rule",
+        "scope",
+    ]
+    assert len(anc_tbl.rows) == 118 and m2_strs_eq(anc_tbl.headers, exp_anc_hdr) == 1
+    assert len(comp_tbl.rows) == 10 and m2_strs_eq(comp_tbl.headers, exp_comp_hdr) == 1
+    assert len(prec_tbl.rows) == 12 and m2_strs_eq(prec_tbl.headers, exp_prec_hdr) == 1
+    let anc_rebuilt = m2_verify_anchor_row_loop(anc_tbl, roster.elements, auth, 0, 118, [m2_csv_line(exp_anc_hdr)])
     assert join_text(anc_rebuilt) == anc_raw
-    let comp_rebuilt = m2_verify_companion_qext_loop(comp_tbl, m2_companion_specs(), roster.companions, auth, 0, 10, [m2_csv_line(comp_tbl.headers)])
+    let comp_rebuilt = m2_verify_companion_qext_loop(comp_tbl, m2_companion_specs(), roster.companions, auth, 0, 10, [m2_csv_line(exp_comp_hdr)])
     assert join_text(comp_rebuilt) == comp_raw
     let tr_arr = jreq_arr(auth.hyp_doc, jobj_req(auth.hyp_doc, auth.hyp_doc.root, "transitions"))
     let h1_tr = m2_find_json_by_str_loop(auth.hyp_doc, tr_arr, 0, len(tr_arr), "transition_id", "atom:Z001:A001:q0:ground:clock")
     let cs_tr = m2_find_json_by_str_loop(auth.hyp_doc, tr_arr, 0, len(tr_arr), "transition_id", "atom:Z055:A133:q0:ground:clock")
     let h1_hz_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, h1_tr, "frequency_hz"))
     let h1_u_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, h1_tr, "standard_uncertainty_hz"))
+    let h1_unit_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, h1_tr, "unit"))
     let cs_hz_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, cs_tr, "frequency_hz"))
+    let cs_u_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, cs_tr, "standard_uncertainty_hz"))
+    let cs_ukind_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, cs_tr, "uncertainty_kind"))
+    let cs_unit_s = jreq_str(auth.hyp_doc, jobj_req(auth.hyp_doc, cs_tr, "unit"))
+    assert cs_u_s == "0" and cs_ukind_s == "exact_si_definition" and cs_unit_s == "Hz" and h1_unit_s == "Hz"
     let dt_arr = jreq_arr(auth.dt_doc, jobj_req(auth.dt_doc, auth.dt_doc.root, "records"))
     let d2_obj = m2_find_json_by_str_loop(auth.dt_doc, dt_arr, 0, len(dt_arr), "id", "D2-ground-hfs-WinelandRamsey1972")
     let d2_hz_s = jreq_str(auth.dt_doc, jobj_req(auth.dt_doc, d2_obj, "value_hz"))
     let d2_u_s = jreq_str(auth.dt_doc, jobj_req(auth.dt_doc, d2_obj, "uncertainty_hz"))
+    let d2_unit_s = jreq_str(auth.dt_doc, jobj_req(auth.dt_doc, d2_obj, "unit"))
+    assert d2_unit_s == "Hz"
     let h1_q = parse_printed_rational(h1_hz_s, 0)
     let cs_q = parse_printed_rational(cs_hz_s, 0)
     let h_cs_q = h1_q / cs_q
     assert h_cs_q == (177550718971 / 1149078971250)
+    let h_cs_u_s = join_text(["2/", cs_hz_s, "000"])
+    assert parse_printed_rational(h_cs_u_s, 1) == (parse_printed_rational(h1_u_s, 0) / cs_q)
     let n1_a = m2_parse_ame_line_at(auth.ame_lines, 37)
     let h1_a = m2_parse_ame_line_at(auth.ame_lines, 38)
     let h2_a = m2_parse_ame_line_at(auth.ame_lines, 39)
@@ -505,19 +590,31 @@ dec m2_verify_qext_csvs(root_prefix: [num], auth: M2QextSourcesAuth, roster: M2R
     assert po210_n.z_num == 84 and po210_n.a_mass == 210
     assert po209_n.z_num == 84 and po209_n.a_mass == 209
     assert og294_n.z_num == 118 and og294_n.a_mass == 294
-    assert prec_tbl.rows[0][2] == cs_hz_s
-    assert prec_tbl.rows[1][2] == h1_hz_s and prec_tbl.rows[1][3] == h1_u_s
-    assert prec_tbl.rows[2][2] == d2_hz_s and prec_tbl.rows[2][3] == d2_u_s
-    assert prec_tbl.rows[3][2] == m2_fmt_rat_slash(h_cs_q) and parse_printed_rational(prec_tbl.rows[3][3], 1) == (parse_printed_rational(h1_u_s, 0) / cs_q)
-    assert prec_tbl.rows[4][2] == fe56_a.binding_per_a_kev and prec_tbl.rows[4][3] == fe56_a.binding_per_a_unc_kev
-    assert prec_tbl.rows[5][2] == ni62_a.binding_per_a_kev and prec_tbl.rows[5][3] == ni62_a.binding_per_a_unc_kev
-    assert prec_tbl.rows[6][2] == pb208_a.mass_excess_kev and prec_tbl.rows[6][3] == pb208_a.mass_excess_unc_kev
-    assert prec_tbl.rows[7][2] == po210_n.half_life_disp and prec_tbl.rows[7][3] == po210_n.half_life_unc
-    assert prec_tbl.rows[8][2] == po209_n.half_life_disp and prec_tbl.rows[8][3] == po209_n.half_life_unc
-    assert prec_tbl.rows[9][2] == "-509.98" and prec_tbl.rows[9][5] == "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION"
-    assert prec_tbl.rows[10][2] == og294_n.half_life_disp and prec_tbl.rows[10][3] == og294_n.half_life_unc
-    assert prec_tbl.rows[11][0] == "QEXT-FL298-TARGET" and prec_tbl.rows[11][2] == "unobserved"
-    assert m2_rebuild_csv_bytes_loop(prec_tbl, 0, 12, [m2_csv_line(prec_tbl.headers)]) == prec_raw
+    let qo_doc = loads_zero_float(read_file(m2_rpath(root_prefix, "manual2/data/m1/heavy_metals/qext_observations.json")))
+    let qo_arr = jreq_arr(qo_doc, jobj_req(qo_doc, qo_doc.root, "qext_heavy_isotope_observations"))
+    let yb176_obs = m2_find_json_by_str_loop(qo_doc, qo_arr, 0, len(qo_arr), "observation_id", "yb_398nm_176_even_even_vs_174")
+    let yb176_p6 = jobj_req(qo_doc, yb176_obs, "precision_6tuple")
+    let yb176_x_s = jreq_str(qo_doc, jobj_req(qo_doc, yb176_p6, "x_disp"))
+    let yb176_u_s = jreq_str(qo_doc, jobj_req(qo_doc, yb176_p6, "u_x"))
+    let yb176_unit_s = jreq_str(qo_doc, jobj_req(qo_doc, yb176_p6, "unit"))
+    let yb176_src_s = jreq_str(qo_doc, jobj_req(qo_doc, yb176_p6, "src"))
+    assert parse_printed_rational(yb176_x_s, 0) == (-25499 / 50) and parse_printed_rational(yb176_u_s, 0) == (3 / 4)
+    let exp_prec_rows = [
+        ["QEXT-CS133-SI", "133Cs ground HFS", cs_hz_s, "0 (exact SI definition)", cs_unit_s, "BIPM SI Brochure (bipm-second)", "exact integer anchor", "calibration_anchor"],
+        ["QEXT-H1-HFS", "1H ground HFS", h1_hz_s, h1_u_s, h1_unit_s, "Hellwig et al. 1970 p.200 (hellwig1970)", "printed 3-dp Hz", "measured_external_target"],
+        ["QEXT-D2-HFS", "2H ground HFS", d2_hz_s, d2_u_s, d2_unit_s, "Wineland & Ramsey 1972 abstract (wineland1972)", "printed 4-dp Hz (shared H-1 ref)", "derived_external_shared_ref"],
+        ["QEXT-H1-OVER-CS133", "nu(1H)/nu(133Cs)", m2_fmt_rat_slash(h_cs_q), h_cs_u_s, "1", "Derived from Hellwig1970 / BIPM SI", "exact rational quotient", "derived_external_ratio"],
+        ["QEXT-FE56-BEA", "56Fe B/A", fe56_a.binding_per_a_kev, fe56_a.binding_per_a_unc_kev, "keV", "AME2020 line 547", "printed 4-dp keV", "measured_external_target"],
+        ["QEXT-NI62-BEA", "62Ni B/A", ni62_a.binding_per_a_kev, ni62_a.binding_per_a_unc_kev, "keV", "AME2020 line 629", "printed 4-dp keV", "measured_external_target"],
+        ["QEXT-PB208-MASS", "208Pb mass excess", pb208_a.mass_excess_kev, pb208_a.mass_excess_unc_kev, "keV", "AME2020 line 2878", "printed keV", "measured_external_target"],
+        ["QEXT-PO210-HL", "210Po T_1/2", po210_n.half_life_disp, po210_n.half_life_unc, "d", "NUBASE2020 line 4876", "printed NUBASE2020", "measured_external_target"],
+        ["QEXT-PO209-HL", "209Po T_1/2", po209_n.half_life_disp, po209_n.half_life_unc, "y", "NUBASE2020 line 4851", "printed NUBASE2020", "measured_external_companion"],
+        ["QEXT-YB176-174-398NM", "176Yb - 174Yb shift", yb176_x_s, yb176_u_s, yb176_unit_s, yb176_src_s, "reported_2dp", "quarantined_optical_shift_map_unbound"],
+        ["QEXT-OG294-HL", "294Og T_1/2", og294_n.half_life_disp, og294_n.half_life_unc, "ms", "NUBASE2020 line 5867", "printed NUBASE2020", "measured_external_target"],
+        ["QEXT-FL298-TARGET", "298Fl spherical target", "unobserved", "not_applicable", "-", "Absent from AME2020 & NUBASE2020 (A<=295)", "none", "predicted_target_not_measured"],
+    ]
+    let prec_rebuilt = m2_verify_prec_rows_loop(prec_tbl, exp_prec_rows, 0, 12, [m2_csv_line(exp_prec_hdr)])
+    assert prec_rebuilt == prec_raw
     M2QextCsvAudit(sha256_hex(anc_raw), sha256_hex(prec_raw), sha256_hex(comp_raw), 118, 118, 12, 10, h_cs_q, sn_d_q, sn_d_lo, sn_d_hi)
 
 # ============================================================================
@@ -622,6 +719,60 @@ dec m2_verify_display_10g_sq(var_q: num, disp_s: [num]) -> num:
     assert (var_q >= (lo * lo)) and (var_q <= (hi * hi))
     1
 
+dec m2_is_hex_lower_char(c: num) -> num:
+    (c >= 48 and c <= 57) or (c >= 97 and c <= 102)
+
+dec m2_is_hex64_loop(s: [num], idx: num) -> num:
+    select(
+        idx >= 64,
+        1,
+        select(m2_is_hex_lower_char(s[idx]), m2_is_hex64_loop(s, idx + 1), 0),
+    )
+
+dec m2_is_hex64(s: [num]) -> num:
+    select(len(s) == 64, m2_is_hex64_loop(s, 0), 0)
+
+dec m2_assert_canon_rat_pair(doc: JsonDoc, nid: num, exp_q: num) -> num:
+    assert not has_hinge(exp_q)
+    let items = jreq_arr(doc, nid)
+    assert len(items) == 2
+    assert jreq_rat_pair(doc, nid) == exp_q
+    assert jreq_str(doc, items[0]) == num_to_text(num_part(exp_q))
+    assert jreq_str(doc, items[1]) == num_to_text(den_part(exp_q))
+    1
+
+dec m2_assert_int_arr_loop(doc: JsonDoc, items: [num], exp: [num], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_assert_int_arr_step(doc, items, exp, idx, n),
+    )
+
+dec m2_assert_int_arr_step(doc: JsonDoc, items: [num], exp: [num], idx: num, n: num) -> num:
+    assert jreq_int(doc, items[idx]) == exp[idx]
+    m2_assert_int_arr_loop(doc, items, exp, idx + 1, n)
+
+dec m2_assert_int_arr(doc: JsonDoc, nid: num, exp: [num]) -> num:
+    let items = jreq_arr(doc, nid)
+    assert len(items) == len(exp)
+    m2_assert_int_arr_loop(doc, items, exp, 0, len(exp))
+
+dec m2_assert_str_arr_loop(doc: JsonDoc, items: [num], exp: [[num]], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_assert_str_arr_step(doc, items, exp, idx, n),
+    )
+
+dec m2_assert_str_arr_step(doc: JsonDoc, items: [num], exp: [[num]], idx: num, n: num) -> num:
+    assert jreq_str(doc, items[idx]) == exp[idx]
+    m2_assert_str_arr_loop(doc, items, exp, idx + 1, n)
+
+dec m2_assert_str_arr(doc: JsonDoc, nid: num, exp: [[num]]) -> num:
+    let items = jreq_arr(doc, nid)
+    assert len(items) == len(exp)
+    m2_assert_str_arr_loop(doc, items, exp, 0, len(exp))
+
 struct M2NuclideDiagAcc:
     compat_cnt: num
     incompat_cnt: num
@@ -630,14 +781,14 @@ struct M2NuclideDiagAcc:
     me_vals_kev: [num]
     me_uncs_kev: [num]
 
-dec m2_verify_cov_nuclides_loop(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], sigma: [[num]], ame_lines: [[num]], idx: num, n: num, acc: M2NuclideDiagAcc) -> M2NuclideDiagAcc:
+dec m2_verify_cov_nuclides_loop(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], exp_labels: [[num]], sigma: [[num]], ame_lines: [[num]], idx: num, n: num, acc: M2NuclideDiagAcc) -> M2NuclideDiagAcc:
     select(
         idx >= n,
         acc,
-        m2_verify_cov_nuclide_step(mc_doc, nuc_arr, codes, sigma, ame_lines, idx, n, acc),
+        m2_verify_cov_nuclide_step(mc_doc, nuc_arr, codes, exp_labels, sigma, ame_lines, idx, n, acc),
     )
 
-dec m2_verify_cov_nuclide_step(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], sigma: [[num]], ame_lines: [[num]], idx: num, n: num, acc: M2NuclideDiagAcc) -> M2NuclideDiagAcc:
+dec m2_verify_cov_nuclide_step(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], exp_labels: [[num]], sigma: [[num]], ame_lines: [[num]], idx: num, n: num, acc: M2NuclideDiagAcc) -> M2NuclideDiagAcc:
     let nid = nuc_arr[idx]
     let code_v = jreq_int(mc_doc, jobj_req(mc_doc, nid, "code"))
     let z_v = jreq_int(mc_doc, jobj_req(mc_doc, nid, "z"))
@@ -646,6 +797,9 @@ dec m2_verify_cov_nuclide_step(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], si
     assert code_v == codes[idx] and code_v == ((a_v * 10000) + (z_v * 10))
     let arec = m2_parse_ame_line_at(ame_lines, ln_v)
     assert arec.z_num == z_v and arec.a_mass == a_v
+    let exp_lbl = select(z_v == 0, arec.symbol, join_text([arec.symbol, "-", num_to_text(a_v)]))
+    assert exp_lbl == exp_labels[idx]
+    assert jreq_str(mc_doc, jobj_req(mc_doc, nid, "label")) == exp_lbl
     assert (not contains_text(arec.am_micro, "#")) and (not contains_text(arec.am_unc, "#"))
     let mean_u = parse_printed_rational(arec.am_int, 0) + (parse_printed_rational(arec.am_micro, 0) / 1000000)
     let mean_nano = mean_u * 1000000000
@@ -669,6 +823,7 @@ dec m2_verify_cov_nuclide_step(mc_doc: JsonDoc, nuc_arr: [num], codes: [num], si
         mc_doc,
         nuc_arr,
         codes,
+        exp_labels,
         sigma,
         ame_lines,
         idx + 1,
@@ -728,8 +883,10 @@ dec m2_sd_range_scan_step(cvec: [num], uncs: [num], compat_flags: [num], i: num,
         M2SdRangeAcc(acc.sum_w + w, m2_max(acc.max_w, w), acc.incompat + bad),
     )
 
-dec m2_verify_one_reduction(mc_doc: JsonDoc, red_id: num, exp_id: [num], cvec: [num], a_vec: [num], sigma: [[num]], diag: M2NuclideDiagAcc) -> num:
+dec m2_verify_one_reduction(mc_doc: JsonDoc, red_id: num, exp_id: [num], exp_desc: [num], exp_failed: [[num]], cvec: [num], a_vec: [num], sigma: [[num]], diag: M2NuclideDiagAcc) -> num:
     assert jreq_str(mc_doc, jobj_req(mc_doc, red_id, "id")) == exp_id
+    assert jreq_str(mc_doc, jobj_req(mc_doc, red_id, "description")) == exp_desc
+    assert m2_assert_str_arr(mc_doc, jobj_req(mc_doc, red_id, "failed_diagonal_nuclides"), exp_failed) == 1
     assert m2_dot_vec_loop(cvec, a_vec, 0, 12, 0) == 0
     let me_nom = m2_dot_vec_loop(cvec, diag.me_vals_kev, 0, 12, 0)
     assert parse_printed_rational(jreq_str(mc_doc, jobj_req(mc_doc, red_id, "mass_excess_value_keV")), 0) == me_nom
@@ -794,6 +951,20 @@ dec m2_verify_heavy_mass_covariance(root_prefix: [num], auth: M2QextSourcesAuth)
     let mc_doc = loads_zero_float(mc_raw)
     assert json_dumps_pretty(mc_doc) == mc_raw
     let codes = m2_heavy12_codes()
+    let exp_nuc_labels = [
+        "n",
+        "He-4",
+        "Xe-132",
+        "Yb-171",
+        "Yb-174",
+        "Yb-176",
+        "Pb-206",
+        "Pb-207",
+        "Pb-208",
+        "Po-210",
+        "U-235",
+        "Pu-239",
+    ]
     let a_vec = [1, 4, 132, 171, 174, 176, 206, 207, 208, 210, 235, 239]
     let entries = jreq_arr(auth.cov_doc, jobj_req(auth.cov_doc, auth.cov_doc.root, "entries"))
     assert len(entries) == 78
@@ -810,10 +981,12 @@ dec m2_verify_heavy_mass_covariance(root_prefix: [num], auth: M2QextSourcesAuth)
     assert jreq_int(mc_doc, jobj_req(mc_doc, mc_doc.root, "nuclide_count")) == 12
     assert jreq_str(mc_doc, jobj_req(mc_doc, mc_doc.root, "ame2020_sha256")) == auth.ame_sha
     assert jreq_bool(mc_doc, jobj_req(mc_doc, mc_doc.root, "physical_prediction")) == 0
+    assert m2_assert_str_arr(mc_doc, jobj_req(mc_doc, mc_doc.root, "adopted_reduction_ids"), ["Sn_Pb208", "Delta2n_Pb208_Pb206", "Qalpha_Pu239_to_U235"]) == 1
+    assert m2_assert_str_arr(mc_doc, jobj_req(mc_doc, mc_doc.root, "adopted_output_order"), ["Sn_Pb208", "Delta2n_Pb208_Pb206", "Qalpha_Pu239_to_U235"]) == 1
     let nuc_arr = jreq_arr(mc_doc, jobj_req(mc_doc, mc_doc.root, "nuclides"))
     assert len(nuc_arr) == 12
     let empty_n: [num] = []
-    let diag = m2_verify_cov_nuclides_loop(mc_doc, nuc_arr, codes, sigma, auth.ame_lines, 0, 12, M2NuclideDiagAcc(0, 0, empty_n, empty_n, empty_n, empty_n))
+    let diag = m2_verify_cov_nuclides_loop(mc_doc, nuc_arr, codes, exp_nuc_labels, sigma, auth.ame_lines, 0, 12, M2NuclideDiagAcc(0, 0, empty_n, empty_n, empty_n, empty_n))
     assert diag.compat_cnt == 8 and diag.incompat_cnt == 4
     assert diag.compat_flags == [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1]
     assert sigma[9][9] == (3028643 / 2)
@@ -824,11 +997,12 @@ dec m2_verify_heavy_mass_covariance(root_prefix: [num], auth: M2QextSourcesAuth)
     let c_yb = [-2, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0]
     let red_arr = jreq_arr(mc_doc, jobj_req(mc_doc, mc_doc.root, "reductions"))
     assert len(red_arr) == 5
-    let v_sn = m2_verify_one_reduction(mc_doc, red_arr[0], "Sn_Pb208", c_sn, a_vec, sigma, diag)
-    let v_d2n = m2_verify_one_reduction(mc_doc, red_arr[1], "Delta2n_Pb208_Pb206", c_d2n, a_vec, sigma, diag)
-    let v_qpu = m2_verify_one_reduction(mc_doc, red_arr[2], "Qalpha_Pu239_to_U235", c_qa_pu, a_vec, sigma, diag)
-    let v_qpo = m2_verify_one_reduction(mc_doc, red_arr[3], "Qalpha_Po210_to_Pb206", c_qa_po, a_vec, sigma, diag)
-    let v_yb = m2_verify_one_reduction(mc_doc, red_arr[4], "Delta2n_Yb176_Yb174", c_yb, a_vec, sigma, diag)
+    let empty_f: [[num]] = []
+    let v_sn = m2_verify_one_reduction(mc_doc, red_arr[0], "Sn_Pb208", "Pb-208 neutron separation", empty_f, c_sn, a_vec, sigma, diag)
+    let v_d2n = m2_verify_one_reduction(mc_doc, red_arr[1], "Delta2n_Pb208_Pb206", "Pb-208/207/206 second mass difference", empty_f, c_d2n, a_vec, sigma, diag)
+    let v_qpu = m2_verify_one_reduction(mc_doc, red_arr[2], "Qalpha_Pu239_to_U235", "Pu-239 -> U-235 + He-4 alpha mass balance", empty_f, c_qa_pu, a_vec, sigma, diag)
+    let v_qpo = m2_verify_one_reduction(mc_doc, red_arr[3], "Qalpha_Po210_to_Pb206", "Po-210 -> Pb-206 + He-4 alpha mass balance", ["Po-210"], c_qa_po, a_vec, sigma, diag)
+    let v_yb = m2_verify_one_reduction(mc_doc, red_arr[4], "Delta2n_Yb176_Yb174", "Yb-176 vs Yb-174 + 2n mass difference", ["Yb-174", "Yb-176"], c_yb, a_vec, sigma, diag)
     assert v_sn == (6223155271 / 2000000) and v_d2n == (135917 / 10) and v_qpu == (1967591050731 / 40000000)
     assert v_qpo == -1 and v_yb == -1
     let out_3x3 = jreq_arr(mc_doc, jobj_req(mc_doc, mc_doc.root, "adopted_output_covariance_nano_u2"))
@@ -843,6 +1017,21 @@ dec m2_verify_heavy_mass_covariance(root_prefix: [num], auth: M2QextSourcesAuth)
 dec m2_pad2(v: num) -> [num]:
     let s = num_to_text(v)
     select(v < 10, concat("0", s), s)
+
+dec m2_heavy_coord0_decl(r: M2Heavy23RowEval) -> [num]:
+    join_text([
+        "0|-::", num_to_text(r.spec.z_num), ":", num_to_text(r.spec.a_mass), ":0:",
+        num_to_text(r.frg.outer_enclosure_l), "<", num_to_text(r.frg.outer_seats_s), ":0:",
+        num_to_text(r.frg.outer_seats_s), "::", num_to_text(r.frg.outer_enclosure_l), ">",
+    ])
+
+dec m2_find_heavy_row_by_id_loop(rows: [M2Heavy23RowEval], target_id: [num], idx: num, n: num) -> M2Heavy23RowEval:
+    assert idx < n
+    select(
+        rows[idx].spec.iso_id == target_id,
+        rows[idx],
+        m2_find_heavy_row_by_id_loop(rows, target_id, idx + 1, n),
+    )
 
 dec m2_passivity_ascii_k_loop(iso_id: [num], cid: num, k: num, v: num, anc: num, pres: [num], acc: [[num]]) -> [[num]]:
     select(
@@ -902,42 +1091,179 @@ dec m2_verify_frg_json_isos_loop(doc: JsonDoc, j_isos: [num], rows: [M2Heavy23Ro
 dec m2_verify_frg_json_iso_step(doc: JsonDoc, j_isos: [num], rows: [M2Heavy23RowEval], idx: num, n: num) -> num:
     let oid = j_isos[idx]
     let r = rows[idx]
-    let exp_decl = join_text([
-        "0|-::", num_to_text(r.spec.z_num), ":", num_to_text(r.spec.a_mass), ":0:",
-        num_to_text(r.frg.outer_enclosure_l), "<", num_to_text(r.frg.outer_seats_s), ":0:",
-        num_to_text(r.frg.outer_seats_s), "::", num_to_text(r.frg.outer_enclosure_l), ">",
-    ])
+    let exp_decl = m2_heavy_coord0_decl(r)
     assert jreq_str(doc, jobj_req(doc, oid, "id")) == r.spec.iso_id
     assert jreq_str(doc, jobj_req(doc, oid, "coord0_seat_decl")) == exp_decl
     assert jreq_int(doc, jobj_req(doc, oid, "Z")) == r.spec.z_num
     assert jreq_int(doc, jobj_req(doc, oid, "A")) == r.spec.a_mass
     assert jreq_int(doc, jobj_req(doc, oid, "N")) == r.spec.n_34
+    assert jreq_int(doc, jobj_req(doc, oid, "outer_enclosure_L")) == r.frg.outer_enclosure_l
+    assert jreq_int(doc, jobj_req(doc, oid, "outer_seats_s")) == r.frg.outer_seats_s
+    assert jreq_int(doc, jobj_req(doc, oid, "open_valence_gates")) == r.frg.open_valence_gates
     assert jreq_int(doc, jobj_req(doc, oid, "support_sum_U")) == r.support_sum_u
     assert jreq_int(doc, jobj_req(doc, oid, "X_shedding")) == r.frg.x_shedding
     assert jreq_int(doc, jobj_req(doc, oid, "delta_close_FRG")) == r.frg.delta_close_frg
+    assert jreq_int(doc, jobj_req(doc, oid, "exposed_outer_rung")) == r.exposed_rung
+    assert jreq_int(doc, jobj_req(doc, oid, "expose_top_triggered")) == select(r.exposed_rung > 0, 1, 0)
     assert jreq_int(doc, jobj_req(doc, oid, "single_edge_operativity_Op")) == 1
     assert jreq_int(doc, jobj_req(doc, oid, "frg_operativity_Op")) == 1
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "T_val_independent")) == r.frg.t_val_independent
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "C_val_cross_return")) == r.frg.c_val_cross_return
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "T_val_recurrent")) == r.frg.t_val_recurrent
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "frg_screening_ratio")) == r.frg.frg_screening_ratio
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "valence_S1_S2_duad")) == r.frg.valence_s1_s2_duad
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "unpaired_34_hyperfine_contrast")) == r.frg.unpaired_34_contrast
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "T_val_independent"), r.frg.t_val_independent) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "C_val_cross_return"), r.frg.c_val_cross_return) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "T_val_recurrent"), r.frg.t_val_recurrent) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "frg_screening_ratio"), r.frg.frg_screening_ratio) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "valence_S1_S2_duad"), r.frg.valence_s1_s2_duad) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "unpaired_34_hyperfine_contrast"), r.frg.unpaired_34_contrast) == 1
     assert jreq_str(doc, jobj_req(doc, oid, "regime")) == m2_closure_regime_name(r.regime_code)
     let j_join = jobj_req(doc, oid, "matter1_ledger_join")
     let exp_route = select(r.ref_is_surplus == 1, "surplus", "closed")
+    assert jreq_str(doc, jobj_req(doc, j_join, "symbol")) == r.ref_symbol
     assert jreq_int(doc, jobj_req(doc, j_join, "ledger_reference_a")) == r.ref_a
+    assert jreq_int(doc, jobj_req(doc, j_join, "delta_a_from_ledger_reference")) == r.delta_a
     assert jreq_int(doc, jobj_req(doc, j_join, "ledger_reference_support_sum")) == r.ref_support_u
     assert jreq_int(doc, jobj_req(doc, j_join, "isotope_support_sum_U")) == r.support_sum_u
     assert jreq_int(doc, jobj_req(doc, j_join, "exact_68_delta_a_shift_verified")) == 1
     assert jreq_str(doc, jobj_req(doc, j_join, "ledger_assigned_route")) == exp_route
     m2_verify_frg_json_isos_loop(doc, j_isos, rows, idx + 1, n)
 
-dec m2_verify_qext_obs_loop(doc: JsonDoc, obs_arr: [num], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+dec m2_verify_frg_reos_loop(doc: JsonDoc, reos_arr: [num], reos_7: [SingleControlReosAudit], reos_ids: [[num]], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
     select(
         idx >= n,
         1,
-        m2_verify_qext_obs_step(doc, obs_arr, rows_23, idx, n),
+        m2_verify_frg_reos_step(doc, reos_arr, reos_7, reos_ids, rows_23, idx, n),
+    )
+
+dec m2_verify_frg_reos_step(doc: JsonDoc, reos_arr: [num], reos_7: [SingleControlReosAudit], reos_ids: [[num]], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+    let aid = reos_arr[idx]
+    let ra = reos_7[idx]
+    let iso_id = reos_ids[idx]
+    let ir = m2_find_heavy_row_by_id_loop(rows_23, iso_id, 0, 23)
+    let exp_tup = join_text(["(", num_to_text(ir.spec.n_33), ",", num_to_text(ir.spec.n_34), ",", num_to_text(ir.spec.n_12), ")"])
+    assert jreq_str(doc, jobj_req(doc, aid, "audit_id")) == concat(iso_id, "_fixed_inventory_enclosure_step")
+    assert jreq_str(doc, jobj_req(doc, aid, "comparison_kind")) == "single_control_occupancy_model_reos"
+    assert jreq_str(doc, jobj_req(doc, aid, "control_name")) == "outer_enclosure_L"
+    assert jreq_int(doc, jobj_req(doc, aid, "fixed_outer_seats_s")) == ra.outer_seats_s
+    assert jreq_str(doc, jobj_req(doc, aid, "fixed_species_tuple")) == exp_tup
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "control_1"), ra.l_1) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "control_2"), ra.l_2) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "density_1"), ra.rho_1) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "density_2"), ra.rho_2) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "reos_lambda_a"), ra.reos_lambda_rho) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "shedding_1"), ra.x_shedding_1) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "shedding_2"), ra.x_shedding_2) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, aid, "shedding_reos_lambda_a"), ra.reos_lambda_shedding) == 1
+    m2_verify_frg_reos_loop(doc, reos_arr, reos_7, reos_ids, rows_23, idx + 1, n)
+
+dec m2_verify_frg_alpha_loop(doc: JsonDoc, ach_arr: [num], chains_5: [M2AlphaStoichEval], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_verify_frg_alpha_step(doc, ach_arr, chains_5, rows_23, idx, n),
+    )
+
+dec m2_verify_frg_alpha_step(doc: JsonDoc, ach_arr: [num], chains_5: [M2AlphaStoichEval], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+    let cid = ach_arr[idx]
+    let ch = chains_5[idx]
+    let pr_row = m2_find_heavy_row_by_id_loop(rows_23, ch.spec.parent_id, 0, 23)
+    let da_row = m2_find_heavy_row_by_id_loop(rows_23, ch.spec.daughter_id, 0, 23)
+    assert jreq_str(doc, jobj_req(doc, cid, "chain_id")) == ch.spec.chain_id
+    assert jreq_int(doc, jobj_req(doc, cid, "all_three_channel_inventories_balanced")) == 1
+    assert jreq_int(doc, jobj_req(doc, cid, "dynamical_decay_trace_witnessed")) == 0
+    assert jreq_str(doc, jobj_req(doc, cid, "half_life_ensemble_map_status")) == "UNBOUND_SINGLE_ATOM_SURPLUS_DOES_NOT_FIX_DECAY_RATE"
+    assert m2_assert_int_arr(doc, jobj_req(doc, cid, "nuclear_balance_residual"), [ch.nuc_res_33, ch.nuc_res_34]) == 1
+    assert m2_assert_int_arr(doc, jobj_req(doc, cid, "atomic_species_balance_residual"), [ch.atom_res_33, ch.atom_res_34, ch.atom_res_12]) == 1
+    let p_obj = jobj_req(doc, cid, "parent_atom")
+    assert jreq_str(doc, jobj_req(doc, p_obj, "id")) == ch.spec.parent_id
+    assert jreq_str(doc, jobj_req(doc, p_obj, "coord0_seat_decl")) == m2_heavy_coord0_decl(pr_row)
+    assert jreq_int(doc, jobj_req(doc, p_obj, "X_shedding")) == ch.parent_x_shed
+    assert jreq_int(doc, jobj_req(doc, p_obj, "expose_top_triggered")) == ch.parent_expose
+    assert m2_assert_int_arr(doc, jobj_req(doc, p_obj, "species_tuple"), [ch.spec.pz, ch.spec.pa - ch.spec.pz, ch.spec.pz]) == 1
+    let d_obj = jobj_req(doc, cid, "daughter_neutral_atom")
+    assert jreq_str(doc, jobj_req(doc, d_obj, "id")) == ch.spec.daughter_id
+    assert jreq_str(doc, jobj_req(doc, d_obj, "coord0_seat_decl")) == m2_heavy_coord0_decl(da_row)
+    assert jreq_int(doc, jobj_req(doc, d_obj, "X_shedding")) == ch.daughter_x_shed
+    assert m2_assert_int_arr(doc, jobj_req(doc, d_obj, "species_tuple"), [ch.spec.dz, ch.spec.da - ch.spec.dz, ch.spec.dz]) == 1
+    let a_obj = jobj_req(doc, cid, "emitted_alpha_core_channel")
+    assert jreq_str(doc, jobj_req(doc, a_obj, "id")) == "He4_bare_core"
+    assert m2_assert_int_arr(doc, jobj_req(doc, a_obj, "species_tuple"), [2, 2, 0]) == 1
+    let b_obj = jobj_req(doc, cid, "boundary_shed_dimon_carriers")
+    assert jreq_str(doc, jobj_req(doc, b_obj, "id")) == "shed_valence_12_duad_pair"
+    assert jreq_int(doc, jobj_req(doc, b_obj, "paired_net_chiral_current")) == 0
+    assert m2_assert_int_arr(doc, jobj_req(doc, b_obj, "species_tuple"), [0, 0, 2]) == 1
+    m2_verify_frg_alpha_loop(doc, ach_arr, chains_5, rows_23, idx + 1, n)
+
+dec m2_verify_coupled_nz_divs_loop(doc: JsonDoc, j_divs: [num], exp_divs: [M2CoupledDivEntry], idx: num, n: num, sum_acc: num) -> num:
+    select(
+        idx >= n,
+        sum_acc,
+        m2_verify_coupled_nz_div_step(doc, j_divs, exp_divs, idx, n, sum_acc),
+    )
+
+dec m2_verify_coupled_nz_div_step(doc: JsonDoc, j_divs: [num], exp_divs: [M2CoupledDivEntry], idx: num, n: num, sum_acc: num) -> num:
+    let did = j_divs[idx]
+    let ed = exp_divs[idx]
+    let dv = jreq_int(doc, jobj_req(doc, did, "divergence"))
+    assert jreq_int(doc, jobj_req(doc, did, "constituent_index")) == ed.idx
+    assert dv == ed.div_val
+    m2_verify_coupled_nz_divs_loop(doc, j_divs, exp_divs, idx + 1, n, sum_acc + dv)
+
+dec m2_verify_coupled_cases_loop(doc: JsonDoc, cp_cases: [num], exp_labels: [[num]], preps: [M2CoupledPrepOut], exp_traj_shas: [[num]], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_verify_coupled_case_step(doc, cp_cases, exp_labels, preps, exp_traj_shas, idx, n),
+    )
+
+dec m2_verify_coupled_case_step(doc: JsonDoc, cp_cases: [num], exp_labels: [[num]], preps: [M2CoupledPrepOut], exp_traj_shas: [[num]], idx: num, n: num) -> num:
+    let cid = cp_cases[idx]
+    let prep = preps[idx]
+    assert jreq_str(doc, jobj_req(doc, cid, "label")) == exp_labels[idx]
+    let cfg_obj = jobj_req(doc, cid, "config")
+    assert jreq_int(doc, jobj_req(doc, cfg_obj, "z")) == prep.z_num
+    assert jreq_int(doc, jobj_req(doc, cfg_obj, "a")) == prep.a_mass
+    assert jreq_int(doc, jobj_req(doc, cfg_obj, "electron_count")) == prep.e_cnt
+    assert jreq_int(doc, jobj_req(doc, cfg_obj, "rounds")) == prep.rounds
+    assert jreq_bool(doc, jobj_req(doc, cfg_obj, "feedback")) == prep.feedback
+    assert jreq_int(doc, jobj_req(doc, cfg_obj, "seed")) == 20261111
+    assert jreq_int(doc, jobj_req(doc, cid, "constituent_count")) == (prep.a_mass + prep.e_cnt)
+    assert jreq_int(doc, jobj_req(doc, cid, "inner_reclosures")) == prep.inner_reclosures
+    assert jreq_int(doc, jobj_req(doc, cid, "contact_records")) == prep.contact_count
+    assert jreq_int(doc, jobj_req(doc, cid, "outward_occurrences_B")) == prep.branch_b
+    assert jreq_int(doc, jobj_req(doc, cid, "structural_RD")) == prep.structural_rd
+    assert jreq_int(doc, jobj_req(doc, cid, "outer_commit")) == prep.outer_commit
+    assert jreq_int(doc, jobj_req(doc, cid, "signed_current_J")) == prep.signed_j
+    assert jreq_int(doc, jobj_req(doc, cid, "accumulated_burden_C")) == prep.burden_c
+    assert jreq_int(doc, jobj_req(doc, cid, "node_divergence_sum")) == 0
+    let j_nz = jreq_arr(doc, jobj_req(doc, cid, "nonzero_channel_divergences"))
+    assert len(j_nz) == len(prep.nz_divs)
+    assert m2_verify_coupled_nz_divs_loop(doc, j_nz, prep.nz_divs, 0, len(prep.nz_divs), 0) == 0
+    assert jreq_int(doc, jobj_req(doc, cid, "reference_return_count")) == prep.ref_return_count
+    assert m2_assert_int_arr(doc, jobj_req(doc, cid, "reference_window"), [prep.ref_lo, prep.ref_hi]) == 1
+    let cad_s = jreq_str(doc, jobj_req(doc, cid, "cadence_ratio"))
+    assert cad_s == m2_fmt_rat_slash(prep.cadence_q) and parse_printed_rational(cad_s, 1) == prep.cadence_q
+    let prob_s = jreq_str(doc, jobj_req(doc, cid, "conditional_path_probability"))
+    assert prob_s == m2_fmt_rat_slash(prep.path_prob) and parse_printed_rational(prob_s, 1) == prep.path_prob
+    let traj_sha = jreq_str(doc, jobj_req(doc, cid, "trajectory_sha256"))
+    assert m2_is_hex64(traj_sha) == 1 and traj_sha == exp_traj_shas[idx]
+    assert doc.nodes[jobj_req(doc, cid, "physical_frequency_hz")].kind == JK_NULL
+    assert doc.nodes[jobj_req(doc, cid, "physical_half_life_seconds")].kind == JK_NULL
+    m2_verify_coupled_cases_loop(doc, cp_cases, exp_labels, preps, exp_traj_shas, idx + 1, n)
+
+struct M2ExpQextObsSpec:
+    obs_id: [num]
+    iso_comp: [num]
+    app_obs: [num]
+    x_disp: [num]
+    u_x: [num]
+    unit: [num]
+    src_loc: [num]
+    native_cand: [num]
+    map_status: [num]
+
+dec m2_verify_qext_obs_loop(doc: JsonDoc, obs_arr: [num], exp_specs: [M2ExpQextObsSpec], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+    select(
+        idx >= n,
+        1,
+        m2_verify_qext_obs_step(doc, obs_arr, exp_specs, rows_23, idx, n),
     )
 
 dec m2_has_heavy_za_loop(rows_23: [M2Heavy23RowEval], z_t: num, a_t: num, idx: num, n: num) -> num:
@@ -951,25 +1277,34 @@ dec m2_has_heavy_za_loop(rows_23: [M2Heavy23RowEval], z_t: num, a_t: num, idx: n
         ),
     )
 
-dec m2_verify_qext_obs_step(doc: JsonDoc, obs_arr: [num], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
+dec m2_verify_qext_obs_step(doc: JsonDoc, obs_arr: [num], exp_specs: [M2ExpQextObsSpec], rows_23: [M2Heavy23RowEval], idx: num, n: num) -> num:
     let oid = obs_arr[idx]
+    let sp = exp_specs[idx]
     let res_node = doc.nodes[jobj_req(doc, oid, "signed_residual")]
     let has_num_res = select(res_node.kind == JK_NULL, 0, 1)
     let _rg = m2_assert_qext_residual_gate(0, has_num_res)
+    assert jreq_str(doc, jobj_req(doc, oid, "observation_id")) == sp.obs_id
+    assert jreq_str(doc, jobj_req(doc, oid, "isotope_comparison")) == sp.iso_comp
+    assert jreq_str(doc, jobj_req(doc, oid, "apparatus_observable")) == sp.app_obs
+    assert jreq_str(doc, jobj_req(doc, oid, "native_d0_candidate")) == sp.native_cand
+    assert jreq_str(doc, jobj_req(doc, oid, "observation_map_status")) == sp.map_status
     assert jreq_str(doc, jobj_req(doc, oid, "boundary_scope")) == "B_ext=Q_ext"
     assert jreq_str(doc, jobj_req(doc, oid, "comparison_status")) == "MEASUREMENT_AVAILABLE_RESIDUAL_UNCOMPUTED"
     let p6 = jobj_req(doc, oid, "precision_6tuple")
     let x_disp = jreq_str(doc, jobj_req(doc, p6, "x_disp"))
     let u_x = jreq_str(doc, jobj_req(doc, p6, "u_x"))
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "measured_value_exact")) == parse_printed_rational(x_disp, 0)
-    assert jreq_rat_pair(doc, jobj_req(doc, oid, "uncertainty_exact")) == parse_printed_rational(u_x, 0)
+    let unit_s = jreq_str(doc, jobj_req(doc, p6, "unit"))
+    let src_s = jreq_str(doc, jobj_req(doc, p6, "src"))
+    assert x_disp == sp.x_disp and u_x == sp.u_x and unit_s == sp.unit and src_s == sp.src_loc
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "measured_value_exact"), parse_printed_rational(x_disp, 0)) == 1
+    assert m2_assert_canon_rat_pair(doc, jobj_req(doc, oid, "uncertainty_exact"), parse_printed_rational(u_x, 0)) == 1
     let eps = jreq_arr(doc, jobj_req(doc, oid, "verified_za_endpoints"))
     assert len(eps) == 2
     let ep0 = jreq_arr(doc, eps[0])
     let ep1 = jreq_arr(doc, eps[1])
     assert m2_has_heavy_za_loop(rows_23, jreq_int(doc, ep0[0]), jreq_int(doc, ep0[1]), 0, 23) == 1
     assert m2_has_heavy_za_loop(rows_23, jreq_int(doc, ep1[0]), jreq_int(doc, ep1[1]), 0, 23) == 1
-    m2_verify_qext_obs_loop(doc, obs_arr, rows_23, idx + 1, n)
+    m2_verify_qext_obs_loop(doc, obs_arr, exp_specs, rows_23, idx + 1, n)
 
 dec m2_verify_nubase_crosschecks_loop(doc: JsonDoc, nc_arr: [num], rows_23: [M2Heavy23RowEval], nub_lines: [[num]], idx: num, n: num) -> num:
     select(
@@ -1059,6 +1394,12 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     let j_isos = jreq_arr(frg_doc, jobj_req(frg_doc, frg_doc.root, "isotopes"))
     assert len(j_isos) == 23
     let _fi = m2_verify_frg_json_isos_loop(frg_doc, j_isos, sec8.rows_23, 0, 23)
+    let j_reos = jreq_arr(frg_doc, jobj_req(frg_doc, frg_doc.root, "single_control_reos_audits"))
+    assert len(j_reos) == 7
+    let _fr = m2_verify_frg_reos_loop(frg_doc, j_reos, sec8.reos_7, sec8.reos_ids, sec8.rows_23, 0, 7)
+    let j_ach = jreq_arr(frg_doc, jobj_req(frg_doc, frg_doc.root, "alpha_stoichiometry_audits"))
+    assert len(j_ach) == 5
+    let _fa = m2_verify_frg_alpha_loop(frg_doc, j_ach, sec8.alpha_chains_5, sec8.rows_23, 0, 5)
     let empty_pa: [[num]] = []
     let pass_ascii = m2_passivity_ascii_iso_loop(sec8.rows_23, 0, 23, empty_pa)
     let pass_sha = sha256_hex(pass_ascii)
@@ -1077,11 +1418,28 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert jreq_str(cp_doc, jobj_req(cp_doc, cp_doc.root, "replay_verifier")) == "manual2/dec/calculus.dec:m2_verify_coupled_pilots_and_countermodel"
     let cp_cases = jreq_arr(cp_doc, jobj_req(cp_doc, cp_doc.root, "cases"))
     assert len(cp_cases) == 5
-    assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[0], "conditional_path_probability")), 1) == coupled.xe132_bare.path_prob
-    assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[1], "conditional_path_probability")), 1) == coupled.xe132_neut.path_prob
-    assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[2], "conditional_path_probability")), 1) == coupled.pb206_neut.path_prob
-    assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[3], "conditional_path_probability")), 1) == coupled.po210_bare.path_prob
-    assert parse_printed_rational(jreq_str(cp_doc, jobj_req(cp_doc, cp_cases[4], "conditional_path_probability")), 1) == coupled.po210_neut.path_prob
+    let exp_cp_labels = ["Xe132-bare", "Xe132-neutral", "Pb206-neutral", "Po210-bare", "Po210-neutral"]
+    let exp_cp_preps = [coupled.xe132_bare, coupled.xe132_neut, coupled.pb206_neut, coupled.po210_bare, coupled.po210_neut]
+    let exp_cp_traj_shas = [
+        "acd7accf2aa44912af4b4f4793db84def6d499910d4b37f9b75d2a2f3da5bfb5",
+        "c281b9bdbc2f0199a880052a155da304e493e815878554274d2698e84e00f631",
+        "451147943e6527e3c1c1579164b8cac7addb81669762d89e4d39d68c09a90203",
+        "345f79cdcd394d304c8c5eeff20ca7594b90e27c9a2f72e1781547bc91278a95",
+        "f39c80e4d60449f48a14766b1036f52de5e37c0c8863c510aa761348e3968107",
+    ]
+    let _cc = m2_verify_coupled_cases_loop(cp_doc, cp_cases, exp_cp_labels, exp_cp_preps, exp_cp_traj_shas, 0, 5)
+    let j_ctrs = jobj_req(cp_doc, cp_doc.root, "contrasts")
+    let j_col = jobj_req(cp_doc, j_ctrs, "po210_vs_pb206_scalar_collision_obstruction")
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "common_signed_current_J")) == coupled.po210_neut.signed_j
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "common_accumulated_burden_C")) == coupled.po210_neut.burden_c
+    assert coupled.po210_neut.signed_j == coupled.pb206_neut.signed_j and coupled.po210_neut.burden_c == coupled.pb206_neut.burden_c
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "pb206_B")) == coupled.pb206_neut.branch_b
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "po210_B")) == coupled.po210_neut.branch_b
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "pb206_outer_commit")) == coupled.pb206_neut.outer_commit
+    assert jreq_int(cp_doc, jobj_req(cp_doc, j_col, "po210_outer_commit")) == coupled.po210_neut.outer_commit
+    assert jreq_str(cp_doc, jobj_req(cp_doc, j_col, "pb206_trajectory_sha256")) == exp_cp_traj_shas[2]
+    assert jreq_str(cp_doc, jobj_req(cp_doc, j_col, "po210_trajectory_sha256")) == exp_cp_traj_shas[4]
+    assert exp_cp_traj_shas[2] != exp_cp_traj_shas[4]
     let xe2_ctrl = jobj_req(cp_doc, cp_doc.root, "xe132_two_round_causal_controls")
     assert jreq_int(cp_doc, jobj_req(cp_doc, xe2_ctrl, "baseline_outer_commit")) == coupled.xe132_2r_on.outer_commit
     assert jreq_int(cp_doc, jobj_req(cp_doc, xe2_ctrl, "feedback_off_outer_commit")) == coupled.xe132_2r_off.outer_commit
@@ -1093,15 +1451,40 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "frozen_frg_shells_sha256")) == frg_sha
     assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "frozen_coupled_heavy_sha256")) == cp_sha
     assert jreq_str(qo_doc, jobj_req(qo_doc, qo_doc.root, "nubase2020_sha256")) == auth.nubase_sha
+    let yb171_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Yb_171", 0, 23)
+    let yb174_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Yb_174", 0, 23)
+    let yb176_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Yb_176", 0, 23)
+    let pb206_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Pb_206", 0, 23)
+    let pb207_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Pb_207", 0, 23)
+    let po210_r = m2_find_heavy_row_by_id_loop(sec8.rows_23, "Po_210", 0, 23)
+    let yb171_hyp_s = m2_fmt_rat_slash(yb171_r.frg.unpaired_34_contrast)
+    let yb_ee_par_s = m2_fmt_rat_slash(yb176_r.frg.unpaired_34_contrast - yb174_r.frg.unpaired_34_contrast)
+    let yb_ee_b_s = m2_fmt_rat_slash(sec8.yb176_yb174_shift)
+    let pb207_hyp_s = m2_fmt_rat_slash(pb207_r.frg.unpaired_34_contrast)
+    let po210_cand_s = join_text([
+        "X_shedding=", num_to_text(po210_r.frg.x_shedding),
+        ";atom_stoich=(", num_to_text(pb206_r.spec.n_33), ",", num_to_text(pb206_r.spec.n_34), ",", num_to_text(pb206_r.spec.n_12), ")+(2,2,0)+(0,0,2)",
+    ])
+    let exp_obs_specs = [
+        M2ExpQextObsSpec("yb_398nm_171_centroid_vs_174", "Yb-171 vs Yb-174", "398.8 nm (6s2 1S0 -> 6s6p 1P1) centroid", "+939.78", "0.54", "MHz", "Banerjee_et_al_2003_EPL63_340", concat("unpaired_34_contrast=", yb171_hyp_s), "UNBOUND_M1_OPTICAL_ISOTOPE_CENTROID_MAP"),
+        M2ExpQextObsSpec("yb_398nm_171_F3_2_vs_174", "Yb-171(F'=3/2) vs Yb-174", "398.8 nm inverted HFS lower component", "+833.24", "0.75", "MHz", "Banerjee_et_al_2003_EPL63_340", join_text(["unpaired_34_contrast=", yb171_hyp_s, " (unsplit)"]), "UNBOUND_M1_HYPERFINE_DOUBLET_SPLITTING_MAP"),
+        M2ExpQextObsSpec("yb_398nm_171_F1_2_vs_174", "Yb-171(F'=1/2) vs Yb-174", "398.8 nm inverted HFS upper component", "+1152.86", "0.60", "MHz", "Banerjee_et_al_2003_EPL63_340", join_text(["unpaired_34_contrast=", yb171_hyp_s, " (unsplit)"]), "UNBOUND_M1_HYPERFINE_DOUBLET_SPLITTING_MAP"),
+        M2ExpQextObsSpec("yb_398nm_176_even_even_vs_174", "Yb-176 vs Yb-174", "398.8 nm even-even centroid shift", "-509.98", "0.75", "MHz", "Banerjee_et_al_2003_EPL63_340", join_text(["parity_contrast=", yb_ee_par_s, ";delta_B_plus_core=", yb_ee_b_s]), "UNBOUND_M1_CORE_DRESSED_EVEN_EVEN_SHIFT_MAP"),
+        M2ExpQextObsSpec("pb_283nm_207_centroid_vs_208", "Pb-207 vs Pb-208", "283.3 nm (6p2 3P0 -> 6p7s 3P1) centroid", "-46.6", "0.6", "10^-3 cm^-1", "Moscatelli_et_al_1982_JOSA72_918", concat("unpaired_34_contrast=", pb207_hyp_s), "UNBOUND_M1_OPTICAL_ISOTOPE_CENTROID_MAP"),
+        M2ExpQextObsSpec("pb_283nm_207_low_comp_vs_208", "Pb-207(low) vs Pb-208", "283.3 nm hyperfine lower component (shared HFS scale)", "-340.2", "0.7", "10^-3 cm^-1", "Moscatelli_et_al_1982_JOSA72_918", join_text(["unpaired_34_contrast=", pb207_hyp_s, " (unsplit)"]), "UNBOUND_M1_HYPERFINE_SHARED_SCALE_MAP"),
+        M2ExpQextObsSpec("pb_283nm_207_high_comp_vs_208", "Pb-207(high) vs Pb-208", "283.3 nm hyperfine upper component (shared HFS scale)", "+100.1", "0.7", "10^-3 cm^-1", "Moscatelli_et_al_1982_JOSA72_918", join_text(["unpaired_34_contrast=", pb207_hyp_s, " (unsplit)"]), "UNBOUND_M1_HYPERFINE_SHARED_SCALE_MAP"),
+        M2ExpQextObsSpec("po210_alpha_decay_daughter_and_t12", "Po-210 -> Pb-206 + alpha", "alpha-decay daughter & parent half-life", "138.3763", "0.0025", "d", "Kondev_2025_NDS201_346_ENSDF", po210_cand_s, "STOICHIOMETRY_BALANCED_DECAY_TRACE_AND_SURVIVAL_MAP_UNBOUND"),
+    ]
     let obs_arr = jreq_arr(qo_doc, jobj_req(qo_doc, qo_doc.root, "qext_heavy_isotope_observations"))
     assert len(obs_arr) == 8
-    let _qo = m2_verify_qext_obs_loop(qo_doc, obs_arr, sec8.rows_23, 0, 8)
+    let _qo = m2_verify_qext_obs_loop(qo_doc, obs_arr, exp_obs_specs, sec8.rows_23, 0, 8)
     let yb_cent = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[0], "measured_value_exact"))
     let yb_f32 = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[1], "measured_value_exact"))
     let yb_f12 = jreq_rat_pair(qo_doc, jobj_req(qo_doc, obs_arr[2], "measured_value_exact"))
     let yb_weighted = ((2 * yb_f32) + yb_f12) / 3
     assert yb_f32 == (83324 / 100) and yb_f12 == (115286 / 100)
-    assert yb_weighted == (93978 / 100) and yb_weighted == yb_cent and yb_weighted == jreq_rat_pair(qo_doc, jobj_req(qo_doc, qo_doc.root, "yb171_weighted_centroid_check_MHz"))
+    assert yb_weighted == (93978 / 100) and yb_weighted == yb_cent
+    assert m2_assert_canon_rat_pair(qo_doc, jobj_req(qo_doc, qo_doc.root, "yb171_weighted_centroid_check_MHz"), yb_weighted) == 1
     let nc_arr = jreq_arr(qo_doc, jobj_req(qo_doc, qo_doc.root, "nubase2020_ground_crosschecks"))
     assert len(nc_arr) == 22
     let _nc = m2_verify_nubase_crosschecks_loop(qo_doc, nc_arr, sec8.rows_23, auth.nubase_lines, 0, 22)

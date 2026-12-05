@@ -32,7 +32,7 @@
     "typst/appendices/H_combinatorics_rd_tests.typ": "e2038574c92000317182854b22e1bb147a77b564dfa2cea1e5856eeb34314236",
     "typst/appendices/I_path_complexity_prototype_quarantine.typ": "2e162a8b2d61795dc5402956c593fdaa25eca5f92c335c5ceedaca8dc4f86dfc",
     "typst/appendices/J_ao_field_fractal_properties.typ": "55912a2180b18144fa8eb3b580153d3fb42df122e0d66ce59da44de4d050c412",
-    "typst/figure_inventory.json": "473f00bd906f782cc618fedfc7c8545034f8bbc533d65b9d4509e4da5c2d6942",
+    "typst/figure_inventory.json": "73eefe4142135a1fdf185ffd3e317ceeb3a271d52d04a48f55cc26a1c589880f",
     "typst/lib/aod_plots.typ": "bf0aff2c8a71f5c7d707e4c007b41d2ab308c3193ebcad87533e142fc8504d33",
     "typst/lib/aod_schema.typ": "8c104f8b0b031a1a032c7db2b117e3181caf2e2dffd11176671c4c9dc1812e1b",
     "typst/lib/figures/main/all_scale_packet_kick_reflection.typ": "399646d99473136228cfd6f16cfe19f7129ba3998fb6de5d9392bbffeb7e09e5",
@@ -50,7 +50,7 @@
     "typst/lib/figures/main/sadar_boundary_relative_balance.typ": "892cb70c4d2ac9915cbf3ad43631284a655601f98b45db3653f7784b1437c8ee",
     "typst/lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ": "a01f2381ef672c072aa9e970694e06e4d9b62f6d03418ceb7bd5341056121780",
     "typst/lib/figures/main/support_enclosure_retention.typ": "389fa90e2377edf9262bc1442f701fd72e4147a8d6c1c38a1589b81bae9ee2b5",
-    "typst/lib/main_registry.json": "4e0f5e95f066a9c43f2e85016cf2721f3c003470e9d4b6a53e353a0f466864a4",
+    "typst/lib/main_registry.json": "e064143e109db1cfaf4478580c36b3b1da43dc6a6a4f8882fa80f00d3b1e8e75",
     "typst/main.typ": "fc8d4cb59c86b59f0a6ee6fe1b0ea968edcf00f2e84d05e2cfcfb25abf57db70",
     "typst/preamble.typ": "7a9c255c2411bc4bd3487be0196f10ac453eefa240f6c16095d426f210b4f112",
     "typst/sections/00_title.typ": "bc84ca2a2ec90cf6419661cccee913e9ffdf1cb04499348486f14cf811693b5a",
@@ -64,10 +64,10 @@
     "typst/sections/08_awareness_learning_mindfulness.typ": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac"
   },
   "schema": "aod.manual2.foundation-binding.v3",
-  "upstream_aod_commit": "94e279012123eb1fd2f4cb6f239f863988cd1109",
+  "upstream_aod_commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
   "upstream_aod_dec_repository": "https://github.com/rpoyau/aod-dec",
-  "upstream_aod_main_sources_sha256": "42e3b6eefd85c90e3c64318daf555574727282f74504d46db56ad364a7155f9b",
+  "upstream_aod_main_sources_sha256": "f0a7405ca8336ec7ea2a8043435accc99d7d4902c07b41c834469768a9647db1",
   "upstream_aod_repository": "https://github.com/rpoyau/aod",
   "upstream_dec_file_count": 22,
   "upstream_dec_files": {
@@ -91,7 +91,7 @@
     "dec/tools/dec_docgen.dec": "df9a07519a5d74c52fc697e7e7efda390c94cd942190a33038702db827403271",
     "dec/tools/dec_fmt.dec": "652aa2936689813578854d9b550e2e903cfb309ac4776079802a9065c2ca8ff8",
     "dec/tools/dec_manual_data.dec": "17bc8a15e7e27399dc8c540dc9298e82636686f8193721570f9089d01207b1a0",
-    "dec/tools/dec_manual_verify.dec": "a124cf506d1d48c1a823a7ce80eb9bbb0a70aab3ead069fdf235f751234d9b40",
+    "dec/tools/dec_manual_verify.dec": "02619c977c353de4e4b82740e6bcc78e509e04c1674da0bc2109827218942c59",
     "dec/tools/dec_net_daemon.dec": "14f2b9ce2ec6538cf39cf8c62d7b9e82939ea66e444b7a55681b8dddbe6c320a"
   }
 }
