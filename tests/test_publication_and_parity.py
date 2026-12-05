@@ -107,7 +107,7 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb")
+        self.assertEqual(data["upstream_aod_commit"], "d954ca7b0682d800bf4c7ec799028bd5dbfab7ef")
         self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
         self.assertGreaterEqual(data["upstream_dec_file_count"], 18)
@@ -121,7 +121,7 @@ class TestPublicationAndParity(unittest.TestCase):
         engine_bin = _ensure_built_dec_target(dec_bin, ROOT, aod_root, ROOT / "manual2" / "dec" / "cli.dec", "manual2-engine")
 
         dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
-        self.assertEqual(len(dec_files), 15)
+        self.assertEqual(len(dec_files), 17)
 
         fmt_proc = subprocess.run(
             [str(dec_fmt), "check", *[str(p) for p in dec_files]],

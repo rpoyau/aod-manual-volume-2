@@ -1,10 +1,10 @@
 {
   "artifact_sha256": {
-    "coupled_heavy.json": "79262fbfdaa0e10a07bd761a9c32443297345504a39a6e03a1038c181282cfc9",
+    "coupled_heavy.json": "87417d97184b6d9e19c1f3c1d12a8352453bc78a8376768ec17cfad56beb5e60",
     "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
     "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
-    "protocol.json": "3edee60556314ecf43cc7dc4bba486a0cfa6e5aa29b64a68bfd6217c6b031b9a",
-    "qext_observations.json": "7e9a74bb4ac9da7f87fffcebdfd59abf9bea32c81d48d50d863f735027da0b3b"
+    "protocol.json": "6153b889d262ab3ca7649521a7109090543586d1db6da4f9565a2a653c2f9829",
+    "qext_observations.json": "0d0ee664ea3d3be01265b54bf1e113cd266f7cc4caba74efbb10335171bab8cf"
   },
   "counts": {
     "alpha_stoichiometry_chains": 5,

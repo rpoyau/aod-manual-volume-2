@@ -23,7 +23,7 @@
     "figures_jpg/support_enclosure_retention.png": "d868abf47b42dbbe056cb92bb0163aa41e1901bdc25c18c50f8c8f180d7a97aa",
     "refs.bib": "39b6167100ce5c31c544ec65fdb6901f6abe44628fb44ad12eb448c396d7d8e9",
     "typst/appendices/A_fractal_address_bip_biz.typ": "28d9883a1898364ce3284983e3c395ec60eb665a2f479a1299c9688e3a72b33d",
-    "typst/appendices/B_curling_curls.typ": "8d9fe5e532480df27fab6a7521d9a48d1fe3f2d92199684c75438bc7282c3980",
+    "typst/appendices/B_curling_curls.typ": "cdb0c5a5e3b9270789bf5ab614166420a4195ee25b2c3ab03b94a61c5e7a4c8d",
     "typst/appendices/C_stochastic_crowning.typ": "fac320a60e8637a1957bf5f71a632b0e03ca91a455f60f5987b25d47aa308bd2",
     "typst/appendices/D_cycle_shedding_demonstration.typ": "338f44d0e93d5f0ece9337603904bd5fc5dacbf5892a99007c19193807ad35fd",
     "typst/appendices/E_glossary.typ": "1447959e3d008cab98296b56e661738c354bf30485f5120c01ed5f587ed55034",
@@ -50,7 +50,7 @@
     "typst/lib/figures/main/sadar_boundary_relative_balance.typ": "892cb70c4d2ac9915cbf3ad43631284a655601f98b45db3653f7784b1437c8ee",
     "typst/lib/figures/main/scale_invariant_concentric_shells_r0_to_r3.typ": "a01f2381ef672c072aa9e970694e06e4d9b62f6d03418ceb7bd5341056121780",
     "typst/lib/figures/main/support_enclosure_retention.typ": "389fa90e2377edf9262bc1442f701fd72e4147a8d6c1c38a1589b81bae9ee2b5",
-    "typst/lib/main_registry.json": "e064143e109db1cfaf4478580c36b3b1da43dc6a6a4f8882fa80f00d3b1e8e75",
+    "typst/lib/main_registry.json": "380b34f419fe31003656eb62cb3e1b6b86b99a892d99b8684030c3d40197f8bc",
     "typst/main.typ": "fc8d4cb59c86b59f0a6ee6fe1b0ea968edcf00f2e84d05e2cfcfb25abf57db70",
     "typst/preamble.typ": "7a9c255c2411bc4bd3487be0196f10ac453eefa240f6c16095d426f210b4f112",
     "typst/sections/00_title.typ": "bc84ca2a2ec90cf6419661cccee913e9ffdf1cb04499348486f14cf811693b5a",
@@ -64,10 +64,10 @@
     "typst/sections/08_awareness_learning_mindfulness.typ": "0332a36c4f192a95a882cb8f1b7a043761378bc3680a41f05736c51bc0837fac"
   },
   "schema": "aod.manual2.foundation-binding.v3",
-  "upstream_aod_commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
+  "upstream_aod_commit": "d954ca7b0682d800bf4c7ec799028bd5dbfab7ef",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
   "upstream_aod_dec_repository": "https://github.com/rpoyau/aod-dec",
-  "upstream_aod_main_sources_sha256": "f0a7405ca8336ec7ea2a8043435accc99d7d4902c07b41c834469768a9647db1",
+  "upstream_aod_main_sources_sha256": "14898aa4cbab6a9f0352e41487b2628980c224d0d4057e5a1ddcc97ce07b45c4",
   "upstream_aod_repository": "https://github.com/rpoyau/aod",
   "upstream_dec_file_count": 22,
   "upstream_dec_files": {
@@ -76,7 +76,7 @@
     "dec/bootstrap.sh": "8cf1888c6cf58e10ea040e928a29fc21c38020d1662f5a3bc2c8fd0c0c04a280",
     "dec/src/dec.dec": "0d5b02dd0789e1f054f3025d0a04cf379794958f83908e404432f41e5ed59ba0",
     "dec/stdlib/chamber.dec": "0699c6c5ef4998c8130f59072696fd9d8de5f060e1a7f6a42435f6664715ac29",
-    "dec/stdlib/cluster_sadar.dec": "93a5c34fcbd492c55348f03a38b87037dd3c5fb1e2c29bd077cffeb0b12e2018",
+    "dec/stdlib/cluster_sadar.dec": "f90c6db475f9362bb974f74a67484edd076bff7ead4e8cfa43161e82262ba05f",
     "dec/stdlib/csv.dec": "a49c3a1ad8f9da4fab5aaeb33668def4df16c18cb7d246158f9dec99e096edd3",
     "dec/stdlib/cyclotomic.dec": "a275b4c40acf7eead02bd71dc0f1d923d6bada87ce6666148b25b31da1141068",
     "dec/stdlib/json.dec": "535412016d42f7f1a35387283d7c508b059d66b9c8d44a67ec82f4034e5f5875",
@@ -91,7 +91,7 @@
     "dec/tools/dec_docgen.dec": "df9a07519a5d74c52fc697e7e7efda390c94cd942190a33038702db827403271",
     "dec/tools/dec_fmt.dec": "652aa2936689813578854d9b550e2e903cfb309ac4776079802a9065c2ca8ff8",
     "dec/tools/dec_manual_data.dec": "17bc8a15e7e27399dc8c540dc9298e82636686f8193721570f9089d01207b1a0",
-    "dec/tools/dec_manual_verify.dec": "02619c977c353de4e4b82740e6bcc78e509e04c1674da0bc2109827218942c59",
+    "dec/tools/dec_manual_verify.dec": "c982329be7a1d10fcb762029d9283dce4a59943f29102c0155b9215e156798ca",
     "dec/tools/dec_net_daemon.dec": "14f2b9ce2ec6538cf39cf8c62d7b9e82939ea66e444b7a55681b8dddbe6c320a"
   }
 }

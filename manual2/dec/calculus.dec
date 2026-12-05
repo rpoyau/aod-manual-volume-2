@@ -4,15 +4,21 @@
 use dec::stdlib::cluster_sadar:
     PI_12, RD_12, PI_33, RD_33, PI_34, RD_34,
     HeavyMetalRegime, HeavyMetalFrgRecord, SingleControlReosAudit, Po210BoundaryDecayAudit,
-    coord0_gamma_m, eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
+    Coord0ShorthandSpec, ContactFusionRungAudit,
+    coord0_gamma_m, coord0_default_l, shorthand_is_elidable, eval_coord0_shorthand_spec,
+    format_coord0_full_shorthand, format_coord0_compact_shorthand,
+    parse_coord0_shorthand, verify_coord0_shorthand_roundtrip,
+    compressed_branch_support, eval_contact_fusion_rung,
+    eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
     eval_heavy_metal_frg_awareness, eval_single_control_reos, eval_po210_boundary_decay_balance
 use dec::stdlib::q4:
     q4_flip_axis, q4_hamming
 use local::roster_1_118:
     M2PrimitiveSpec, M2ShellTierSpec, M2PeriodBoundSpec, M2ElementSpec,
-    M2CompanionSpec, M2ReactionTerm, M2ReactionSpec, M2HeavyIsoSpec, M2AlphaChainSpec,
+    M2CompanionSpec, M2ReactionTerm, M2ReactionSpec, M2HeavyIsoSpec, M2AlphaChainSpec, M2ContactFusionSpec,
     m2_primitive_specs, m2_shell_tier_specs, m2_period_bound_specs, m2_coord0_ring_name,
     m2_elements_1_118, m2_companion_specs, m2_reaction_specs, m2_heavy23_specs, m2_heavy_alpha_chains,
+    m2_contact_fusion_specs,
     m2_ori_h1_3r, m2_ori_h2_3r, m2_ori_h3_3r,
     m2_ori_xe132_bare_1r, m2_ori_xe132_neut_1r, m2_ori_pb206_neut_1r,
     m2_ori_po210_bare_1r, m2_ori_po210_neut_1r, m2_ori_xe132_neut_2r
@@ -64,11 +70,16 @@ struct M2Coord0RungEval:
     group_m: num
     enclosure_l: num
     enclosure_name: [num]
+    four_step_c: num
+    four_step_r: num
+    dimon_p_d: num
+    dimon_q_d: num
     ring_capacity: num
     gamma_prev: num
     gamma_m: num
     z_start: num
     z_end_active: num
+    filled_shared_core: [num]
 
 struct M2DualShellAudit:
     tiers: [M2ShellTierEval]
@@ -103,6 +114,8 @@ struct M2NuclideEval:
     n_33: num
     n_34: num
     n_12: num
+    shorthand_compact: [num]
+    shorthand_full: [num]
     excess_34: num
     u_33: num
     u_34: num
@@ -138,6 +151,23 @@ struct M2NuclideEval:
     anchor_role: [num]
     native_coupling_note: [num]
     ext_spectroscopic_tag: [num]
+
+struct M2ContactFusionRowEval:
+    spec: M2ContactFusionSpec
+    audit: ContactFusionRungAudit
+
+struct M2ContactFusionSummary:
+    rows: [M2ContactFusionRowEval]
+    lift_count: num
+    surplus_count: num
+    deficit_count: num
+    total_x_shedding: num
+    f04_s_residual: num
+    f05_s_residual: num
+    f11_dimon_q_d: num
+    f14_rd_fuse: num
+    f14_s_residual: num
+    f15_s_residual: num
 
 struct M2RosterSummary:
     elements: [M2NuclideEval]
@@ -516,7 +546,27 @@ dec m2_eval_coord0_rung_step(m: num, max_m: num, running_z: num, acc: [M2Coord0R
     let gm = coord0_gamma_m(m)
     assert gm == ((m * (m + 1)) - 6) and next_run == gm
     let z_end = m2_min(gm, 118)
-    let row = M2Coord0RungEval(m, l_ring, m2_coord0_ring_name(l_ring), l_ring, gm - l_ring, gm, z_start, z_end)
+    let fc = l_ring // 4
+    let fr = l_ring % 4
+    let dp = M2_C3_FIBRE * m2_min(RD_12, l_ring)
+    let dq = M2_C3_FIBRE * m2_max(0, RD_12 - l_ring)
+    let shared_core = format_coord0_full_shorthand(m, m, 0, l_ring, 0)
+    let _rt = verify_coord0_shorthand_roundtrip(shared_core)
+    let row = M2Coord0RungEval(
+        m,
+        l_ring,
+        m2_coord0_ring_name(l_ring),
+        fc,
+        fr,
+        dp,
+        dq,
+        l_ring,
+        gm - l_ring,
+        gm,
+        z_start,
+        z_end,
+        shared_core,
+    )
     m2_eval_coord0_rungs_loop(m + 1, max_m, next_run, push(acc, row))
 
 dec m2_verify_dual_shell_capacities() -> M2DualShellAudit:
@@ -535,6 +585,9 @@ dec m2_verify_dual_shell_capacities() -> M2DualShellAudit:
     assert rungs[0].gamma_m == 6 and rungs[1].gamma_m == 14 and rungs[2].gamma_m == 24
     assert rungs[3].gamma_m == 36 and rungs[4].gamma_m == 50 and rungs[5].gamma_m == 66
     assert rungs[6].gamma_m == 84 and rungs[7].gamma_m == 104 and rungs[8].gamma_m == 126
+    assert rungs[0].dimon_q_d == 9 and rungs[1].dimon_q_d == 3 and rungs[2].dimon_q_d == 0 and rungs[8].dimon_q_d == 0
+    assert rungs[0].four_step_c == 1 and rungs[0].four_step_r == 2 and rungs[1].four_step_c == 2 and rungs[1].four_step_r == 0
+    assert rungs[0].filled_shared_core == "3;3;0:6" and rungs[2].filled_shared_core == "5;5;0:10" and rungs[8].filled_shared_core == "11;11;0:22"
     let og_s = 118 - coord0_gamma_m(10)
     let unfilled_c22 = coord0_gamma_m(11) - 118
     assert og_s == 14 and unfilled_c22 == 8
@@ -648,6 +701,10 @@ dec m2_eval_nuclide_metrics(z_num: num, symbol: [num], element_name: [num], mass
             select(u_34 == 1, M2_REGIME_FRG_UNPAIRED_34, M2_REGIME_FRG_PAIRED_CLOCK),
         ),
     )
+    let sh_comp = format_coord0_compact_shorthand(n_33, n_34, n_12, seat.outer_l, 0)
+    let sh_full = format_coord0_full_shorthand(n_33, n_34, n_12, seat.outer_l, 0)
+    let rt_sp = verify_coord0_shorthand_roundtrip(sh_comp)
+    assert rt_sp.a == n_33 and rt_sp.b == n_34 and rt_sp.c == n_12 and rt_sp.enclosure_l == seat.outer_l
     M2NuclideEval(
         z_num,
         symbol,
@@ -660,6 +717,8 @@ dec m2_eval_nuclide_metrics(z_num: num, symbol: [num], element_name: [num], mass
         n_33,
         n_34,
         n_12,
+        sh_comp,
+        sh_full,
         n_34 - n_33,
         u_33,
         u_34,
@@ -1736,3 +1795,79 @@ dec m2_assert_qext_residual_gate(lambda_y_bound: num, has_numeric_residual: num)
     assert (lambda_y_bound == 0 or lambda_y_bound == 1) and (has_numeric_residual == 0 or has_numeric_residual == 1)
     assert select(lambda_y_bound == 0, has_numeric_residual == 0, 1)
     1
+
+# ============================================================================
+# Section 9: Single-Center Contact-Fusion Ladder (`F01..F15`) & Exoshedding Lift
+# ============================================================================
+
+struct M2FusionStatAcc:
+    rows: [M2ContactFusionRowEval]
+    lift_cnt: num
+    surplus_cnt: num
+    deficit_cnt: num
+    x_sum: num
+
+dec m2_eval_fusion_rungs_loop(specs: [M2ContactFusionSpec], idx: num, n: num, acc: M2FusionStatAcc) -> M2FusionStatAcc:
+    select(
+        idx >= n,
+        acc,
+        m2_eval_fusion_rung_step(specs, idx, n, acc),
+    )
+
+dec m2_eval_fusion_rung_step(specs: [M2ContactFusionSpec], idx: num, n: num, acc: M2FusionStatAcc) -> M2FusionStatAcc:
+    let sp = specs[idx]
+    let aud = eval_contact_fusion_rung(sp.expr_f, sp.expr_g, sp.rebalance_expr, sp.c_close_decl, sp.p_d_decl)
+    let row = M2ContactFusionRowEval(sp, aud)
+    m2_eval_fusion_rungs_loop(
+        specs,
+        idx + 1,
+        n,
+        M2FusionStatAcc(
+            push(acc.rows, row),
+            acc.lift_cnt + aud.exoshedding_lift,
+            acc.surplus_cnt + select(aud.s_residual > 0, 1, 0),
+            acc.deficit_cnt + select(aud.s_residual < 0, 1, 0),
+            acc.x_sum + aud.x_shedding,
+        ),
+    )
+
+dec m2_verify_contact_fusion_ladder() -> M2ContactFusionSummary:
+    let bare_p = verify_coord0_shorthand_roundtrip("1;0;0:6")
+    let bare_n = verify_coord0_shorthand_roundtrip("0;1;0:6")
+    let free_e_yro = verify_coord0_shorthand_roundtrip("0;0;1:9yro")
+    let mg2_ion = verify_coord0_shorthand_roundtrip("12;12;10:8")
+    assert bare_p.delta_q == 1 and bare_p.is_elidable == 0
+    assert bare_n.a == 0 and bare_n.b == 1 and bare_n.is_elidable == 0
+    assert free_e_yro.yro == 1 and free_e_yro.is_elidable == 0
+    assert mg2_ion.delta_q == 2 and mg2_ion.is_elidable == 0
+    let specs = m2_contact_fusion_specs()
+    assert len(specs) == 15
+    let empty_r: [M2ContactFusionRowEval] = []
+    let st = m2_eval_fusion_rungs_loop(specs, 0, 15, M2FusionStatAcc(empty_r, 0, 0, 0, 0))
+    let r = st.rows
+    assert st.lift_cnt == 3 and st.surplus_cnt == 13 and st.deficit_cnt == 2
+    assert r[0].audit.product_short == "1;1" and r[0].audit.rd_fuse == 13 and r[0].audit.s_residual == 6
+    assert r[1].audit.product_short == "1;2" and r[1].audit.rd_fuse == 19 and r[1].audit.s_residual == 6
+    assert r[2].audit.product_short == "2;2" and r[2].audit.rd_fuse == 25 and r[2].audit.s_residual == 24
+    assert r[3].audit.product_short == "4;4" and r[3].audit.rd_fuse == 49 and r[3].audit.s_residual == -6 and r[3].audit.x_shedding == 0
+    assert r[4].audit.product_short == "4;5" and r[4].audit.rd_fuse == 55 and r[4].audit.s_residual == 6 and r[4].audit.x_shedding == 6
+    assert r[5].audit.product_short == "6;6" and r[5].audit.rd_fuse == 73 and r[5].audit.s_residual == 18
+    assert r[6].audit.exoshedding_lift == 1 and r[6].audit.l_in_max == 6 and r[6].audit.l_out == 8 and r[6].audit.rd_fuse == 97
+    assert r[10].audit.exoshedding_lift == 1 and r[10].audit.l_in_max == 8 and r[10].audit.l_out == 10 and r[10].audit.prod.dimon_q_d == 0
+    assert r[11].audit.prod.a == 20 and r[11].audit.prod.b == 20 and r[11].audit.rd_fuse == 385
+    assert r[12].audit.lhs_g_compact == "4;8" and r[12].audit.prod.b > r[12].audit.prod.a and r[12].audit.rd_fuse == 473
+    assert r[13].audit.exoshedding_lift == 1 and r[13].audit.l_in_max == 10 and r[13].audit.l_out == 12 and r[13].audit.rd_fuse == 545 and r[13].audit.s_residual == 6
+    assert r[14].audit.exoshedding_lift == 0 and r[14].audit.rd_fuse == 697 and r[14].audit.s_residual == -12 and r[14].audit.x_shedding == 0
+    M2ContactFusionSummary(
+        r,
+        st.lift_cnt,
+        st.surplus_cnt,
+        st.deficit_cnt,
+        st.x_sum,
+        r[3].audit.s_residual,
+        r[4].audit.s_residual,
+        r[10].audit.prod.dimon_q_d,
+        r[13].audit.rd_fuse,
+        r[13].audit.s_residual,
+        r[14].audit.s_residual,
+    )
