@@ -23,10 +23,10 @@ while summing the active $(n + ell)$-ordered occupancies across Tiers #raw("K..Q
 $ sum_(n = 1)^7 C_(upright("active"))(n) &= 2 + 8 + 18 + 32 + 32 + 18 + 8 = 118, \
   sum_(P = 1)^7 Delta Z_P &= 2 + 8 + 8 + 18 + 18 + 32 + 32 = 118. $ <eq:manual2-active-118-sum>
 
-Simultaneously, on Main's Coord-0 spine #eqref("eq:manual2-coord0-gamma"), every element $Z in brace.l 1, dots.h, 118 brace.r$ maps uniquely to $m(Z) = min brace.l m gt.eq 3 : Gamma_m gt.eq Z brace.r$, outer ring $L_(upright("out")) = 2 m(Z)$, inner filled $1":"2$ gate count $G_(upright("in")) = Gamma_(m(Z)-1)$, and outer seat occupancy $s = Z - G_(upright("in")) in brace.l 1, dots.h, L_(upright("out")) brace.r$, leaving exactly $Gamma_(11) - 118 = 126 - 118 = 8$ unfilled $sans("C")_(22)$ reference slots above Oganesson ($Z = 118$, $s = 14 slash 22$).
+Simultaneously, on Main's Coord-0 spine #eqref("eq:manual2-coord0-gamma"), every element $Z in brace.l 1, dots.h, 118 brace.r$ maps uniquely to $m(Z) = min brace.l m gt.eq 3 : Gamma_m gt.eq Z brace.r$, outer ring $L_(upright("out")) = 2 m(Z)$, 4-step spiral decomposition $(c_L, r_L) = (floor.l L_(upright("out")) slash 4 floor.r, med L_(upright("out")) mod 4)$, unit Dimon clipped pressure $P^D_(1":"2)(L_(upright("out"))) = 3 min(9, L_(upright("out")))$, and unit Dimon overhang $Q^D_(1":"2)(L_(upright("out"))) = 3 max(0, 9 - L_(upright("out")))$ (dropping from $9$ on $sans("C")_6$ and $3$ on $sans("C")_8$ to exact zero $Q^D_(1":"2)(L) = 0$ on decon $sans("C")_(10)$ and all higher $L gt.eq 10$). Inner filled $1":"2$ gate count $G_(upright("in")) = Gamma_(m(Z)-1)$ and outer seat occupancy $s = Z - G_(upright("in")) in brace.l 1, dots.h, L_(upright("out")) brace.r$ leave $Gamma_(11) - 118 = 126 - 118 = 8$ unfilled $sans("C")_(22)$ reference slots above Oganesson ($Z = 118$, $s = 14 slash 22$).
 
 #aod-paragraph[Specialization.]
-#tabref("tab:manual2-shell-tiers") presents the 7-tier #raw("Choice M1-Shell") capacity ledger (#raw("K..Q")), #tabref("tab:manual2-coord0-ladder") presents Main's Coord-0 $Gamma_m$ enclosure ladder ($m = 3 dots.h 11$), and #figref("fig:manual2-dual-shell-atlas") plots both exact integer progressions directly from the verified CSV manifests.
+#tabref("tab:manual2-shell-tiers") presents the 7-tier #raw("Choice M1-Shell") capacity ledger (#raw("K..Q")), #tabref("tab:manual2-coord0-ladder") presents Main's Coord-0 $Gamma_m$ enclosure ladder ($m = 3 dots.h 11$, including $(c_L, r_L)$, $Q^D_(1":"2)$, and filled shared core `m;m;0:2m`), and #figref("fig:manual2-dual-shell-atlas") plots both exact integer progressions directly from the verified CSV manifests.
 
 #figure(
   kind: table, [
@@ -57,26 +57,31 @@ Simultaneously, on Main's Coord-0 spine #eqref("eq:manual2-coord0-gamma"), every
   kind: table, [
 #manual2-csv-table(
   "/manual2/data/m1/coord0_enclosure_ladder.csv",
-  columns: (0.48fr, 0.68fr, 0.52fr, 0.88fr, 0.62fr, 0.62fr, 0.62fr, 0.82fr, 1.35fr),
-  align: (right, center, right, left, right, right, right, center, left),
-  size: 7.3pt,
+  columns: (0.38fr, 0.52fr, 0.38fr, 0.78fr, 0.38fr, 0.38fr, 0.44fr, 0.46fr, 0.52fr, 0.52fr, 0.68fr, 0.74fr, 1.18fr),
+  align: (right, center, right, left, right, right, right, right, right, right, center, center, left),
+  size: 6.4pt,
+  inset: (x: 1.5pt, y: 2.0pt),
   headers: (
-    [$m$], [Ring], [$L$], [Enclosure name], [Cap.], [$Gamma_(m-1)$], [$Gamma_m$], [Active $Z$], [1–118 ceiling status],
+    [$m$], [Ring], [$L$], [Name], [$c_L$], [$r_L$], [$P^D_(1":"2)$], [$Q^D_(1":"2)$], [$Gamma_(m-1)$], [$Gamma_m$], [Active $Z$], [Shared core], [1–118 status],
   ),
   cells: (
     "group_m",
     (kind: "raw", col: "enclosure_symbol"),
     "enclosure_L",
     "enclosure_name",
-    "ring_capacity",
+    "four_step_c",
+    "four_step_r",
+    "dimon_P_D",
+    "dimon_Q_D",
     "gamma_prev",
     "gamma_m",
     (kind: "raw", col: "active_z_span"),
+    (kind: "raw", col: "filled_shared_core"),
     (kind: "raw-wrap", col: "ceiling_status"),
   ),
 )
   ],
-  caption: [Main Coord-0 concentric even-enclosure stack $Gamma_m = m(m + 1) - 6$ across $m = 3 dots.h 11$ ($sans("C")_6 dots.h sans("C")_(22)$), showing exact ceiling closures at $Z = 6, 14, 24, 36, 50, 66, 84, 104$ and $14 slash 22$ outer seating at $Z = 118$ (live from #raw("coord0_enclosure_ladder.csv")).],
+  caption: [Main Coord-0 concentric even-enclosure stack $Gamma_m = m(m + 1) - 6$ across $m = 3 dots.h 11$ ($sans("C")_6 dots.h sans("C")_(22)$), showing 4-step $(c_L, r_L) = op("divmod")(L, 4)$, Dimon overhang vanishing $Q^D_(1":"2) = 0$ for $L gt.eq 10$, filled shared core `m;m;0:2m`, and $14 slash 22$ outer seating at $Z = 118$ (live from #raw("coord0_enclosure_ladder.csv")).],
 ) <tab:manual2-coord0-ladder>
 
 #figure(

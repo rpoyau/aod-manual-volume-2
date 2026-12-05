@@ -15,15 +15,16 @@ use local::roster_1_118:
 use local::calculus:
     M2PrimitiveEval, M2PrimitivesAudit, M2ShellTierEval, M2Coord0RungEval, M2DualShellAudit,
     M2NuclideEval, M2RosterSummary, M2ReactionEval, M2HeavySec8Summary, M2CoupledSummary,
+    M2ContactFusionRowEval, M2ContactFusionSummary,
     m2_closure_regime_name, m2_verify_primitives_and_tau_split, m2_verify_dual_shell_capacities,
     m2_verify_elements_and_companions, m2_verify_reaction_balances, m2_verify_heavy_alpha_chains,
-    m2_verify_heavy_sec8, m2_verify_coupled_pilots_and_countermodel
+    m2_verify_heavy_sec8, m2_verify_coupled_pilots_and_countermodel, m2_verify_contact_fusion_ladder
 use local::qext_quarantine:
     M2QextSourcesAuth, M2QextCsvAudit, M2MassCovAudit, M2HeavySuiteAudit,
     m2_rpath, m2_fmt_rat_slash, m2_fmt_int_or_rat, m2_csv_line, m2_fast_split_lines,
     m2_verify_qext_sources, m2_verify_qext_csvs, m2_verify_heavy_metals_suite
 
-const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb"
+const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "d954ca7b0682d800bf4c7ec799028bd5dbfab7ef"
 const M2_CLI_UPSTREAM_DEC_COMMIT: [num] = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 const M2_CLI_SCHEMA_V2: [num] = "aod.manual2.dec.engine.report.v2"
 
@@ -32,6 +33,7 @@ struct M2CliConfig:
     check_data: num
     verify_fixtures: num
     check_zero_float: num
+    write_data: num
     write_engine_report: num
     explicit_mode: num
     root_dir: [num]
@@ -123,16 +125,16 @@ dec m2_cli_parse_arg_step(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> 
     let a = args[idx]
     select(
         a == "--list-checks",
-        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(1, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(1, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
         select(
             a == "--check-data",
-            m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+            m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
             select(
                 a == "--verify-fixtures",
-                m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, 1, cfg.check_zero_float, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+                m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, 1, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
                 select(
                     a == "--check-zero-float" or a == "--check-strict-num",
-                    m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, 1, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+                    m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, 1, cfg.write_data, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
                     m2_cli_parse_kv_arg(args, idx, n, cfg, a),
                 ),
             ),
@@ -141,21 +143,25 @@ dec m2_cli_parse_arg_step(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> 
 
 dec m2_cli_parse_kv_arg(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [num]) -> M2CliConfig:
     select(
-        a == "--write-engine-report",
-        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, 1, 1, 1, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
+        a == "--write-data",
+        m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, cfg.verify_fixtures, cfg.check_zero_float, 1, cfg.write_engine_report, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
         select(
-            a == "--stage2-bin",
-            m2_cli_take_stage2(args, idx, n, cfg),
+            a == "--write-engine-report",
+            m2_cli_parse_args_loop(args, idx + 1, n, M2CliConfig(cfg.list_checks, 1, 1, 1, cfg.write_data, 1, 1, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path)),
             select(
-                a == "--work-dir",
-                m2_cli_take_workdir(args, idx, n, cfg),
+                a == "--stage2-bin",
+                m2_cli_take_stage2(args, idx, n, cfg),
                 select(
-                    a == "--root",
-                    m2_cli_take_root(args, idx, n, cfg),
+                    a == "--work-dir",
+                    m2_cli_take_workdir(args, idx, n, cfg),
                     select(
-                        a == "--aod-root",
-                        m2_cli_take_aod_root(args, idx, n, cfg),
-                        m2_cli_take_report(args, idx, n, cfg, a),
+                        a == "--root",
+                        m2_cli_take_root(args, idx, n, cfg),
+                        select(
+                            a == "--aod-root",
+                            m2_cli_take_aod_root(args, idx, n, cfg),
+                            m2_cli_take_report(args, idx, n, cfg, a),
+                        ),
                     ),
                 ),
             ),
@@ -164,35 +170,35 @@ dec m2_cli_parse_kv_arg(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [n
 
 dec m2_cli_take_stage2(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, args[idx + 1], cfg.work_dir, cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, args[idx + 1], cfg.work_dir, cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_workdir(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, args[idx + 1], cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, args[idx + 1], cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_root(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, args[idx + 1], cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, cfg.explicit_mode, args[idx + 1], cfg.aod_root, cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_aod_root(args: [[num]], idx: num, n: num, cfg: M2CliConfig) -> M2CliConfig:
     assert (idx + 1) < n
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, args[idx + 1], cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, args[idx + 1], cfg.stage2_bin, cfg.work_dir, cfg.has_report, cfg.report_path))
 
 dec m2_cli_take_report(args: [[num]], idx: num, n: num, cfg: M2CliConfig, a: [num]) -> M2CliConfig:
     assert a == "--report" and ((idx + 1) < n)
     let rp = args[idx + 1]
     assert m2_cli_is_allowed_report_path(rp)
-    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, 1, rp))
+    m2_cli_parse_args_loop(args, idx + 2, n, M2CliConfig(cfg.list_checks, cfg.check_data, cfg.verify_fixtures, cfg.check_zero_float, cfg.write_data, cfg.write_engine_report, cfg.explicit_mode, cfg.root_dir, cfg.aod_root, cfg.stage2_bin, cfg.work_dir, 1, rp))
 
 dec m2_cli_parse_args() -> M2CliConfig:
     let args = cli_args()
-    let dflt = M2CliConfig(0, 0, 0, 0, 0, 0, ".", "", "_build/bin/dec", "_build/m2/work", 0, "")
+    let dflt = M2CliConfig(0, 0, 0, 0, 0, 0, 0, ".", "", "_build/bin/dec", "_build/m2/work", 0, "")
     let parsed = m2_cli_parse_args_loop(args, 1, len(args), dflt)
     let res_aod = m2_cli_resolve_aod_root(parsed.aod_root, parsed.root_dir)
     select(
         parsed.explicit_mode == 1,
-        M2CliConfig(parsed.list_checks, parsed.check_data, parsed.verify_fixtures, parsed.check_zero_float, parsed.write_engine_report, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
-        M2CliConfig(0, 1, 1, 1, 0, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
+        M2CliConfig(parsed.list_checks, parsed.check_data, parsed.verify_fixtures, parsed.check_zero_float, parsed.write_data, parsed.write_engine_report, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
+        M2CliConfig(0, 1, 1, 1, 0, 0, 1, parsed.root_dir, res_aod, parsed.stage2_bin, parsed.work_dir, parsed.has_report, parsed.report_path),
     )
 
 # ============================================================================
@@ -284,10 +290,15 @@ dec m2_cli_coord0_row_step(rows: [M2Coord0RungEval], idx: num, n: num, acc: [[nu
         concat("C_", num_to_text(c.enclosure_l)),
         num_to_text(c.enclosure_l),
         c.enclosure_name,
+        num_to_text(c.four_step_c),
+        num_to_text(c.four_step_r),
+        num_to_text(c.dimon_p_d),
+        num_to_text(c.dimon_q_d),
         num_to_text(c.ring_capacity),
         num_to_text(c.gamma_prev),
         num_to_text(c.gamma_m),
         join_text([num_to_text(c.z_start), "..", num_to_text(c.z_end_active)]),
+        c.filled_shared_core,
         st_s,
     ])
     m2_cli_coord0_rows_loop(rows, idx + 1, n, push(acc, ln))
@@ -354,6 +365,8 @@ dec m2_cli_elem_primary_cells(el: M2NuclideEval) -> [[num]]:
         el.anchor_role,
         el.native_coupling_note,
         el.ext_spectroscopic_tag,
+        el.shorthand_compact,
+        el.shorthand_full,
     ]
 
 dec m2_cli_elem_primary_loop(elems: [M2NuclideEval], idx: num, n: num, acc: [[num]]) -> [num]:
@@ -380,9 +393,9 @@ dec m2_cli_cells_eq_loop(a: [[num]], b: [[num]], idx: num, n: num) -> num:
 dec m2_cli_period_slice_step(elems: [M2NuclideEval], prim_tbl: CsvTable, idx: num, hi: num, acc: [[num]]) -> [num]:
     let pc = m2_cli_elem_primary_cells(elems[idx])
     let pr = prim_tbl.rows[idx]
-    let slice_cells = [pc[0], pc[3], pc[2], pc[11], pc[13], pc[14], pc[24], pc[27], pc[39], pc[40], pc[45], pc[46]]
-    let prim_slice = [pr[0], pr[3], pr[2], pr[11], pr[13], pr[14], pr[24], pr[27], pr[39], pr[40], pr[45], pr[46]]
-    assert m2_cli_cells_eq_loop(slice_cells, prim_slice, 0, 12) == 1
+    let slice_cells = [pc[0], pc[3], pc[2], pc[11], pc[47], pc[13], pc[14], pc[24], pc[27], pc[39], pc[40], pc[45], pc[46]]
+    let prim_slice = [pr[0], pr[3], pr[2], pr[11], pr[47], pr[13], pr[14], pr[24], pr[27], pr[39], pr[40], pr[45], pr[46]]
+    assert m2_cli_cells_eq_loop(slice_cells, prim_slice, 0, 13) == 1
     m2_cli_period_slice_loop(elems, prim_tbl, idx + 1, hi, push(acc, m2_csv_line(slice_cells)))
 
 dec m2_cli_comp_rows_loop(specs: [M2CompanionSpec], comps: [M2NuclideEval], idx: num, n: num, acc: [[num]]) -> [num]:
@@ -401,6 +414,7 @@ dec m2_cli_comp_row_step(specs: [M2CompanionSpec], comps: [M2NuclideEval], idx: 
         cp.symbol,
         num_to_text(cp.mass_a),
         join_text(["(", num_to_text(cp.n_33), ",", num_to_text(cp.n_34), ",", num_to_text(cp.n_12), ")"]),
+        cp.shorthand_compact,
         join_text([select(cp.u_34 == 0, "Even (", "Odd ("), num_to_text(cp.n_34), ")"]),
         join_text(["(", num_to_text(cp.u_33), ",", num_to_text(cp.u_34), ",", num_to_text(cp.u_12), ")"]),
         concat("C_", num_to_text(cp.coord0_l)),
@@ -437,6 +451,38 @@ dec m2_cli_rxn_row_step(rxns: [M2ReactionEval], idx: num, n: num, acc: [[num]]) 
         rx.spec.native_note,
     ])
     m2_cli_rxn_rows_loop(rxns, idx + 1, n, push(acc, ln))
+
+dec m2_cli_fusion_rows_loop(rows: [M2ContactFusionRowEval], idx: num, n: num, acc: [[num]]) -> [num]:
+    select(
+        idx >= n,
+        join_text(acc),
+        m2_cli_fusion_row_step(rows, idx, n, acc),
+    )
+
+dec m2_cli_fusion_row_step(rows: [M2ContactFusionRowEval], idx: num, n: num, acc: [[num]]) -> [num]:
+    let r = rows[idx]
+    let a = r.audit
+    let ln = m2_csv_line([
+        r.spec.rung_id,
+        a.lhs_f_compact,
+        a.lhs_g_compact,
+        a.product_short,
+        a.product_full,
+        num_to_text(a.l_in_max),
+        num_to_text(a.l_out),
+        select(a.exoshedding_lift == 1, join_text(["C_", num_to_text(a.l_in_max), "->C_", num_to_text(a.l_out)]), "none"),
+        num_to_text(a.pi_f_hat),
+        num_to_text(a.h_mu),
+        num_to_text(a.pi_g_hat),
+        num_to_text(a.rd_fuse),
+        num_to_text(a.p_d_rung),
+        num_to_text(a.c_close_rung),
+        num_to_text(a.s_residual),
+        num_to_text(a.x_shedding),
+        r.spec.route_status,
+        r.spec.quarantined_note,
+    ])
+    m2_cli_fusion_rows_loop(rows, idx + 1, n, push(acc, ln))
 
 dec m2_cli_frg_show_loop(ids: [[num]], rows: [M2NuclideEval], idx: num, n: num, acc: [[num]]) -> [num]:
     select(
@@ -476,8 +522,10 @@ dec m2_cli_fix_reg_loop(rows: [M2FixtureRegistryRow], idx: num, n: num, acc: [[n
         ),
     )
 
-dec m2_cli_check_csv_disk(root_dir: [num], rel_path: [num], expected_bytes: [num]) -> [num]:
-    let disk_bytes = read_file(m2_rpath(root_dir, rel_path))
+dec m2_cli_sync_or_check_csv_disk(root_dir: [num], rel_path: [num], expected_bytes: [num], write_data: num) -> [num]:
+    let full_p = m2_rpath(root_dir, rel_path)
+    let _w = select(write_data == 1, write_file(full_p, expected_bytes), 0)
+    let disk_bytes = read_file(full_p)
     assert disk_bytes == expected_bytes
     sha256_hex(disk_bytes)
 
@@ -488,7 +536,7 @@ dec m2_cli_verify_committed_report(root_dir: [num], csv_paths: [[num]], csv_shas
     assert jreq_str(er_doc, jobj_req(er_doc, er_doc.root, "schema")) == M2_CLI_SCHEMA_V2
     assert jreq_str(er_doc, jobj_req(er_doc, er_doc.root, "status")) == "PASS"
     let j_csv = jobj_req(er_doc, er_doc.root, "generated_csv_sha256")
-    let _c12 = m2_cli_verify_kv_map_loop(er_doc, j_csv, csv_paths, csv_shas, 0, len(csv_paths))
+    let _c13 = m2_cli_verify_kv_map_loop(er_doc, j_csv, csv_paths, csv_shas, 0, len(csv_paths))
     assert jreq_str(er_doc, jobj_req(er_doc, j_csv, "manual2/data/qext/qext_isotope_anchors_1_118.csv")) == qcsv.anchors_118_sha
     assert jreq_str(er_doc, jobj_req(er_doc, j_csv, "manual2/data/qext/qext_precision_records.csv")) == qcsv.precision_12_sha
     assert jreq_str(er_doc, jobj_req(er_doc, j_csv, "manual2/data/qext/qext_companion_targets.csv")) == qcsv.companions_10_sha
@@ -518,21 +566,23 @@ dec m2_cli_verify_kv_map_step(doc: JsonDoc, obj_id: num, keys: [[num]], vals: [[
     assert jreq_str(doc, jobj_req(doc, obj_id, keys[idx])) == vals[idx]
     m2_cli_verify_kv_map_loop(doc, obj_id, keys, vals, idx + 1, n)
 
-dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDataOut:
+dec m2_cli_run_check_data(root_dir: [num], write_data: num, check_report_on_disk: num) -> M2CliDataOut:
     let prim = m2_verify_primitives_and_tau_split()
     let shells = m2_verify_dual_shell_capacities()
     let roster = m2_verify_elements_and_companions()
     let rxns = m2_verify_reaction_balances()
+    let fus = m2_verify_contact_fusion_ladder()
     let _chains = m2_verify_heavy_alpha_chains()
     let sec8 = m2_verify_heavy_sec8(roster.elements)
     let coupled = m2_verify_coupled_pilots_and_countermodel()
     let h_prim = "clause,p_order,q_base,q_pow_p,pi_support,hinge_symbol,hinge_value,rd_single_hinge,c6_clipped_rho,c6_pressure_sup,c6_overhang_sup,sector_role\n"
     let h_tier = "tier_index,tier_label,shell_code,n_index,native_2n2,active_table_cap,active_cap_int,cumulative_active_z,native_subring_partition,active_subring_handoff,boundary_closure_form,ext_subshell_tag\n"
-    let h_c0 = "group_m,enclosure_symbol,enclosure_L,enclosure_name,ring_capacity,gamma_prev,gamma_m,active_z_span,ceiling_status\n"
-    let h_elem = "z,symbol,element_name,nuclide_label,mass_a,period,period_seat,m1_shell_band,n_33,n_34,n_12,inventory_tuple,excess_34,n34_parity,parity_3tuple,paired_34_pairs,paired_34_standing,pi_core,pi_bound,pi_total,rd_unfolded_sum,rd_core_min,rd_core_tree,coord0_m,coord0_ring,coord0_L,inner_filled_12,outer_seat_frac,open_gates,coord0_seat_decl,T_val_0_to_x,frg_screening,frg_co_beat,valence_S1_S2,hyperfine_34_contrast,gate_density,reos_lambda,p_load_frg,c_close_frg,delta_close_frg,x_shedding_frg,sheddic_route,frg_Op,closure_regime,anchor_role,native_coupling_note,ext_spectroscopic_tag\n"
-    let h_per = "z,nuclide_label,element_name,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag\n"
-    let h_comp = "isotope_id,z,symbol,mass_a,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,hyperfine_34_contrast,delta_close_frg,x_shedding_frg,record_role,qext_gate,native_note\n"
+    let h_c0 = "group_m,enclosure_symbol,enclosure_L,enclosure_name,four_step_c,four_step_r,dimon_P_D,dimon_Q_D,ring_capacity,gamma_prev,gamma_m,active_z_span,filled_shared_core,ceiling_status\n"
+    let h_elem = "z,symbol,element_name,nuclide_label,mass_a,period,period_seat,m1_shell_band,n_33,n_34,n_12,inventory_tuple,excess_34,n34_parity,parity_3tuple,paired_34_pairs,paired_34_standing,pi_core,pi_bound,pi_total,rd_unfolded_sum,rd_core_min,rd_core_tree,coord0_m,coord0_ring,coord0_L,inner_filled_12,outer_seat_frac,open_gates,coord0_seat_decl,T_val_0_to_x,frg_screening,frg_co_beat,valence_S1_S2,hyperfine_34_contrast,gate_density,reos_lambda,p_load_frg,c_close_frg,delta_close_frg,x_shedding_frg,sheddic_route,frg_Op,closure_regime,anchor_role,native_coupling_note,ext_spectroscopic_tag,shorthand_compact,shorthand_full\n"
+    let h_per = "z,nuclide_label,element_name,inventory_tuple,shorthand_compact,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag\n"
+    let h_comp = "isotope_id,z,symbol,mass_a,inventory_tuple,shorthand_compact,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,hyperfine_34_contrast,delta_close_frg,x_shedding_frg,record_role,qext_gate,native_note\n"
     let h_rxn = "reaction_id,reaction_formula,lhs_tuple,rhs_tuple,beta_minus_steps,baryon_number,net_charge,open_duon_pi,residual_tuple,shed_channel,native_note\n"
+    let h_fus = "rung_id,F,G,product_short,product_full,L_in_max,L_out,exoshedding_lift,Pi_F_hat,H_mu,Pi_G_hat,RD_fuse,P_D_rung,C_close_rung,S_residual,X_shedding,route_status,quarantined_note\n"
     let h_frg = "record_id,inventory_tuple,coord0_ring,outer_seat_frac,parity_3tuple,T_val_0_to_x,frg_screening,valence_S1_S2,hyperfine_34_contrast,reos_lambda,delta_close_frg,x_shedding_frg,closure_regime\n"
     let h_fix = "record_id,support_class,active_scope,required_calculation,artifact\n"
     let b_prim = m2_cli_prim_rows_loop(prim.rows, 0, 5, [h_prim])
@@ -546,12 +596,14 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     let b_p6 = m2_cli_period_slice_loop(roster.elements, prim_tbl, 54, 86, [h_per])
     let b_p7 = m2_cli_period_slice_loop(roster.elements, prim_tbl, 86, 118, [h_per])
     let b_comp = m2_cli_comp_rows_loop(m2_companion_specs(), roster.companions, 0, 10, [h_comp])
+    let b_fus = m2_cli_fusion_rows_loop(fus.rows, 0, 15, [h_fus])
     let b_rxn = m2_cli_rxn_rows_loop(rxns, 0, 8, [h_rxn])
     let b_frg = m2_cli_frg_show_loop(roster.showcase_ids, roster.frg_showcase, 0, 14, [h_frg])
     let freg_specs = m2_fixture_registry_rows()
     let b_fix = m2_cli_fix_reg_loop(freg_specs, 0, len(freg_specs), [h_fix])
     let csv_paths = [
         "manual2/data/m1/companion_and_target_isotopes.csv",
+        "manual2/data/m1/contact_fusion_ladder.csv",
         "manual2/data/m1/coord0_enclosure_ladder.csv",
         "manual2/data/m1/elements_1_118_primary_ledger.csv",
         "manual2/data/m1/elements_period_p1_p3.csv",
@@ -565,18 +617,19 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
         "manual2/data/m1/shell_tier_architecture.csv",
     ]
     let csv_shas = [
-        m2_cli_check_csv_disk(root_dir, csv_paths[0], b_comp),
-        m2_cli_check_csv_disk(root_dir, csv_paths[1], b_c0),
-        m2_cli_check_csv_disk(root_dir, csv_paths[2], b_elem),
-        m2_cli_check_csv_disk(root_dir, csv_paths[3], b_p13),
-        m2_cli_check_csv_disk(root_dir, csv_paths[4], b_p45),
-        m2_cli_check_csv_disk(root_dir, csv_paths[5], b_p6),
-        m2_cli_check_csv_disk(root_dir, csv_paths[6], b_p7),
-        m2_cli_check_csv_disk(root_dir, csv_paths[7], b_fix),
-        m2_cli_check_csv_disk(root_dir, csv_paths[8], b_frg),
-        m2_cli_check_csv_disk(root_dir, csv_paths[9], b_rxn),
-        m2_cli_check_csv_disk(root_dir, csv_paths[10], b_prim),
-        m2_cli_check_csv_disk(root_dir, csv_paths[11], b_tier),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[0], b_comp, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[1], b_fus, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[2], b_c0, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[3], b_elem, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[4], b_p13, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[5], b_p45, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[6], b_p6, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[7], b_p7, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[8], b_fix, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[9], b_frg, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[10], b_rxn, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[11], b_prim, write_data),
+        m2_cli_sync_or_check_csv_disk(root_dir, csv_paths[12], b_tier, write_data),
     ]
     let auth = m2_verify_qext_sources(root_dir)
     let qcsv = m2_verify_qext_csvs(root_dir, auth, roster)
@@ -589,7 +642,7 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     M2CliDataOut(csv_paths, csv_shas, auth, qcsv, hm)
 
 # ============================================================================
-# Section 3: Golden Fixture (`01..06`) & Negative Control (`nc01..nc05`) Runner
+# Section 3: Golden Fixture (`01..07`) & Negative Control (`nc01..nc06`) Runner
 # ============================================================================
 
 dec m2_cli_pos_stems() -> [[num]]:
@@ -600,6 +653,7 @@ dec m2_cli_pos_stems() -> [[num]]:
         "04_matter1_frg_and_qext_quarantine",
         "05_coupled_pilots_and_countermodel",
         "06_heavy_metal_frg_and_ame_covariance",
+        "07_contact_fusion_and_exoshedding_lift",
     ]
 
 dec m2_cli_neg_stems() -> [[num]]:
@@ -609,6 +663,7 @@ dec m2_cli_neg_stems() -> [[num]]:
         "nc03_po212_under_po210_decl_mismatch",
         "nc04_po210_half_digit_diagonal_gate",
         "nc05_unbound_qext_residual_claim",
+        "nc06_invalid_shorthand_or_endothermic_shed",
     ]
 
 dec m2_cli_verify_pos_loop(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
@@ -854,6 +909,7 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
         "manual2/dec/05_coupled_pilots_and_countermodel.dec",
         "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+        "manual2/dec/07_contact_fusion_and_exoshedding_lift.dec",
         "manual2/dec/calculus.dec",
         "manual2/dec/cli.dec",
         "manual2/dec/nc01_hinge_div_trap.dec",
@@ -861,6 +917,7 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
         "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
         "manual2/dec/nc05_unbound_qext_residual_claim.dec",
+        "manual2/dec/nc06_invalid_shorthand_or_endothermic_shed.dec",
         "manual2/dec/qext_quarantine.dec",
         "manual2/dec/roster_1_118.dec",
     ]
@@ -933,11 +990,12 @@ dec m2_cli_build_list_checks_json() -> [num]:
         "dual_shells_2n2_and_coord0_gamma_m",
         "elements_1_118_and_companions_ledger",
         "carrier_reactions_8_and_heavy_alpha_chains_5",
+        "contact_fusion_ladder_15_and_gamma_m_exoshedding_lifts",
         "heavy_metals_sec8_23rows_reos_passivity",
         "coupled_light_16path_and_heavy_collisions_countermodel",
         "qext_sources_sha256_and_118_anchor_line_locators",
         "ame2020_heavy12_exact_rational_covariance",
-        "golden_fixtures_01_to_06_and_negative_controls_nc01_to_nc05",
+        "golden_fixtures_01_to_07_and_negative_controls_nc01_to_nc06",
         "strict_num_pure_math_and_zero_float_surface_audit",
     ]
     let raw = join_text([
@@ -1004,6 +1062,8 @@ dec m2_cli_build_data_fields_present(d: M2CliDataOut) -> [num]:
         json_kv_num("ame2020_heavy12_incompatible_count", 4), ", ",
         json_kv_num("ame2020_heavy12_psd_rank", 12), ", ",
         json_kv_num("companion_isotope_count", 10), ", ",
+        json_kv_num("contact_fusion_lift_count", 3), ", ",
+        json_kv_num("contact_fusion_rung_count", 15), ", ",
         json_kv_num("coord0_groups_m3_to_m11", 9), ", ",
         json_kv_num("coord0_unfilled_c22_slots", 8), ", ",
         json_kv_num("even_n34_count", 92), ", ",
@@ -1094,7 +1154,7 @@ dec m2_cli_run_checks_and_emit(cfg: M2CliConfig) -> num:
     let empty_s: [[num]] = []
     let d_out = select(
         cfg.check_data == 1,
-        m2_cli_run_check_data(cfg.root_dir, select(cfg.write_engine_report == 1, 0, 1)),
+        m2_cli_run_check_data(cfg.root_dir, cfg.write_data, select(cfg.write_engine_report == 1 or cfg.write_data == 1, 0, 1)),
         m2_cli_empty_data_out(),
     )
     let f_out = select(

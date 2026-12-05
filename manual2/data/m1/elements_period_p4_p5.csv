@@ -1,37 +1,37 @@
-z,nuclide_label,element_name,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
-19,39K,Potassium,"(19,20,19)",Even (20),"(1,0,1)",C_10,5/10,-78,0,Period-4 E2 outer 1:2 carrier; expanded radial window,[Ar] 4s1
-20,40Ca,Calcium,"(20,20,20)",Even (20),"(0,0,0)",C_10,6/10,-84,0,"Deca-alpha 10x(2,2,2) symmetric core (Z=20, N=20)","[Ar] 4s2 | magic Z=20,N=20"
-21,45Sc,Scandium,"(21,24,21)",Even (24),"(1,0,1)",C_10,7/10,-66,0,Initiates C10 decon inner-tier reflection ladder,[Ar] 3d1 4s2
-22,48Ti,Titanium,"(22,26,22)",Even (26),"(0,0,0)",C_10,8/10,-60,0,Dual-seat C10 inner support; paired n_34=26,[Ar] 3d2 4s2
-23,51V,Vanadium,"(23,28,23)",Even (28),"(1,0,1)",C_10,9/10,-54,0,3-seat C10 inner support; odd-Z paired-N core,[Ar] 3d3 4s2
-24,52Cr,Chromium,"(24,28,24)",Even (28),"(0,0,0)",C_10,10/10,210,210,Filled Coord-0 C10 spine (Gamma_5=24); half-decon bypass,[Ar] 3d5 4s1
-25,55Mn,Manganese,"(25,30,25)",Even (30),"(1,0,1)",C_12,1/12,-114,0,5-seat C10 isotropic inner support; paired n_34=30,[Ar] 3d5 4s2
-26,56Fe,Iron,"(26,30,26)",Even (30),"(0,0,0)",C_12,2/12,-120,0,"Nuclear contact-equilibrium reference (X_shedding=0, N-Z=4)",[Ar] 3d6 4s2 | peak binding ref
-27,59Co,Cobalt,"(27,32,27)",Even (32),"(1,0,1)",C_12,3/12,-114,0,7-seat C10 inner current; unpaired 3:3/1:2 channels,[Ar] 3d7 4s2
-28,58Ni,Nickel,"(28,30,28)",Even (30),"(0,0,0)",C_12,4/12,-132,0,Tightly bound Z=28 core; N-Z=2 minimal excess,[Ar] 3d8 4s2 | magic Z=28
-29,63Cu,Copper,"(29,34,29)",Even (34),"(1,0,1)",C_12,5/12,-114,0,Full C10 inner decon with single open E2 conduction seat,[Ar] 3d10 4s1
-30,64Zn,Zinc,"(30,34,30)",Even (34),"(0,0,0)",C_12,6/12,-120,0,"Closed C10 + E2 sub-tier; paired (0,0,0) parity",[Ar] 3d10 4s2
-31,69Ga,Gallium,"(31,38,31)",Even (38),"(1,0,1)",C_12,7/12,-102,0,Re-opens Period-4 outer C6 boundary channel,[Ar] 3d10 4s2 4p1
-32,74Ge,Germanium,"(32,42,32)",Even (42),"(0,0,0)",C_12,8/12,-84,0,4-valence tetrahedral lattice contact balance,[Ar] 3d10 4s2 4p2
-33,75As,Arsenic,"(33,42,33)",Even (42),"(1,0,1)",C_12,9/12,-90,0,Half-filled outer C6 3-channel contact impedance,[Ar] 3d10 4s2 4p3
-34,80Se,Selenium,"(34,46,34)",Even (46),"(0,0,0)",C_12,10/12,-72,0,Paired outer C6 chain-forming interface,[Ar] 3d10 4s2 4p4
-35,79Br,Bromine,"(35,44,35)",Even (44),"(1,0,1)",C_12,11/12,-90,0,Single outer C6 vacancy; high boundary receptivity,[Ar] 3d10 4s2 4p5
-36,84Kr,Krypton,"(36,48,36)",Even (48),"(0,0,0)",C_12,12/12,252,252,Filled Coord-0 C12 spine (Gamma_6=36) & Period-4 gate closure,[Ar] 3d10 4s2 4p6
-37,85Rb,Rubidium,"(37,48,37)",Even (48),"(1,0,1)",C_14,1/14,-150,0,Period-5 E2 outer 1:2 carrier above Gamma_6=36,[Kr] 5s1
-38,88Sr,Strontium,"(38,50,38)",Even (50),"(0,0,0)",C_14,2/14,-144,0,Paired E2 outer shell on N=50 Tetratrion core,[Kr] 5s2 | magic N=50
-39,89Y,Yttrium,"(39,50,39)",Even (50),"(1,0,1)",C_14,3/14,-150,0,Initiates Period-5 C10 decon ladder on N=50 core,[Kr] 4d1 5s2 | magic N=50
-40,90Zr,Zirconium,"(40,50,40)",Even (50),"(0,0,0)",C_14,4/14,-156,0,"Paired (0,0,0) refractory core at N=50",[Kr] 4d2 5s2 | magic N=50
-41,93Nb,Niobium,"(41,52,41)",Even (52),"(1,0,1)",C_14,5/14,-150,0,Cooperative C10-E2 boundary conduction seating,[Kr] 4d4 5s1
-42,98Mo,Molybdenum,"(42,56,42)",Even (56),"(0,0,0)",C_14,6/14,-132,0,Half-seated C10 + E2 high-cohesion core,[Kr] 4d5 5s1
-43,98Tc,Technetium,"(43,55,43)",Odd (55),"(1,1,1)",C_14,7/14,-144,0,"Odd-odd (1,1,1) unresolvable hinge mismatch; continuous shedding",[Kr] 4d5 5s2 | no stable isotope
-44,102Ru,Ruthenium,"(44,58,44)",Even (58),"(0,0,0)",C_14,8/14,-132,0,Multi-seat C10 catalytic boundary interface,[Kr] 4d7 5s1
-45,103Rh,Rhodium,"(45,58,45)",Even (58),"(1,0,1)",C_14,9/14,-138,0,High-density C10 boundary return channel,[Kr] 4d8 5s1
-46,106Pd,Palladium,"(46,60,46)",Even (60),"(0,0,0)",C_14,10/14,-132,0,Fully drawn inner C10 decon closure with empty outer E2,[Kr] 4d10
-47,107Ag,Silver,"(47,60,47)",Even (60),"(1,0,1)",C_14,11/14,-138,0,Closed C10 decon + single free 1:2 conduction seat,[Kr] 4d10 5s1
-48,114Cd,Cadmium,"(48,66,48)",Even (66),"(0,0,0)",C_14,12/14,-108,0,"Closed Period-5 C10 + E2 sub-tier; paired (0,0,0)",[Kr] 4d10 5s2
-49,115In,Indium,"(49,66,49)",Even (66),"(1,0,1)",C_14,13/14,-114,0,Period-5 outer C6 boundary entry,[Kr] 4d10 5s2 5p1
-50,120Sn,Tin,"(50,70,50)",Even (70),"(0,0,0)",C_14,14/14,282,282,Filled Coord-0 C14 spine (Gamma_7=50); maximal stable closure family,[Kr] 4d10 5s2 5p2 | magic Z=50
-51,121Sb,Antimony,"(51,70,51)",Even (70),"(1,0,1)",C_16,1/16,-186,0,Half-filled outer C6 directional contact bridge,[Kr] 4d10 5s2 5p3
-52,130Te,Tellurium,"(52,78,52)",Even (78),"(0,0,0)",C_16,2/16,-144,0,Paired outer C6 chalcogenide interface (N-Z=26),[Kr] 4d10 5s2 5p4
-53,127I,Iodine,"(53,74,53)",Even (74),"(1,0,1)",C_16,3/16,-174,0,Single outer C6 vacancy; large polarizable boundary,[Kr] 4d10 5s2 5p5
-54,132Xe,Xenon,"(54,78,54)",Even (78),"(0,0,0)",C_16,4/16,-156,0,Period-5 gate closure (Z=54) on Coord-0 C16 (4/16),[Kr] 4d10 5s2 5p6
+z,nuclide_label,element_name,inventory_tuple,shorthand_compact,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
+19,39K,Potassium,"(19,20,19)",19;20,Even (20),"(1,0,1)",C_10,5/10,-78,0,Period-4 E2 outer 1:2 carrier; expanded radial window,[Ar] 4s1
+20,40Ca,Calcium,"(20,20,20)",20;20,Even (20),"(0,0,0)",C_10,6/10,-84,0,"Deca-alpha 10x(2,2,2) symmetric core (Z=20, N=20)","[Ar] 4s2 | magic Z=20,N=20"
+21,45Sc,Scandium,"(21,24,21)",21;24,Even (24),"(1,0,1)",C_10,7/10,-66,0,Initiates C10 decon inner-tier reflection ladder,[Ar] 3d1 4s2
+22,48Ti,Titanium,"(22,26,22)",22;26,Even (26),"(0,0,0)",C_10,8/10,-60,0,Dual-seat C10 inner support; paired n_34=26,[Ar] 3d2 4s2
+23,51V,Vanadium,"(23,28,23)",23;28,Even (28),"(1,0,1)",C_10,9/10,-54,0,3-seat C10 inner support; odd-Z paired-N core,[Ar] 3d3 4s2
+24,52Cr,Chromium,"(24,28,24)",24;28,Even (28),"(0,0,0)",C_10,10/10,210,210,Filled Coord-0 C10 spine (Gamma_5=24); half-decon bypass,[Ar] 3d5 4s1
+25,55Mn,Manganese,"(25,30,25)",25;30,Even (30),"(1,0,1)",C_12,1/12,-114,0,5-seat C10 isotropic inner support; paired n_34=30,[Ar] 3d5 4s2
+26,56Fe,Iron,"(26,30,26)",26;30,Even (30),"(0,0,0)",C_12,2/12,-120,0,"Nuclear contact-equilibrium reference (X_shedding=0, N-Z=4)",[Ar] 3d6 4s2 | peak binding ref
+27,59Co,Cobalt,"(27,32,27)",27;32,Even (32),"(1,0,1)",C_12,3/12,-114,0,7-seat C10 inner current; unpaired 3:3/1:2 channels,[Ar] 3d7 4s2
+28,58Ni,Nickel,"(28,30,28)",28;30,Even (30),"(0,0,0)",C_12,4/12,-132,0,Tightly bound Z=28 core; N-Z=2 minimal excess,[Ar] 3d8 4s2 | magic Z=28
+29,63Cu,Copper,"(29,34,29)",29;34,Even (34),"(1,0,1)",C_12,5/12,-114,0,Full C10 inner decon with single open E2 conduction seat,[Ar] 3d10 4s1
+30,64Zn,Zinc,"(30,34,30)",30;34,Even (34),"(0,0,0)",C_12,6/12,-120,0,"Closed C10 + E2 sub-tier; paired (0,0,0) parity",[Ar] 3d10 4s2
+31,69Ga,Gallium,"(31,38,31)",31;38,Even (38),"(1,0,1)",C_12,7/12,-102,0,Re-opens Period-4 outer C6 boundary channel,[Ar] 3d10 4s2 4p1
+32,74Ge,Germanium,"(32,42,32)",32;42,Even (42),"(0,0,0)",C_12,8/12,-84,0,4-valence tetrahedral lattice contact balance,[Ar] 3d10 4s2 4p2
+33,75As,Arsenic,"(33,42,33)",33;42,Even (42),"(1,0,1)",C_12,9/12,-90,0,Half-filled outer C6 3-channel contact impedance,[Ar] 3d10 4s2 4p3
+34,80Se,Selenium,"(34,46,34)",34;46,Even (46),"(0,0,0)",C_12,10/12,-72,0,Paired outer C6 chain-forming interface,[Ar] 3d10 4s2 4p4
+35,79Br,Bromine,"(35,44,35)",35;44,Even (44),"(1,0,1)",C_12,11/12,-90,0,Single outer C6 vacancy; high boundary receptivity,[Ar] 3d10 4s2 4p5
+36,84Kr,Krypton,"(36,48,36)",36;48,Even (48),"(0,0,0)",C_12,12/12,252,252,Filled Coord-0 C12 spine (Gamma_6=36) & Period-4 gate closure,[Ar] 3d10 4s2 4p6
+37,85Rb,Rubidium,"(37,48,37)",37;48,Even (48),"(1,0,1)",C_14,1/14,-150,0,Period-5 E2 outer 1:2 carrier above Gamma_6=36,[Kr] 5s1
+38,88Sr,Strontium,"(38,50,38)",38;50,Even (50),"(0,0,0)",C_14,2/14,-144,0,Paired E2 outer shell on N=50 Tetratrion core,[Kr] 5s2 | magic N=50
+39,89Y,Yttrium,"(39,50,39)",39;50,Even (50),"(1,0,1)",C_14,3/14,-150,0,Initiates Period-5 C10 decon ladder on N=50 core,[Kr] 4d1 5s2 | magic N=50
+40,90Zr,Zirconium,"(40,50,40)",40;50,Even (50),"(0,0,0)",C_14,4/14,-156,0,"Paired (0,0,0) refractory core at N=50",[Kr] 4d2 5s2 | magic N=50
+41,93Nb,Niobium,"(41,52,41)",41;52,Even (52),"(1,0,1)",C_14,5/14,-150,0,Cooperative C10-E2 boundary conduction seating,[Kr] 4d4 5s1
+42,98Mo,Molybdenum,"(42,56,42)",42;56,Even (56),"(0,0,0)",C_14,6/14,-132,0,Half-seated C10 + E2 high-cohesion core,[Kr] 4d5 5s1
+43,98Tc,Technetium,"(43,55,43)",43;55,Odd (55),"(1,1,1)",C_14,7/14,-144,0,"Odd-odd (1,1,1) unresolvable hinge mismatch; continuous shedding",[Kr] 4d5 5s2 | no stable isotope
+44,102Ru,Ruthenium,"(44,58,44)",44;58,Even (58),"(0,0,0)",C_14,8/14,-132,0,Multi-seat C10 catalytic boundary interface,[Kr] 4d7 5s1
+45,103Rh,Rhodium,"(45,58,45)",45;58,Even (58),"(1,0,1)",C_14,9/14,-138,0,High-density C10 boundary return channel,[Kr] 4d8 5s1
+46,106Pd,Palladium,"(46,60,46)",46;60,Even (60),"(0,0,0)",C_14,10/14,-132,0,Fully drawn inner C10 decon closure with empty outer E2,[Kr] 4d10
+47,107Ag,Silver,"(47,60,47)",47;60,Even (60),"(1,0,1)",C_14,11/14,-138,0,Closed C10 decon + single free 1:2 conduction seat,[Kr] 4d10 5s1
+48,114Cd,Cadmium,"(48,66,48)",48;66,Even (66),"(0,0,0)",C_14,12/14,-108,0,"Closed Period-5 C10 + E2 sub-tier; paired (0,0,0)",[Kr] 4d10 5s2
+49,115In,Indium,"(49,66,49)",49;66,Even (66),"(1,0,1)",C_14,13/14,-114,0,Period-5 outer C6 boundary entry,[Kr] 4d10 5s2 5p1
+50,120Sn,Tin,"(50,70,50)",50;70,Even (70),"(0,0,0)",C_14,14/14,282,282,Filled Coord-0 C14 spine (Gamma_7=50); maximal stable closure family,[Kr] 4d10 5s2 5p2 | magic Z=50
+51,121Sb,Antimony,"(51,70,51)",51;70,Even (70),"(1,0,1)",C_16,1/16,-186,0,Half-filled outer C6 directional contact bridge,[Kr] 4d10 5s2 5p3
+52,130Te,Tellurium,"(52,78,52)",52;78,Even (78),"(0,0,0)",C_16,2/16,-144,0,Paired outer C6 chalcogenide interface (N-Z=26),[Kr] 4d10 5s2 5p4
+53,127I,Iodine,"(53,74,53)",53;74,Even (74),"(1,0,1)",C_16,3/16,-174,0,Single outer C6 vacancy; large polarizable boundary,[Kr] 4d10 5s2 5p5
+54,132Xe,Xenon,"(54,78,54)",54;78,Even (78),"(0,0,0)",C_16,4/16,-156,0,Period-5 gate closure (Z=54) on Coord-0 C16 (4/16),[Kr] 4d10 5s2 5p6

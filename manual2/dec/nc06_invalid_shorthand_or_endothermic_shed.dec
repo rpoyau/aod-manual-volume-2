@@ -1,0 +1,9 @@
+# Negative Control 06: Fail-closed rejection of illegal a=0 shorthand elision (`manual2/dec/nc06_invalid_shorthand_or_endothermic_shed.dec`).
+
+use dec::stdlib::cluster_sadar:
+    parse_coord0_shorthand
+
+dec main() -> ():
+    # Bare a=0 states (0;1;0:6, 0;0;1:9yro) forbid elision of `;b;c:L`; bare `"0"` must fail closed.
+    let bad = parse_coord0_shorthand("0")
+    emit bad.enclosure_l

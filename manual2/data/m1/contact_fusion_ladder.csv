@@ -1,0 +1,16 @@
+rung_id,F,G,product_short,product_full,L_in_max,L_out,exoshedding_lift,Pi_F_hat,H_mu,Pi_G_hat,RD_fuse,P_D_rung,C_close_rung,S_residual,X_shedding,route_status,quarantined_note
+F01_BasicSharedHexon,1,0;1;0:6,1;1,1;1;1:6,6,6,none,6,1,6,13,78,72,6,6,retained_exo_surplus,p + n -> 1;1 (2H core closure)
+F02_TritiumShedRebalance,1;1,0;1;0:6,1;2,1;2;1:6,6,6,none,12,1,6,19,120,114,6,6,TTL_rebalance_to_2;1,1;2 -> 2;1 (3H -> 3He hinge rebalance)
+F03_DuadAlphaClosure,1;1,1;1,2;2,2;2;2:6,6,6,none,12,1,12,25,168,144,24,24,closed_duad_surplus,1;1 + 1;1 -> 2;2 (4He closed duad)
+F04_UnpinnedBerylliumSplit,2;2,2;2,4;4,4;4;4:6,6,6,none,24,1,24,49,294,300,-6,0,deficit_terminal_split,2;2 + 2;2 -> 4;4 unstable saddle (splits)
+F05_PinCurlBeryllium9,4;4,0;1;0:6,4;5,4;5;4:6,6,6,none,48,1,6,55,342,336,6,6,pin_curl_stabilized,4;4 + n -> 4;5 (9Be pin-curl bridge)
+F06_TripleAlphaHexonApex,4;4,2;2,6;6,6;6;6:6,6,6,none,48,1,24,73,450,432,18,18,hexon_apex_Gamma3,"4;4 + 2;2 -> 6;6 (12C, a = Gamma_3 = 6)"
+F07_LiftHexonToOcton,6;6,2;2,8;8,8;8;8:8,6,8,C_6->C_8,72,1,24,97,594,576,18,18,Lift_C6_to_C8_closed,"6;6 + 2;2 -> 8;8 (16O, lifts :6 -> :8)"
+F08_OctonShellClosure,8;8,2;2,10;10,10;10;10:8,8,8,none,128,1,24,153,780,768,12,12,octon_10seat_closed,8;8 + 2;2 -> 10;10 (20Ne closed octon)
+F09_OctonMidLadder,10;10,2;2,12;12,12;12;12:8,8,8,none,160,1,24,185,972,960,12,12,retained_exo_surplus,10;10 + 2;2 -> 12;12 (24Mg)
+F10_OctonApexGamma4,12;12,2;2,14;14,14;14;14:8,8,8,none,192,1,24,217,1164,1152,12,12,octon_apex_Gamma4,"12;12 + 2;2 -> 14;14 (28Si, a = Gamma_4 = 14)"
+F11_LiftOctonToDecon,14;14,2;2,16;16,16;16;16:10,8,10,C_8->C_10,224,1,24,249,1356,1344,12,12,Lift_C8_to_C10_QD0,"14;14 + 2;2 -> 16;16 (32S, lifts :8 -> :10)"
+F12_DeconSymmetryCeiling,18;18,2;2,20;20,20;20;20:10,10,10,none,360,1,24,385,1794,1782,12,12,final_a_eq_b_ceiling,"18;18 + 2;2 -> 20;20 (40Ca, 4x 5;5;0:10)"
+F13_DeconApexRebalanced,20;20,4;8,24;28,24;28;24:10,10,10,none,400,1,72,473,2172,2160,12,12,b_gt_a_decon_apex,"-> 24;28 (52Cr, a = Gamma_5 = 24, b > a)"
+F14_LiftDeconToC12Peak,24;28,2;2,26;30,26;30;26:12,10,12,C_10->C_12,520,1,24,545,2526,2520,6,6,Lift_C10_to_C12_peak,-> 26;30 (56Fe peak inside C12)
+F15_PostPeakEndoDeficit,26;30,2;2,28;32,28;32;28:12,12,12,none,672,1,24,697,2736,2748,-12,0,deficit_endothermic_check,26;30 + 2;2 -> 28;32 (S < 0 deficit)

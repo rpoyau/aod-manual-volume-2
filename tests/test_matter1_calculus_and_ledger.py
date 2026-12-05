@@ -196,6 +196,60 @@ class TestMatter1CalculusAndLedger(unittest.TestCase):
         self.assertEqual(xe_ctrl["passive_observer_trajectory_equal"], 1)
         self.assertEqual(xe_ctrl["passive_observer_rng_equal"], 1)
 
+    def test_shorthand_and_contact_fusion_ladder(self) -> None:
+        coord0 = _read_csv(M1_DIR / "coord0_enclosure_ladder.csv")
+        self.assertEqual(len(coord0), 9)
+        for r in coord0:
+            m = int(r["group_m"])
+            l_win = int(r["enclosure_L"])
+            self.assertEqual(l_win, 2 * m)
+            self.assertEqual((int(r["four_step_c"]), int(r["four_step_r"])), divmod(l_win, 4))
+            self.assertEqual(int(r["dimon_P_D"]), 3 * min(9, l_win))
+            self.assertEqual(int(r["dimon_Q_D"]), 3 * max(0, 9 - l_win))
+            self.assertEqual(r["filled_shared_core"], f"{m};{m};0:{l_win}")
+        self.assertEqual([int(r["dimon_Q_D"]) for r in coord0], [9, 3, 0, 0, 0, 0, 0, 0, 0])
+
+        elems = {int(r["z"]): r for r in _read_csv(M1_DIR / "elements_1_118_primary_ledger.csv")}
+        self.assertEqual((elems[1]["shorthand_compact"], elems[1]["shorthand_full"]), ("1", "1;0;1:6"))
+        self.assertEqual((elems[2]["shorthand_compact"], elems[2]["shorthand_full"]), ("2;2", "2;2;2:6"))
+        self.assertEqual((elems[6]["shorthand_compact"], elems[6]["shorthand_full"]), ("6;6", "6;6;6:6"))
+        self.assertEqual((elems[8]["shorthand_compact"], elems[8]["shorthand_full"]), ("8;8", "8;8;8:8"))
+        self.assertEqual((elems[16]["shorthand_compact"], elems[16]["shorthand_full"]), ("16;16", "16;16;16:10"))
+        self.assertEqual((elems[26]["shorthand_compact"], elems[26]["shorthand_full"]), ("26;30", "26;30;26:12"))
+        self.assertEqual((elems[84]["shorthand_compact"], elems[84]["shorthand_full"]), ("84;126", "84;126;84:18"))
+        self.assertEqual((elems[118]["shorthand_compact"], elems[118]["shorthand_full"]), ("118;176", "118;176;118:22"))
+
+        comp = {r["isotope_id"]: r for r in _read_csv(M1_DIR / "companion_and_target_isotopes.csv")}
+        self.assertEqual(comp["H-2"]["shorthand_compact"], "1;1")
+        self.assertEqual(comp["Po-209"]["shorthand_compact"], "84;125")
+        self.assertEqual(comp["Fl-298"]["shorthand_compact"], "114;184")
+
+        fus = _read_csv(M1_DIR / "contact_fusion_ladder.csv")
+        self.assertEqual(len(fus), 15)
+        by_rung = {r["rung_id"]: r for r in fus}
+        for r in fus:
+            pi_f = int(r["Pi_F_hat"])
+            h_mu = int(r["H_mu"])
+            pi_g = int(r["Pi_G_hat"])
+            rd_fuse = int(r["RD_fuse"])
+            self.assertEqual(h_mu, 1)
+            self.assertEqual(rd_fuse, pi_f + h_mu + pi_g)
+            s_res = int(r["S_residual"])
+            x_sh = int(r["X_shedding"])
+            self.assertEqual(s_res, int(r["P_D_rung"]) - int(r["C_close_rung"]))
+            self.assertEqual(x_sh, max(0, s_res))
+
+        lifts = [r["rung_id"] for r in fus if r["exoshedding_lift"] != "none"]
+        self.assertEqual(lifts, ["F07_LiftHexonToOcton", "F11_LiftOctonToDecon", "F14_LiftDeconToC12Peak"])
+        self.assertEqual(by_rung["F07_LiftHexonToOcton"]["exoshedding_lift"], "C_6->C_8")
+        self.assertEqual(by_rung["F11_LiftOctonToDecon"]["exoshedding_lift"], "C_8->C_10")
+        self.assertEqual(by_rung["F14_LiftDeconToC12Peak"]["exoshedding_lift"], "C_10->C_12")
+        self.assertEqual((int(by_rung["F04_UnpinnedBerylliumSplit"]["S_residual"]), int(by_rung["F04_UnpinnedBerylliumSplit"]["X_shedding"])), (-6, 0))
+        self.assertEqual((int(by_rung["F05_PinCurlBeryllium9"]["S_residual"]), int(by_rung["F05_PinCurlBeryllium9"]["X_shedding"])), (6, 6))
+        self.assertEqual((int(by_rung["F14_LiftDeconToC12Peak"]["RD_fuse"]), int(by_rung["F14_LiftDeconToC12Peak"]["S_residual"])), (545, 6))
+        self.assertEqual((int(by_rung["F15_PostPeakEndoDeficit"]["RD_fuse"]), int(by_rung["F15_PostPeakEndoDeficit"]["S_residual"]), int(by_rung["F15_PostPeakEndoDeficit"]["X_shedding"])), (697, -12, 0))
+
 
 if __name__ == "__main__":
     unittest.main()
+

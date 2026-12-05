@@ -27,4 +27,4 @@
   caption: [Manual Volume II fixture, external comparison, and hold-gate registry verified by the self-hosted pure-#raw("num") #raw("manual2-engine") (live from #raw("fixture_registry_live.csv")).],
 ) <tab:manual2-fixture-registry>
 
-#aod-provenance[#secref("manual2:scope")\; #secref("manual2:structural-spine")\; #secref("manual2:shell-architecture")\; #secref("manual2:elements-ledger")\; #secref("manual2:frg-reactions")\; #secref("manual2:ci-engine")\; #secref("manual2:state-coupled-pilots")\; #secref("manual2:heavy-metal-frg").]
+#aod-provenance[#secref("manual2:scope")\; #secref("manual2:structural-spine")\; #secref("manual2:shell-architecture")\; #secref("manual2:elements-ledger")\; #secref("manual2:frg-reactions")\; #secref("manual2:ci-engine")\; #secref("manual2:state-coupled-pilots")\; #secref("manual2:heavy-metal-frg")\; #secref("manual2:contact-fusion-ladder").]
