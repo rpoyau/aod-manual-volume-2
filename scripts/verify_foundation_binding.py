@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
-UPSTREAM_AOD_COMMIT = "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb"
+UPSTREAM_AOD_COMMIT = "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
 UPSTREAM_AOD_DEC_COMMIT = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 
 

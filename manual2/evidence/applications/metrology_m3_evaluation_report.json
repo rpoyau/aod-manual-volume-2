@@ -1,0 +1,52 @@
+{
+  "audit_sequence": [
+    {
+      "event": "native_outputs_and_detector_frozen_before_target_read",
+      "ok": true,
+      "step": 1
+    },
+    {
+      "event": "synthetic_arithmetic_and_negative_controls_verified",
+      "ok": true,
+      "step": 2
+    },
+    {
+      "event": "quarantined_qext_sources_authenticated_post_freeze",
+      "ok": true,
+      "step": 3
+    }
+  ],
+  "common_gain_countermodel_ratios_rejected": [
+    "3/22",
+    "3/35"
+  ],
+  "native_freeze": {
+    "native_freeze_verified": true,
+    "verified_native_sha256": {
+      "companion_and_target_isotopes.csv": "3b6c4e062e7831d2d95e8b723ce4f81c6e060e650cf68200d237f0e628ab27b5",
+      "coupled_heavy.json": "9fd36a8675147f067a5763206f7b0d2995e06fdbe39f8c9d2a3c25f1492b9e4b",
+      "elements_1_118_primary_ledger.csv": "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba",
+      "hydrogen_before_contact_after_trace.csv": "613a8c6c7374d07e9eb09d903499f3a71ace7bd913ace4db9683e557ccfbfc24",
+      "hydrogen_ensemble_and_wait_panel.csv": "26dac271f24d3c1ff6f3314eb2a7f4b40e8428478b194644ad7d644bfb38f21e"
+    }
+  },
+  "negative_controls": {
+    "calibration_circularity_caught": true,
+    "invalid_covariance_caught": true,
+    "native_hash_tamper_caught": true,
+    "target_substitution_error": "target_substitution_in_native_input_detected: forbidden target token '1420405751.768' in hydrogen_before_contact_after_trace.csv",
+    "target_substitution_in_native_input_caught": true
+  },
+  "physical_isotopes_evaluated_residuals": 0,
+  "physical_isotopes_withheld_count": 3,
+  "s3_quarantine_enforced": true,
+  "schema": "aod.manual2.metrology_m3.evaluation_report.v1",
+  "status": "PASS",
+  "synthetic_fixture_summary": {
+    "correlated_variance_hz2": "7/4",
+    "independent_variance_hz2": "13/4",
+    "mapped_frequency_hz": "150",
+    "signed_residual_hz": "1"
+  },
+  "withheld_reason": "spin_multiplet_and_apparatus_gain_map_unbound"
+}

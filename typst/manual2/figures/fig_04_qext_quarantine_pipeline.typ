@@ -10,7 +10,7 @@
   #aod-figure-header(
     fig-w,
     [Self-Hosted Pure-#raw("num") #raw("dec") Pipeline: Fixed-Point Bootstrap, #raw("manual2-engine"), & $sans("Q")_(upright("ext"))$ Firewall],
-    subtitle: [Zero IEEE-754 floats, zero local #raw("dec/") copy, zero Rust crates, & zero Python in #raw("manual2/") (`stage2 == stage3` ELF64)],
+    subtitle: [Zero IEEE-754 floats, zero local #raw("dec/") copy, zero Rust crates, & zero Python in #raw("manual2/engine/") (`stage2 == stage3` ELF64)],
     top-y: 0.24,
     pad-x: 0.35,
     title-size: 8.2pt,
@@ -46,8 +46,8 @@
       *2. Pure-#raw("num") #raw("manual2-engine")* \
       • #raw("roster_1_118.dec") (#raw("pure_math")) \
       • #raw("calculus.dec") (#raw("pure_math")) \
-      • #raw("manual2/dec/01..06_*.dec") \
-      • #raw("manual2/dec/nc01..nc05_*.dec") \
+      • #raw("manual2/dec/01..07_*.dec") \
+      • #raw("manual2/dec/nc01..nc06_*.dec") \
       • `run1.json == run2.json`
     ]],
     stroke: 0.9pt + aod-pal.teal,

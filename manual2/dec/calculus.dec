@@ -4,10 +4,15 @@
 use dec::stdlib::cluster_sadar:
     PI_12, RD_12, PI_33, RD_33, PI_34, RD_34,
     HeavyMetalRegime, HeavyMetalFrgRecord, SingleControlReosAudit, Po210BoundaryDecayAudit,
-    coord0_gamma_m, eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
+    coord0_gamma_m, eval_chiral_flip_kick, eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
     eval_heavy_metal_frg_awareness, eval_single_control_reos, eval_po210_boundary_decay_balance
 use dec::stdlib::q4:
     q4_flip_axis, q4_hamming
+use dec::stdlib::support:
+    proton_336, dimon_126
+use dec::stdlib::chamber:
+    WallMode, ModelProvenance, Vec3, Box3, CarrierSpec, ChamberState, SensorRegion,
+    make_carrier, concentric_box, run_chamber_committed_edges
 use local::roster_1_118:
     M2PrimitiveSpec, M2ShellTierSpec, M2PeriodBoundSpec, M2ElementSpec,
     M2CompanionSpec, M2ReactionTerm, M2ReactionSpec, M2HeavyIsoSpec, M2AlphaChainSpec,
@@ -342,6 +347,49 @@ struct M2CoupledSummary:
     q_t_3r: num
     dh_bridge_ratio: num
     th_bridge_ratio: num
+
+struct M2PairedCancelControl:
+    after_r2_j: num
+    after_r2_c: num
+    after_r2_ko: num
+    after_r2_ret_nd0: num
+    memless_kern_pos: num
+    memless_kern_neg: num
+    ret_kern_pos: num
+    ret_kern_neg: num
+    memless_inner33: num
+    ret_inner33: num
+    memless_ko: num
+    ret_ko: num
+    delta_ko: num
+
+struct M2HydrogenChamberAudit:
+    open4_dig: num
+    open4_rets: num
+    open4_hinges: num
+    open24_a_dig: num
+    open24_b_dig: num
+    open24_core_in: num
+    open24_core_out: num
+    open24_outer_bips: num
+    refl48_a_dig: num
+    refl48_core_in: num
+    refl48_outer_bips: num
+    refl48_c1_rets: num
+    refl48_c2_rets: num
+    passivity_all_equal: num
+    seat_swap_proj_equal_state_distinct: num
+    h1_flip_contrast: num
+    d2_flip_contrast: num
+    t3_h1_flip_contrast: num
+    t3_h2_flip_contrast: num
+
+struct M2SiLinearAudit:
+    state_code: num
+    interval_s: num
+    mapped_f: num
+    resid_d: num
+    var_d: num
 
 # ============================================================================
 # Section 1: Pure Integer & Rational Algebra Helpers
@@ -1675,6 +1723,26 @@ dec m2_verify_coupled_pilots_and_countermodel() -> M2CoupledSummary:
     let h2_3r = m2_eval_coupled_prep(1, 2, 1, 3, 1, 1, m2_ori_h2_3r())
     let h3_3r = m2_eval_coupled_prep(1, 3, 1, 3, 1, 1, m2_ori_h3_3r())
     assert h1_3r.cadence_q == (1 / 3) and h2_3r.cadence_q == (1 / 22) and h3_3r.cadence_q == (1 / 35)
+    assert h1_3r.outer_commit == 14904
+    # Explicit 1H 1-round (-9, +9) at 1/2 each, observer-off passivity, & orientation-reversal checks
+    let h1_p00 = m2_eval_coupled_prep(1, 1, 1, 1, 1, 1, [1, 1])
+    let h1_p01 = m2_eval_coupled_prep(1, 1, 1, 1, 1, 1, [1, -1])
+    let h1_p10 = m2_eval_coupled_prep(1, 1, 1, 1, 1, 1, [-1, 1])
+    let h1_p11 = m2_eval_coupled_prep(1, 1, 1, 1, 1, 1, [-1, -1])
+    assert h1_p00.signed_j == -9 and h1_p10.signed_j == -9 and (h1_p00.path_prob + h1_p10.path_prob) == (1 / 2)
+    assert h1_p01.signed_j == 9 and h1_p11.signed_j == 9 and (h1_p01.path_prob + h1_p11.path_prob) == (1 / 2)
+    let h1_pas = m2_eval_coupled_prep(1, 1, 1, 1, 1, 0, [-1, -1])
+    let d2_pas = m2_eval_coupled_prep(1, 2, 1, 1, 1, 0, [-1, -1, -1])
+    let t3_pas = m2_eval_coupled_prep(1, 3, 1, 1, 1, 0, [-1, -1, -1, 1])
+    assert h1_pas.outer_commit == h1_n_s.outer_commit and h1_pas.signed_j == h1_n_s.signed_j and h1_pas.path_prob == h1_n_s.path_prob
+    assert d2_pas.outer_commit == d2_n_s.outer_commit and d2_pas.signed_j == d2_n_s.signed_j and d2_pas.has_observation == 0
+    assert t3_pas.outer_commit == t3_n_s.outer_commit and t3_pas.signed_j == t3_n_s.signed_j and t3_pas.has_observation == 0
+    let d2_rev = m2_eval_coupled_prep(1, 2, 1, 1, 1, 1, [1, 1, 1])
+    let t3_rev = m2_eval_coupled_prep(1, 3, 1, 1, 1, 1, [1, 1, 1, -1])
+    assert d2_rev.signed_j == -d2_n_s.signed_j and t3_rev.signed_j == -t3_n_s.signed_j
+    let pc_ctrl = m2_eval_h1_paired_cancellation_control()
+    assert pc_ctrl.after_r2_j == 0 and pc_ctrl.after_r2_c == 18 and pc_ctrl.after_r2_ko == 10022
+    assert pc_ctrl.memless_ko == 14355 and pc_ctrl.ret_ko == 14904 and pc_ctrl.delta_ko == 549
     let nu_cs = 9192631770
     let q_cs = 1 / 21
     let dh_0 = m2_bridge_freq(nu_cs, h2_3r.cadence_q, q_cs, 1, 0) / m2_bridge_freq(nu_cs, h1_3r.cadence_q, q_cs, 1, 0)
@@ -1716,8 +1784,202 @@ dec m2_verify_coupled_pilots_and_countermodel() -> M2CoupledSummary:
     )
 
 # ============================================================================
-# Section 8: Pure-Math Quarantine Gate Predicates (Zero Float, Zero `sqrt`)
+# Section 8: Pure-Math Quarantine, Chamber, & M3 Gates (Zero Float, Zero `sqrt`)
 # ============================================================================
+
+dec m2_eval_h1_paired_cancellation_control() -> M2PairedCancelControl:
+    let empty_r: [num] = []
+    let rds = m2_build_rds_loop(1, 0, 1, empty_r)
+    let struct_rd = 69
+    let empty_nd: [M2NodeChanState] = []
+    let form = m2_init_nodes_loop(rds, 0, 2, 1004 + (2 * struct_rd), 0, empty_nd)
+    let init_st = M2CoupledRoundState(form.nodes, form.cursor, 0, 1, 0, form.contacts, 0, 0, empty_r)
+    let ori_full = m2_ori_h1_3r()
+    let st_r2 = m2_coupled_rounds_loop(0, 2, 2, 1, slice(ori_full, 0, 4), init_st)
+    let ko_r2 = (st_r2.cursor + 1) + struct_rd
+    let nd0_r2 = st_r2.nodes[0]
+    let nd1_r2 = st_r2.nodes[1]
+    assert st_r2.signed_j == 0 and st_r2.burden_c == 18 and ko_r2 == 10022
+    assert nd0_r2.resp == 9 and nd1_r2.resp == 0
+    let ret_w_pos = 1 + m2_max(0, nd0_r2.resp)
+    let ret_w_neg = 1 + m2_max(0, -nd0_r2.resp)
+    let ret_tot = ret_w_pos + ret_w_neg
+    let ret_rr = m2_round_returns_loop(st_r2.nodes, 0, 2, st_r2.cursor, 1, ori_full, st_r2.ori_pos, st_r2.path_prob, 0, empty_r, empty_r)
+    let st_r3_ret = m2_coupled_rounds_loop(2, 3, 2, 1, ori_full, st_r2)
+    let ko_ret = (st_r3_ret.cursor + 1) + struct_rd
+    let z_nodes = [
+        M2NodeChanState(nd0_r2.rd_i, 0, nd0_r2.rcd, nd0_r2.prev_refl, nd0_r2.last_refl, nd0_r2.div_acc),
+        M2NodeChanState(nd1_r2.rd_i, 0, nd1_r2.rcd, nd1_r2.prev_refl, nd1_r2.last_refl, nd1_r2.div_acc),
+    ]
+    let st_r2_zeroed = M2CoupledRoundState(
+        z_nodes,
+        st_r2.cursor,
+        st_r2.ori_pos,
+        st_r2.path_prob,
+        st_r2.inner_reclosures,
+        st_r2.contact_count,
+        st_r2.signed_j,
+        st_r2.burden_c,
+        st_r2.round0_commits,
+    )
+    let mem_rr = m2_round_returns_loop(z_nodes, 0, 2, st_r2.cursor, 1, ori_full, st_r2.ori_pos, st_r2.path_prob, 0, empty_r, empty_r)
+    let st_r3_mem = m2_coupled_rounds_loop(2, 3, 2, 1, ori_full, st_r2_zeroed)
+    let ko_mem = (st_r3_mem.cursor + 1) + struct_rd
+    assert (ret_w_pos / ret_tot) == (10 / 11) and (ret_w_neg / ret_tot) == (1 / 11)
+    assert mem_rr.commits[0] == 14222 and ret_rr.commits[0] == 14771
+    assert ko_mem == 14355 and ko_ret == 14904 and (ko_ret - ko_mem) == 549
+    M2PairedCancelControl(
+        st_r2.signed_j,
+        st_r2.burden_c,
+        ko_r2,
+        nd0_r2.resp,
+        1 / 2,
+        1 / 2,
+        ret_w_pos / ret_tot,
+        ret_w_neg / ret_tot,
+        mem_rr.commits[0],
+        ret_rr.commits[0],
+        ko_mem,
+        ko_ret,
+        ko_ret - ko_mem,
+    )
+
+dec m2_build_swapped_33_12_chamber(walls: WallMode, b: Box3, swapped_seats: num) -> ChamberState:
+    let p336 = proton_336()
+    let d126 = dimon_126()
+    let s1 = select(swapped_seats == 0, p336, d126)
+    let s2 = select(swapped_seats == 0, d126, p336)
+    let sh1 = select(swapped_seats == 0, 2, 1)
+    let sh2 = select(swapped_seats == 0, 1, 2)
+    ChamberState(
+        ModelProvenance::DeclaredSandboxNotS3Authenticated,
+        walls,
+        b,
+        0,
+        3,
+        4,
+        [
+            make_carrier(CarrierSpec(1, Vec3(26, 32, 32), Vec3(1, 0, 0), s1, sh1, 1, 3, 17)),
+            make_carrier(CarrierSpec(2, Vec3(38, 32, 32), Vec3(-1, 0, 0), s2, sh2, -1, 3, 31)),
+        ],
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    )
+
+dec m2_verify_hydrogen_chamber_and_chiral_controls() -> M2HydrogenChamberAudit:
+    let s_core = SensorRegion(0, concentric_box(32, 32, 32, 4))
+    let s_outer = SensorRegion(3, concentric_box(32, 32, 32, 24))
+    let open_a = m2_build_swapped_33_12_chamber(WallMode::Open, Box3(0, 64, 0, 64, 0, 64), 0)
+    let open_b = m2_build_swapped_33_12_chamber(WallMode::Open, Box3(0, 64, 0, 64, 0, 64), 1)
+    let refl_a = m2_build_swapped_33_12_chamber(WallMode::Reflective, Box3(20, 44, 20, 44, 20, 44), 0)
+    let c4_on = run_chamber_committed_edges(open_a, 4, s_outer, 1)
+    let c4_off = run_chamber_committed_edges(open_a, 4, s_outer, 0)
+    let o24_core_on = run_chamber_committed_edges(open_a, 24, s_core, 1)
+    let o24_core_off = run_chamber_committed_edges(open_a, 24, s_core, 0)
+    let o24_out_on = run_chamber_committed_edges(open_a, 24, s_outer, 1)
+    let o24_out_off = run_chamber_committed_edges(open_a, 24, s_outer, 0)
+    let o24_b_on = run_chamber_committed_edges(open_b, 24, s_outer, 1)
+    let o24_b_off = run_chamber_committed_edges(open_b, 24, s_outer, 0)
+    let r48_core_on = run_chamber_committed_edges(refl_a, 48, s_core, 1)
+    let r48_core_off = run_chamber_committed_edges(refl_a, 48, s_core, 0)
+    let r48_out_on = run_chamber_committed_edges(refl_a, 48, s_outer, 1)
+    let r48_out_off = run_chamber_committed_edges(refl_a, 48, s_outer, 0)
+    let pass_ok = (c4_on.committed_edges == c4_off.committed_edges) and (o24_core_on.committed_edges == o24_core_off.committed_edges) and (o24_out_on.committed_edges == o24_out_off.committed_edges) and (o24_b_on.committed_edges == o24_b_off.committed_edges) and (r48_core_on.committed_edges == r48_core_off.committed_edges) and (r48_out_on.committed_edges == r48_out_off.committed_edges)
+    assert pass_ok
+    assert c4_on.digest == 423788896292106241 and c4_on.final_state.total_returns == 0 and c4_on.final_state.total_hinges == 2
+    assert o24_out_on.digest == 98019625432846622 and o24_b_on.digest == 655664493595914174
+    let seat_ok = (o24_out_on.committed_edges == o24_b_on.committed_edges) and (o24_out_on.digest != o24_b_on.digest)
+    assert seat_ok
+    assert o24_core_on.tally.inward_count == 2 and o24_core_on.tally.outward_count == 2 and o24_out_on.tally.certified_bip_count == 1
+    assert r48_out_on.digest == 521326847373195152 and r48_core_on.tally.inward_count == 4 and r48_out_on.tally.certified_bip_count == 3
+    let rc1 = r48_out_on.final_state.carriers[0]
+    let rc2 = r48_out_on.final_state.carriers[1]
+    assert rc1.returns == 1 and rc2.returns == 2
+    assert r48_out_on.bip_certificates[0].tick == 21 and r48_out_on.bip_certificates[1].tick == 37 and r48_out_on.bip_certificates[2].tick == 40
+    let k_h1 = eval_chiral_flip_kick(549 / 1820, 4, -1, 61, 9)
+    let k_d2 = eval_chiral_flip_kick(11 / 60, 4, -1, 99, 9)
+    let k_t3_1 = eval_chiral_flip_kick(1503 / 13904, 4, -1, 167, 9)
+    let k_t3_2 = eval_chiral_flip_kick(336 / 3127, 4, -1, 168, 9)
+    assert k_h1.delta_shell == (549 / 1820) and k_d2.delta_shell == (11 / 60)
+    assert k_t3_1.delta_shell == (1503 / 13904) and k_t3_2.delta_shell == (336 / 3127)
+    M2HydrogenChamberAudit(
+        c4_on.digest,
+        c4_on.final_state.total_returns,
+        c4_on.final_state.total_hinges,
+        o24_out_on.digest,
+        o24_b_on.digest,
+        o24_core_on.tally.inward_count,
+        o24_core_on.tally.outward_count,
+        o24_out_on.tally.certified_bip_count,
+        r48_out_on.digest,
+        r48_core_on.tally.inward_count,
+        r48_out_on.tally.certified_bip_count,
+        rc1.returns,
+        rc2.returns,
+        select(pass_ok, 1, 0),
+        select(seat_ok, 1, 0),
+        k_h1.delta_shell,
+        k_d2.delta_shell,
+        k_t3_1.delta_shell,
+        k_t3_2.delta_shell,
+    )
+
+dec m2_eval_m3_si_linear(a_cyc: num, r_cyc: num, f_hz: num, m_hz: num, matched: num, var_f: num, var_m: num, cov_fm: num) -> M2SiLinearAudit:
+    assert (not has_hinge(a_cyc)) and (not has_hinge(r_cyc)) and (not has_hinge(f_hz)) and (not has_hinge(m_hz))
+    assert (matched == 0 or matched == 1) and var_f >= 0 and var_m >= 0
+    assert (cov_fm * cov_fm) <= (var_f * var_m)
+    select(
+        (matched == 0) or (r_cyc <= 0) or (f_hz <= 0),
+        M2SiLinearAudit(0, 0, 0, 0, 0),
+        m2_eval_m3_si_linear_active(a_cyc, r_cyc, f_hz, m_hz, var_f, var_m, cov_fm),
+    )
+
+dec m2_eval_m3_si_linear_active(a_cyc: num, r_cyc: num, f_hz: num, m_hz: num, var_f: num, var_m: num, cov_fm: num) -> M2SiLinearAudit:
+    let adv_quot = a_cyc / r_cyc
+    let iv_s = r_cyc / f_hz
+    let f_map = adv_quot * f_hz
+    let res_d = f_map - m_hz
+    let var_d = (adv_quot * adv_quot * var_f) + var_m - (2 * adv_quot * cov_fm)
+    assert var_d >= 0
+    M2SiLinearAudit(1, iv_s, f_map, res_d, var_d)
+
+dec m2_verify_m3_synthetic_control() -> M2SiLinearAudit:
+    let corr = m2_eval_m3_si_linear(3, 2, 100, 149, 1, 1, 1, 1 / 2)
+    let indep = m2_eval_m3_si_linear(3, 2, 100, 149, 1, 1, 1, 0)
+    let w_unm = m2_eval_m3_si_linear(3, 2, 100, 149, 0, 1, 1, 0)
+    let w_zr = m2_eval_m3_si_linear(3, 0, 100, 149, 1, 1, 1, 0)
+    assert corr.state_code == 1 and corr.interval_s == (1 / 50) and corr.mapped_f == 150 and corr.resid_d == 1 and corr.var_d == (7 / 4)
+    assert indep.state_code == 1 and indep.var_d == (13 / 4)
+    assert w_unm.state_code == 0 and w_zr.state_code == 0
+    corr
+
+dec m2_count_z_occ_loop(zs: [num], target_z: num, idx: num, n: num, acc: num) -> num:
+    select(
+        idx >= n,
+        acc,
+        m2_count_z_occ_loop(zs, target_z, idx + 1, n, acc + select(zs[idx] == target_z, 1, 0)),
+    )
+
+dec m2_assert_unique_z_loop(zs: [num], target_z: num) -> num:
+    select(
+        target_z > 118,
+        1,
+        m2_assert_unique_z_step(zs, target_z),
+    )
+
+dec m2_assert_unique_z_step(zs: [num], target_z: num) -> num:
+    assert m2_count_z_occ_loop(zs, target_z, 0, len(zs), 0) == 1
+    m2_assert_unique_z_loop(zs, target_z + 1)
+
+dec m2_assert_unique_z_1_118(zs: [num]) -> num:
+    assert len(zs) == 118
+    m2_assert_unique_z_loop(zs, 1)
 
 dec m2_half_last_digit_compatible(var_q: num, quoted_sigma: num, quantum: num) -> num:
     assert (not has_hinge(var_q)) and (not has_hinge(quoted_sigma)) and (not has_hinge(quantum))

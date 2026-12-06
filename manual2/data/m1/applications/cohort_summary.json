@@ -1,0 +1,352 @@
+{
+  "cohorts": [
+    {
+      "cohort_id": "primary_roster_118",
+      "declared_denominator": 118,
+      "description": "Primary Z=1..118 Coord-0/FRG anchors",
+      "distinct_z_count": 118,
+      "note": "77 stbl + 41 radioactive; 0 overlap with companion_10",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 118,
+          "exact": "118/118",
+          "numerator": 118
+        },
+        "physically_admitted": {
+          "denominator": 118,
+          "exact": "0/118",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 118,
+          "exact": "118/118",
+          "numerator": 118
+        },
+        "reproducible": {
+          "denominator": 118,
+          "exact": "118/118",
+          "numerator": 118
+        },
+        "reviewed": {
+          "denominator": 118,
+          "exact": "118/118",
+          "numerator": 118
+        },
+        "state_matched_comparison": {
+          "denominator": 118,
+          "exact": "0/118",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 236
+    },
+    {
+      "cohort_id": "reference_bare_neutral_236",
+      "declared_denominator": 236,
+      "description": "236-slot bare/neutral 1-round matrix",
+      "distinct_z_count": 118,
+      "note": "6 executed Z=1..3 (H-1,He-4,Li-7) + 230 prepared",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 236,
+          "exact": "6/236",
+          "numerator": 6
+        },
+        "physically_admitted": {
+          "denominator": 236,
+          "exact": "0/236",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 236,
+          "exact": "236/236",
+          "numerator": 236
+        },
+        "reproducible": {
+          "denominator": 236,
+          "exact": "6/236",
+          "numerator": 6
+        },
+        "reviewed": {
+          "denominator": 236,
+          "exact": "6/236",
+          "numerator": 6
+        },
+        "state_matched_comparison": {
+          "denominator": 236,
+          "exact": "0/236",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 12
+    },
+    {
+      "cohort_id": "light_coupled_pilots",
+      "declared_denominator": 11,
+      "description": "Light H/D/T 1r(6)+2r(2)+3r(3) pilots",
+      "distinct_z_count": 1,
+      "note": "2 H-1 1r keys shared with ref236 -> 10 unique Z=1..3 1r",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 11,
+          "exact": "11/11",
+          "numerator": 11
+        },
+        "physically_admitted": {
+          "denominator": 11,
+          "exact": "0/11",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 11,
+          "exact": "11/11",
+          "numerator": 11
+        },
+        "reproducible": {
+          "denominator": 11,
+          "exact": "11/11",
+          "numerator": 11
+        },
+        "reviewed": {
+          "denominator": 11,
+          "exact": "11/11",
+          "numerator": 11
+        },
+        "state_matched_comparison": {
+          "denominator": 11,
+          "exact": "0/11",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 78
+    },
+    {
+      "cohort_id": "companion_10",
+      "declared_denominator": 10,
+      "description": "9 AME/NUBASE companions + Fl-298 target",
+      "distinct_z_count": 7,
+      "note": "6 stbl + 3 radioactive + 1 Fl-298 ABSENT kept in denom",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 10,
+          "exact": "10/10",
+          "numerator": 10
+        },
+        "physically_admitted": {
+          "denominator": 10,
+          "exact": "0/10",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 10,
+          "exact": "10/10",
+          "numerator": 10
+        },
+        "reproducible": {
+          "denominator": 10,
+          "exact": "10/10",
+          "numerator": 10
+        },
+        "reviewed": {
+          "denominator": 10,
+          "exact": "10/10",
+          "numerator": 10
+        },
+        "state_matched_comparison": {
+          "denominator": 10,
+          "exact": "0/10",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 20
+    },
+    {
+      "cohort_id": "heavy_frg_23",
+      "declared_denominator": 23,
+      "description": "Sec. 7 heavy FRG + Op=1 + passivity",
+      "distinct_z_count": 16,
+      "note": "13 primary + 5 companion + 5 extra (incl. Pb-231 ctrl)",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 23,
+          "exact": "23/23",
+          "numerator": 23
+        },
+        "physically_admitted": {
+          "denominator": 23,
+          "exact": "0/23",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 23,
+          "exact": "23/23",
+          "numerator": 23
+        },
+        "reproducible": {
+          "denominator": 23,
+          "exact": "23/23",
+          "numerator": 23
+        },
+        "reviewed": {
+          "denominator": 23,
+          "exact": "23/23",
+          "numerator": 23
+        },
+        "state_matched_comparison": {
+          "denominator": 23,
+          "exact": "0/23",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 46
+    },
+    {
+      "cohort_id": "heavy_coupled_5",
+      "declared_denominator": 5,
+      "description": "Heavy coupled Xe-132, Pb-206, Po-210",
+      "distinct_z_count": 3,
+      "note": "Po-210/Pb-206 (250,268) scalar collision + Xe 2r ctrl",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 5,
+          "exact": "5/5",
+          "numerator": 5
+        },
+        "physically_admitted": {
+          "denominator": 5,
+          "exact": "0/5",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 5,
+          "exact": "5/5",
+          "numerator": 5
+        },
+        "reproducible": {
+          "denominator": 5,
+          "exact": "5/5",
+          "numerator": 5
+        },
+        "reviewed": {
+          "denominator": 5,
+          "exact": "5/5",
+          "numerator": 5
+        },
+        "state_matched_comparison": {
+          "denominator": 5,
+          "exact": "0/5",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 8
+    },
+    {
+      "cohort_id": "hydrogen_applications_4",
+      "declared_denominator": 4,
+      "description": "R04 1H/2H/3H free-run + 3:3/1:2 chamber",
+      "distinct_z_count": 1,
+      "note": "1 sandbox chamber executed; 3 free-run raw-driver held",
+      "stages_non_additive": {
+        "executed": {
+          "denominator": 4,
+          "exact": "1/4",
+          "numerator": 1
+        },
+        "physically_admitted": {
+          "denominator": 4,
+          "exact": "0/4",
+          "numerator": 0
+        },
+        "prepared": {
+          "denominator": 4,
+          "exact": "4/4",
+          "numerator": 4
+        },
+        "reproducible": {
+          "denominator": 4,
+          "exact": "1/4",
+          "numerator": 1
+        },
+        "reviewed": {
+          "denominator": 4,
+          "exact": "4/4",
+          "numerator": 4
+        },
+        "state_matched_comparison": {
+          "denominator": 4,
+          "exact": "0/4",
+          "numerator": 0
+        }
+      },
+      "subordinate_runs_total": 8
+    }
+  ],
+  "deduplicated_union": {
+    "declared_denominator": 405,
+    "executed": 172,
+    "physically_admitted": 0,
+    "prepared": 405,
+    "reproducible": 172,
+    "reviewed": 175,
+    "state_matched_comparison": 0,
+    "unexecuted_breakdown": {
+      "hydrogen_free_run_raw_driver_missing": 3,
+      "reference_bare_neutral_236_unscheduled_z4_to_z118": 230,
+      "total_unexecuted": 233
+    }
+  },
+  "element_coverage": {
+    "distinct_z_covered": 118,
+    "duplicate_z_count": 0,
+    "even_n34_count": 92,
+    "frg_positive_shedding_z_list": [
+      14,
+      24,
+      36,
+      50,
+      66,
+      84,
+      104
+    ],
+    "missing_z_count": 0,
+    "odd_n34_count": 26,
+    "z_max": 118,
+    "z_min": 1
+  },
+  "manual2_base_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+  "overlap_reconciliation": {
+    "deduplicated_unique_case_keys": 405,
+    "raw_cohort_slot_sum": 407,
+    "shared_case_key_count": 2,
+    "shared_case_keys_by_reference": [
+      "REF236-Z001-A001-bare <-> LIGHT-1R-H1-bare",
+      "REF236-Z001-A001-neutral <-> LIGHT-1R-H1-neutral"
+    ],
+    "unique_1round_light_setups_z1_to_z3": 10,
+    "unique_za_nuclide_identities_across_ledgers_and_heavy_frg": 133
+  },
+  "pinned_sources": {
+    "companion_and_target_isotopes_csv_sha256": "3b6c4e062e7831d2d95e8b723ce4f81c6e060e650cf68200d237f0e628ab27b5",
+    "companion_rows": 10,
+    "elements_1_118_primary_ledger_csv_sha256": "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba",
+    "elements_1_118_primary_ledger_git_blob": "3dea67008877689fe46c277bf226c45f92cb1504",
+    "primary_rows": 118,
+    "reaction_balance_rows": 8
+  },
+  "schema": "aod.manual2.elements_cohort_reconciliation.v1",
+  "source_token_and_stoichiometry_accounting": {
+    "companion_10_absent_target_ids": [
+      "Fl-298"
+    ],
+    "companion_10_ame_nubase_matched_count": 9,
+    "companion_10_nubase_stbl_token_count": 6,
+    "primary_118_nubase_finite_halflife_token_count": 41,
+    "primary_118_nubase_stbl_token_count": 77,
+    "qext_heavy_quarantined_observations_null_residual": 8,
+    "stoichiometric_carrier_reactions_exact": 8,
+    "stoichiometric_heavy_alpha_chains_exact": 5,
+    "stoichiometry_distinct_from_witnessed_decay": true,
+    "witnessed_native_nuclear_decay_transitions": 0
+  },
+  "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+}

@@ -1,0 +1,127 @@
+{
+  "contract": "aod.markov.fixture.v1",
+  "matched_isotopes": {
+    "current/1H": {
+      "bin_count": 2,
+      "bins": [
+        {
+          "count": 2,
+          "label": -9,
+          "mass": "1/2"
+        },
+        {
+          "count": 2,
+          "label": 9,
+          "mass": "1/2"
+        }
+      ],
+      "manual2_case_id": "1H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 4,
+      "variance": "81"
+    },
+    "current/2H": {
+      "bin_count": 4,
+      "bins": [
+        {
+          "count": 2,
+          "label": -70,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": -52,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": 52,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": 70,
+          "mass": "1/4"
+        }
+      ],
+      "manual2_case_id": "2H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 8,
+      "variance": "3802"
+    },
+    "current/3H": {
+      "bin_count": 8,
+      "bins": [
+        {
+          "count": 2,
+          "label": -207,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -189,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -85,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -67,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 67,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 85,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 189,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 207,
+          "mass": "1/8"
+        }
+      ],
+      "manual2_case_id": "3H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 16,
+      "variance": "22571"
+    }
+  },
+  "matched_observable": "conditional_1round_post_formation_signed_contact_current_J",
+  "negative_control": {
+    "mutation": "current/1H bin[0].label -9 -> -11",
+    "rejected": true
+  },
+  "producers": {
+    "analytical_reference": {
+      "cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
+      "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
+      "package_path": "markov/",
+      "repository": "https://github.com/rpoyau/aod",
+      "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+    },
+    "native_manual2": {
+      "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
+      "case_records_sha256": "f80283c58514a2ede37b222e4aac97432a683855c3ceb53ddaedfd25be14725f",
+      "driver": "manual2/dec/calculus.dec:m2_eval_light_ensemble",
+      "repository": "https://github.com/rpoyau/aod-manual-volume-2"
+    }
+  },
+  "schema": "aod.manual2.markov_isotope_parity_witness.v1",
+  "scope_note": "1-round conditional post-formation signed current parity establishes neither atomic hyperfine Hz endpoints nor molecular formation.",
+  "setup_path": "manual2/evidence/applications/markov_shared_setup.json",
+  "setup_sha256": "69ec44e133df037cc4c22c7f2dc28079c96f6e658b9026b8aef0463c9a6a21a8",
+  "status": "PASS"
+}

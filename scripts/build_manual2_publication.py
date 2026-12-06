@@ -91,8 +91,15 @@ def compute_manual2_sources_digest(root: Path) -> tuple[str, list[str]]:
     files.extend(sorted((root / "typst" / "manual2" / "appendices").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "figures").glob("*.typ")))
     files.extend(sorted((root / "manual2" / "data" / "m1").glob("*.csv")))
+    apps_m1_dir = root / "manual2" / "data" / "m1" / "applications"
+    if apps_m1_dir.is_dir():
+        files.extend(sorted(apps_m1_dir.glob("*.csv")))
+        files.extend(sorted(apps_m1_dir.glob("*.json")))
     files.extend(sorted((root / "manual2" / "data" / "m1" / "heavy_metals").glob("*.json")))
     files.extend(sorted((root / "manual2" / "data" / "qext").glob("*.csv")))
+    apps_ev_dir = root / "manual2" / "evidence" / "applications"
+    if apps_ev_dir.is_dir():
+        files.extend(sorted(apps_ev_dir.glob("*.json")))
 
     h = hashlib.sha256()
     rel_list: list[str] = []

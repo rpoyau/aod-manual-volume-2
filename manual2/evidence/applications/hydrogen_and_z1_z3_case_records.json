@@ -1,0 +1,1298 @@
+{
+  "cases": [
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [
+          "H2-two-center",
+          "HD-two-center",
+          "LiH-two-center"
+        ],
+        "last_recorded_conditional_cut": 5689,
+        "missing_prerequisite": "unparameterized_raw_atomic_driver_missing",
+        "multi_baryon_core_tree_certificate": "not_required_A1",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": true,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "1H-neutral-free-run",
+      "ensemble": {
+        "exact_total_mass": "1/1",
+        "mean_J": "0/1",
+        "method": "exact_path_enumeration",
+        "outcome_bins": [
+          {
+            "burden_c": 9,
+            "cadence": "undefined",
+            "exact_mass": "1/2",
+            "outer_commit": 5689,
+            "path_count": 2,
+            "signed_j": -9
+          },
+          {
+            "burden_c": 9,
+            "cadence": "undefined",
+            "exact_mass": "1/2",
+            "outer_commit": 5689,
+            "path_count": 2,
+            "signed_j": 9
+          }
+        ],
+        "path_count": 4,
+        "undefined_values": [
+          "inter_return_cadence:single_return_in_window"
+        ],
+        "var_J": "81/1"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": "0.002",
+        "external_value_hz": "1420405751.768",
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=1,A=1,E=1:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "Z=1,A=1,E=1:ground_hyperfine_endpoints",
+          "unperturbed_ground_state_hyperfine_frequency",
+          "hellwig1970"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "missing_premise",
+        "inter_return_cadence": null,
+        "inter_return_cadence_reason": "single_return_in_window",
+        "missing_premise": "unparameterized_raw_atomic_driver_missing",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 9,
+        "committed_contacts": 6,
+        "conditional_pilot_run_id": "run_m2_coupled_Z1_A1_E1_seed20261111",
+        "free_running_raw_atomic_run_id": null,
+        "inner_reclosures": 2,
+        "inter_return_cadence": null,
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          9,
+          -9
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          1285,
+          5689
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": "549/1820",
+        "reference_returns_in_window": 1,
+        "scheduled_outer_stopping_cut": 5689,
+        "signed_current_J": 9
+      },
+      "preparation": {
+        "A": 1,
+        "E": 1,
+        "Z": 1,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          1,
+          0,
+          1
+        ],
+        "case_id": "1H-neutral-free-run",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 0,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z1_A1_E1",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "none_n34_zero",
+          "manual2/data/m1/primitives_support_table.csv:1:2(RD=9)"
+        ],
+        "constituent_instance_ids": [
+          "H1-inst-alpha:p33_1+e12_1",
+          "H1-inst-beta:p33_2+e12_2"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "61",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 69
+        },
+        "electronic_state": "neutral_coord0_ground_candidate",
+        "initial_memory": "ring_rcd_initialized_at_cursor_1286",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 34,
+        "window_endpoints": [
+          1285,
+          5689
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [
+          "HD-two-center"
+        ],
+        "last_recorded_conditional_cut": 29305,
+        "missing_prerequisite": "unparameterized_raw_atomic_driver_missing",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": true,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "2H-neutral-free-run",
+      "ensemble": {
+        "exact_total_mass": "1/1",
+        "mean_J": "0/1",
+        "method": "exact_path_enumeration",
+        "outcome_bins": [
+          {
+            "burden_c": 70,
+            "cadence": "1/7",
+            "exact_mass": "1/4",
+            "outer_commit": 29305,
+            "path_count": 2,
+            "signed_j": -70
+          },
+          {
+            "burden_c": 70,
+            "cadence": "1/7",
+            "exact_mass": "1/4",
+            "outer_commit": 29305,
+            "path_count": 2,
+            "signed_j": -52
+          },
+          {
+            "burden_c": 70,
+            "cadence": "1/7",
+            "exact_mass": "1/4",
+            "outer_commit": 29305,
+            "path_count": 2,
+            "signed_j": 52
+          },
+          {
+            "burden_c": 70,
+            "cadence": "1/7",
+            "exact_mass": "1/4",
+            "outer_commit": 29305,
+            "path_count": 2,
+            "signed_j": 70
+          }
+        ],
+        "path_count": 8,
+        "undefined_values": [],
+        "var_J": "3802/1"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": "0.0017",
+        "external_value_hz": "327384352.5222",
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=1,A=2,E=1:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "Z=1,A=2,E=1:ground_hyperfine_endpoints",
+          "unperturbed_ground_state_hyperfine_frequency",
+          "wineland-ramsey1972_shared_H1_ref"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "missing_premise",
+        "inter_return_cadence": "1/7",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "unparameterized_raw_atomic_driver_missing",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 70,
+        "committed_contacts": 9,
+        "conditional_pilot_run_id": "run_m2_coupled_Z1_A2_E1_seed20261111",
+        "free_running_raw_atomic_run_id": null,
+        "inner_reclosures": 3,
+        "inter_return_cadence": "1/7",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          -52,
+          61,
+          -9
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          1833,
+          29305
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": "11/60",
+        "reference_returns_in_window": 7,
+        "scheduled_outer_stopping_cut": 29305,
+        "signed_current_J": 70
+      },
+      "preparation": {
+        "A": 2,
+        "E": 1,
+        "Z": 1,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          1,
+          1,
+          1
+        ],
+        "case_id": "2H-neutral-free-run",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 0,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z1_A2_E1",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "manual2/data/m1/primitives_support_table.csv:1:2(RD=9)"
+        ],
+        "constituent_instance_ids": [
+          "D2-inst-alpha:p33_1+n34_1+e12_1"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "99",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 205
+        },
+        "electronic_state": "neutral_coord0_ground_candidate",
+        "initial_memory": "ring_rcd_initialized_at_cursor_1834",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 102,
+        "window_endpoints": [
+          1833,
+          29305
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [],
+        "last_recorded_conditional_cut": 40401,
+        "missing_prerequisite": "unparameterized_raw_atomic_driver_missing",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": true,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "3H-neutral-free-run",
+      "ensemble": {
+        "exact_total_mass": "1/1",
+        "mean_J": "0/1",
+        "method": "exact_path_enumeration",
+        "outcome_bins": [
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": -207
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": -189
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": -85
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": -67
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": 67
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": 85
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": 189
+          },
+          {
+            "burden_c": 207,
+            "cadence": "1/10",
+            "exact_mass": "1/8",
+            "outer_commit": 40401,
+            "path_count": 2,
+            "signed_j": 207
+          }
+        ],
+        "path_count": 16,
+        "undefined_values": [],
+        "var_J": "22571/1"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": "0.007",
+        "external_value_hz": "1516701470.775",
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=1,A=3,E=1:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "Z=1,A=3,E=1:ground_hyperfine_endpoints",
+          "unperturbed_ground_state_hyperfine_frequency",
+          "mathur1967_untranscribed;kramida2010_rescaled"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "missing_premise",
+        "inter_return_cadence": "1/10",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "unparameterized_raw_atomic_driver_missing",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 207,
+        "committed_contacts": 12,
+        "conditional_pilot_run_id": "run_m2_coupled_Z1_A3_E1_seed20261111",
+        "free_running_raw_atomic_run_id": null,
+        "inner_reclosures": 4,
+        "inter_return_cadence": "1/10",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          -70,
+          -76,
+          137,
+          9
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          2381,
+          40401
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": "1503/13904_or_336/3127",
+        "reference_returns_in_window": 10,
+        "scheduled_outer_stopping_cut": 40401,
+        "signed_current_J": 189
+      },
+      "preparation": {
+        "A": 3,
+        "E": 1,
+        "Z": 1,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          1,
+          2,
+          1
+        ],
+        "case_id": "3H-neutral-free-run",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 0,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z1_A3_E1",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "manual2/data/m1/primitives_support_table.csv:1:2(RD=9)"
+        ],
+        "constituent_instance_ids": [
+          "T3-inst-alpha:p33_1+n34_2+e12_1"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "167_or_168",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 341
+        },
+        "electronic_state": "neutral_coord0_ground_candidate",
+        "initial_memory": "ring_rcd_initialized_at_cursor_2382",
+        "nuclear_state": "ground_reference_conditional_Hmu_1_or_2",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 170,
+        "window_endpoints": [
+          2381,
+          40401
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [
+          "vol3_closed_shell_inert_control"
+        ],
+        "last_recorded_conditional_cut": 40749,
+        "missing_prerequisite": "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": true,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "4He-neutral-handoff",
+      "ensemble": {
+        "exact_total_mass": "1/64",
+        "mean_J": "268/1",
+        "method": "seeded_single_path_with_passivity_replay",
+        "outcome_bins": [],
+        "path_count": 1,
+        "undefined_values": [],
+        "var_J": "unenumerated_64_paths"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": null,
+        "external_value_hz": null,
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=2,A=4,E=2:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "no_hyperfine_target_bound",
+          "none",
+          "none"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "conditional_pilot_executed",
+        "inter_return_cadence": "1/10",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "scheduled_outer_cut_not_independent_closure",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 268,
+        "committed_contacts": 18,
+        "conditional_pilot_run_id": "run_m2_coupled_Z2_A4_E2_seed20261111",
+        "free_running_raw_atomic_run_id": "not_requested_bare_or_handoff_slot",
+        "inner_reclosures": 6,
+        "inter_return_cadence": "1/10",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          -52,
+          0,
+          -76,
+          137,
+          0,
+          -9
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          2661,
+          40749
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": "0/1",
+        "reference_returns_in_window": 10,
+        "scheduled_outer_stopping_cut": 40749,
+        "signed_current_J": 268
+      },
+      "preparation": {
+        "A": 4,
+        "E": 2,
+        "Z": 2,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          2,
+          2,
+          2
+        ],
+        "case_id": "4He-neutral-handoff",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 0,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z2_A4_E2",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "manual2/data/m1/primitives_support_table.csv:1:2(RD=9)"
+        ],
+        "constituent_instance_ids": [
+          "He4-inst-alpha:p33_2+n34_2+e12_2"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "197_min_199_tree",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 409
+        },
+        "electronic_state": "neutral_coord0_ground_candidate",
+        "initial_memory": "ring_rcd_initialized_at_cursor_2662",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 204,
+        "window_endpoints": [
+          2661,
+          40749
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [
+          "LiH-two-center"
+        ],
+        "last_recorded_conditional_cut": 42465,
+        "missing_prerequisite": "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": true,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "7Li-neutral-handoff",
+      "ensemble": {
+        "exact_total_mass": "1/1024",
+        "mean_J": "-24/1",
+        "method": "seeded_single_path_with_passivity_replay",
+        "outcome_bins": [],
+        "path_count": 1,
+        "undefined_values": [],
+        "var_J": "unenumerated_1024_paths"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": null,
+        "external_value_hz": null,
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=3,A=7,E=3:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "no_hyperfine_target_bound",
+          "none",
+          "none"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "conditional_pilot_executed",
+        "inter_return_cadence": "1/10",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "scheduled_outer_cut_not_independent_closure",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 268,
+        "committed_contacts": 30,
+        "conditional_pilot_run_id": "run_m2_coupled_Z3_A7_E3_seed20261111",
+        "free_running_raw_atomic_run_id": "not_requested_bare_or_handoff_slot",
+        "inner_reclosures": 10,
+        "inter_return_cadence": "1/10",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          -70,
+          61,
+          -61,
+          198,
+          -137,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          4037,
+          42465
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": "0/1",
+        "reference_returns_in_window": 10,
+        "scheduled_outer_stopping_cut": 42465,
+        "signed_current_J": -24
+      },
+      "preparation": {
+        "A": 7,
+        "E": 3,
+        "Z": 3,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          3,
+          4,
+          3
+        ],
+        "case_id": "7Li-neutral-handoff",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 0,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z3_A7_E3",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "manual2/data/m1/primitives_support_table.csv:1:2(RD=9)"
+        ],
+        "constituent_instance_ids": [
+          "Li7-inst-alpha:p33_3+n34_4+e12_3"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "363_min_368_tree",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 749
+        },
+        "electronic_state": "neutral_coord0_ground_candidate",
+        "initial_memory": "ring_rcd_initialized_at_cursor_4038",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 374,
+        "window_endpoints": [
+          4037,
+          42465
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [],
+        "last_recorded_conditional_cut": 4910,
+        "missing_prerequisite": "scheduled_outer_cut_only",
+        "multi_baryon_core_tree_certificate": "not_required_A1",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": false,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "1H-bare-pilot",
+      "ensemble": {
+        "exact_total_mass": "1/2",
+        "mean_J": "0/1",
+        "method": "seeded_single_path_with_passivity_replay",
+        "outcome_bins": [],
+        "path_count": 1,
+        "undefined_values": [
+          "inter_return_cadence:single_return_in_window"
+        ],
+        "var_J": "0/1"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": null,
+        "external_value_hz": null,
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=1,A=1,E=0:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "no_hyperfine_target_bound",
+          "none",
+          "none_bare_ion"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "conditional_pilot_executed",
+        "inter_return_cadence": null,
+        "inter_return_cadence_reason": "single_return_in_window",
+        "missing_premise": "scheduled_outer_cut_not_independent_closure",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 0,
+        "committed_contacts": 0,
+        "conditional_pilot_run_id": "run_m2_coupled_Z1_A1_E0_seed20261111",
+        "free_running_raw_atomic_run_id": "not_requested_bare_or_handoff_slot",
+        "inner_reclosures": 1,
+        "inter_return_cadence": null,
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          0
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          1125,
+          4910
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": null,
+        "reference_returns_in_window": 1,
+        "scheduled_outer_stopping_cut": 4910,
+        "signed_current_J": 0
+      },
+      "preparation": {
+        "A": 1,
+        "E": 0,
+        "Z": 1,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          1,
+          0,
+          0
+        ],
+        "case_id": "1H-bare-pilot",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 1,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z1_A1_E0",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "none_n34_zero",
+          "none_bare_core"
+        ],
+        "constituent_instance_ids": [
+          "H1-bare-p33_1"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "61",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 61
+        },
+        "electronic_state": "bare_nuclear_core",
+        "initial_memory": "ring_rcd_initialized_at_cursor_1126",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 30,
+        "window_endpoints": [
+          1125,
+          4910
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [],
+        "last_recorded_conditional_cut": 40661,
+        "missing_prerequisite": "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": false,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "4He-bare-pilot",
+      "ensemble": {
+        "exact_total_mass": "1/16",
+        "mean_J": "198/1",
+        "method": "seeded_single_path_with_passivity_replay",
+        "outcome_bins": [],
+        "path_count": 1,
+        "undefined_values": [],
+        "var_J": "unenumerated_16_paths"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": null,
+        "external_value_hz": null,
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=2,A=4,E=0:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "no_hyperfine_target_bound",
+          "none",
+          "none_bare_ion"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "conditional_pilot_executed",
+        "inter_return_cadence": "1/10",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "scheduled_outer_cut_not_independent_closure",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 198,
+        "committed_contacts": 12,
+        "conditional_pilot_run_id": "run_m2_coupled_Z2_A4_E0_seed20261111",
+        "free_running_raw_atomic_run_id": "not_requested_bare_or_handoff_slot",
+        "inner_reclosures": 4,
+        "inter_return_cadence": "1/10",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          0,
+          -61,
+          -76,
+          137
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          2589,
+          40661
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": null,
+        "reference_returns_in_window": 10,
+        "scheduled_outer_stopping_cut": 40661,
+        "signed_current_J": 198
+      },
+      "preparation": {
+        "A": 4,
+        "E": 0,
+        "Z": 2,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          2,
+          2,
+          0
+        ],
+        "case_id": "4He-bare-pilot",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 2,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z2_A4_E0",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "none_bare_core"
+        ],
+        "constituent_instance_ids": [
+          "He4-bare-p33_2+n34_2"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "197_min_199_tree",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 393
+        },
+        "electronic_state": "bare_nuclear_core",
+        "initial_memory": "ring_rcd_initialized_at_cursor_2590",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 196,
+        "window_endpoints": [
+          2589,
+          40661
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    },
+    {
+      "admission": {
+        "constituent_supports_typed": true,
+        "intended_downstream_consumers": [],
+        "last_recorded_conditional_cut": 42333,
+        "missing_prerequisite": "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "multi_baryon_core_tree_certificate": "missing_HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS",
+        "outer_certificate": null,
+        "reusable_conditional_constituent_for_vol3": false,
+        "unparameterized_joint_atomic_closure_certificate": null
+      },
+      "case_id": "7Li-bare-pilot",
+      "ensemble": {
+        "exact_total_mass": "1/128",
+        "mean_J": "-76/1",
+        "method": "seeded_single_path_with_passivity_replay",
+        "outcome_bins": [],
+        "path_count": 1,
+        "undefined_values": [],
+        "var_J": "unenumerated_128_paths"
+      },
+      "measurement_comparison": {
+        "boundary_scope": "B_ext=Q_ext",
+        "external_standard_uncertainty_hz": null,
+        "external_value_hz": null,
+        "identity_triple_matched": false,
+        "map_id": "main:eq:m3-conditional-si-anchor",
+        "native_derived_value": null,
+        "pred_identity_triple": [
+          "Z=3,A=7,E=0:spin_multiplet_unresolved",
+          "post_formation_current_and_scheduled_cut",
+          "finite_native_window_seed20261111"
+        ],
+        "reason": "spin_multiplet_map_unbound",
+        "s3_quarantine": true,
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "target_identity_triple": [
+          "no_hyperfine_target_bound",
+          "none",
+          "none_bare_ion"
+        ],
+        "units": "Hz"
+      },
+      "missingness": {
+        "comparison_missing_premise": "spin_multiplet_map_unbound",
+        "free_running_native_execution_status": "conditional_pilot_executed",
+        "inter_return_cadence": "1/10",
+        "inter_return_cadence_reason": "defined_over_multiple_reference_returns",
+        "missing_premise": "scheduled_outer_cut_not_independent_closure",
+        "zero_count_is_measured_value": true
+      },
+      "native_observation": {
+        "accumulated_burden_C": 198,
+        "committed_contacts": 21,
+        "conditional_pilot_run_id": "run_m2_coupled_Z3_A7_E0_seed20261111",
+        "free_running_raw_atomic_run_id": "not_requested_bare_or_handoff_slot",
+        "inner_reclosures": 7,
+        "inter_return_cadence": "1/10",
+        "node_divergence_sum": 0,
+        "node_divergences": [
+          0,
+          0,
+          -61,
+          198,
+          -137,
+          0,
+          0
+        ],
+        "observer_passivity": {
+          "observer_on_off_trajectory_identical": 1,
+          "reversed_orientation_negates_signed_J": 1
+        },
+        "ordered_window": [
+          3929,
+          42333
+        ],
+        "outer_stopping_cut_formula": "(fin_st.cursor + 1) + struct_rd",
+        "outer_stopping_cut_kind": "scheduled_derived_not_independent_closure",
+        "rc049_0H_chiral_flip_contrast": null,
+        "reference_returns_in_window": 10,
+        "scheduled_outer_stopping_cut": 42333,
+        "signed_current_J": -76
+      },
+      "preparation": {
+        "A": 7,
+        "E": 0,
+        "Z": 3,
+        "anticipated_falsifier": "observer_mutation_or_nonzero_node_divergence_sum_or_unbound_hz_claim",
+        "boundary_orientation": "outward_normal_positive",
+        "carrier_inventory": [
+          3,
+          4,
+          0
+        ],
+        "case_id": "7Li-bare-pilot",
+        "censoring_rule": "right_censored_if_fewer_than_1_return_by_window_end;cadence_undefined_if_returns_le_1",
+        "charge": 3,
+        "conditional_pilot_setup_id": "coupled_1round_seed20261111_Z3_A7_E0",
+        "constituent_admission_refs": [
+          "manual2/data/m1/primitives_support_table.csv:3:3(RD=61)",
+          "manual2/data/m1/primitives_support_table.csv:3:4(RD=137)",
+          "none_bare_core"
+        ],
+        "constituent_instance_ids": [
+          "Li7-bare-p33_3+n34_4"
+        ],
+        "driver_ref": "manual2/dec/calculus.dec:m2_eval_coupled_prep",
+        "duration_types": {
+          "core_rd_rc049": "363_min_368_tree",
+          "measured_external_duration": "withheld_si_map_unbound",
+          "structural_outer_rd": 725
+        },
+        "electronic_state": "bare_nuclear_core",
+        "initial_memory": "ring_rcd_initialized_at_cursor_3930",
+        "nuclear_state": "ground_reference",
+        "observable": "post_formation_signed_current_J_burden_C_and_return_history",
+        "paired_sources": {
+          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+          "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
+        },
+        "schedule_and_seed": "1_inner_round_plus_scheduled_outer_RD_seed_20261111",
+        "support_B": 362,
+        "window_endpoints": [
+          3929,
+          42333
+        ],
+        "window_inclusion_convention": "(ref_lo, outer_commit]_integer_cuts"
+      }
+    }
+  ],
+  "manual2_base_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
+  "paired_cancellation_2r_to_3r_control": {
+    "after_round_2_C": 18,
+    "after_round_2_J": 0,
+    "after_round_2_cancelled_export": 9,
+    "after_round_2_compatible_support_retention_nd0": 9,
+    "after_round_2_scheduled_outer_commit": 10022,
+    "earlier_prose_hand_sum_reconciliation": "Earlier unexecuted prose wrote 14295 -> 14844 (same +549 shift, omitting the 60-cut lag=0 3:3 pending-settle step 61-1=60 after inner commit 14222 -> 14771); bound in calculus.dec to exact 14355 -> 14904.",
+    "exact_shift_ticks": 549,
+    "matches_2round_ensemble_mean_ko_20593_over_2": "(10571 + 10022)/2 == 20593/2",
+    "orientation_string": "++--++",
+    "round_3_inner_33_commit_memoryless_to_retained": [
+      14222,
+      14771
+    ],
+    "round_3_memoryless_J0_kernel": [
+      "1/2",
+      "1/2"
+    ],
+    "round_3_retained_kernel": [
+      "10/11",
+      "1/11"
+    ],
+    "round_3_scheduled_outer_commit_memoryless_to_retained": [
+      14355,
+      14904
+    ]
+  },
+  "replayed_upstream_controls": {
+    "manual_11_opposing_sensors_336_336": {
+      "observer_on_off_committed_edges_identical": 1,
+      "open_24t_digest": "664094811815258491",
+      "provenance_tag": "DECLARED_SANDBOX_DEC_MODEL_NOT_S3_AUTHENTICATED",
+      "reflective_48t_digest": "87402033755607018",
+      "source": "dec/examples/manual/11_apparatus_opposing_sensors.dec"
+    },
+    "manual_12_cluster_sadar_rc049": {
+      "d2_0H_chiral_flip_contrast": "11/60",
+      "h1_0H_chiral_flip_contrast": "549/1820",
+      "rotor_dh_recurrence_ratio": "385/366",
+      "source": "dec/examples/manual/12_cluster_sadar_packets_shells.dec",
+      "t3_Hmu1_0H_chiral_flip_contrast": "1503/13904",
+      "t3_Hmu2_0H_chiral_flip_contrast": "336/3127"
+    },
+    "selfhost_05_markov_q4": {
+      "backtrack_violations": 0,
+      "m4800_closures": 301,
+      "source": "dec/examples/selfhost/05_markov_stochastic_convergence.dec",
+      "step4_exact_shell_dist": [
+        "1/9",
+        "0/1",
+        "2/3",
+        "0/1",
+        "2/9"
+      ],
+      "tv10": "871/314928",
+      "tv4": "25/432"
+    }
+  },
+  "schema": "aod.manual2.hydrogen_and_z1_z3_applications.v1",
+  "swapped_33_12_chamber_control": {
+    "case_id": "1H-swapped-33-12-chamber-control",
+    "model_status_tag": "DECLARED_SANDBOX_DEC_MODEL_NOT_S3_AUTHENTICATED",
+    "provenance": "DeclaredSandboxNotS3Authenticated",
+    "runs": {
+      "open_24t_seat_a": {
+        "c1_first_return_tick": null,
+        "c2_first_return_tick": 21,
+        "committed_edges_bytes": 774,
+        "committed_edges_sha256": "bd6b53d6e328baa27c14f586c42228c688dd4e505e52d8b2ab54f69fb33c5198",
+        "digest": "98019625432846622",
+        "inter_return_cadence": null,
+        "inter_return_cadence_reason": "single_return_in_window",
+        "s_core_inward": 2,
+        "s_core_outward": 2,
+        "s_core_signed_net": 0,
+        "s_outer_certified_bips": 1,
+        "ticks": 24,
+        "trace_on_off_byte_identical": 1
+      },
+      "open_24t_seat_b_swapped_supports": {
+        "committed_edges_sha256": "bd6b53d6e328baa27c14f586c42228c688dd4e505e52d8b2ab54f69fb33c5198",
+        "complete_state_digest_differs_from_seat_a": 1,
+        "digest": "655664493595914174",
+        "note": "Identical projected edge stream with distinct internal standing pressure under swapped 3:3/1:2 seating.",
+        "projected_edge_stream_equals_seat_a": 1,
+        "ticks": 24
+      },
+      "open_4t_censored": {
+        "censoring_reason": "right_censored_at_tick_4",
+        "chiral_0H_hinge_flips": 2,
+        "committed_edges_bytes": 122,
+        "committed_edges_sha256": "803c802cf863a2ff84e2619710f907bc5b77a159753e4b1a7940601634d20144",
+        "digest": "423788896292106241",
+        "first_return_tick": null,
+        "ticks": 4,
+        "total_returns": 0,
+        "trace_on_off_byte_identical": 1
+      },
+      "reflective_48t_seat_a": {
+        "c1_return_ticks": [
+          37
+        ],
+        "c2_first_passage_wait_ticks": 21,
+        "c2_inter_return_period_ticks": 19,
+        "c2_return_ticks": [
+          21,
+          40
+        ],
+        "committed_edges_bytes": 1566,
+        "committed_edges_sha256": "cea1ed06138fff091739f4a46a096d579a76894eaa49bf8c30a4ab6756e0f768",
+        "digest": "521326847373195152",
+        "s_core_inward": 4,
+        "s_core_outward": 4,
+        "s_outer_certified_bips": 3,
+        "ticks": 48,
+        "total_hinge_and_wall_0H_flips": 9,
+        "total_shed_events": 90,
+        "trace_on_off_byte_identical": 1
+      }
+    },
+    "supports": [
+      "proton_336(Pi=30,RD=61,c_close=24)",
+      "dimon_126(Pi=4,RD=9,c_close=12)"
+    ]
+  },
+  "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+}

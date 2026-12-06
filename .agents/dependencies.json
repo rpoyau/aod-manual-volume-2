@@ -17,9 +17,9 @@
   },
   "scientific_foundation": {
     "repository": "https://github.com/rpoyau/aod",
-    "branch_at_binding": "feat/aod-dec-selfhost-reference-engine",
-    "commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
-    "tree": "bf90eff00d97337445cdd827359b3681f1f7a1fc",
+    "branch_at_binding": "r04/aod-integrated",
+    "commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+    "tree": "d9cebda751cc046d2e872cfa58e84537ef8a9583",
     "foundation_binding": "manual2/evidence/foundation_binding.json",
     "verifier": "scripts/verify_foundation_binding.py",
     "upstream_dec_include_flag": "-I $AOD_ROOT",

@@ -21,7 +21,7 @@ use local::calculus:
     M2NuclideEval, M2RosterSummary, M2AlphaStoichEval, M2Heavy23RowEval, M2CrossSpeciesDiff,
     M2HeavySec8Summary, M2CoupledDivEntry, M2CoupledPrepOut, M2CoupledSummary,
     m2_min, m2_max, m2_pow_int, m2_closure_regime_name,
-    m2_half_last_digit_compatible, m2_assert_qext_residual_gate
+    m2_assert_unique_z_1_118, m2_half_last_digit_compatible, m2_assert_qext_residual_gate
 use dec::stdlib::q4:
     q4_flip_axis
 
@@ -106,6 +106,15 @@ struct M2HeavySuiteAudit:
     qext_obs_count: num
     nubase_crosschecks: num
     bi209_contrast_ok: num
+
+struct M2R04AppsAudit:
+    cov_reg_sha: [num]
+    cohort_csv_sha: [num]
+    cohort_json_sha: [num]
+    m3_rep_sha: [num]
+    unique_keys: num
+    executed_keys: num
+    withheld_isotopes: num
 
 # ============================================================================
 # Section 1: Path Helpers, O(N log N) Line Splitter, & Exact Rational Parsers
@@ -1505,3 +1514,65 @@ dec m2_verify_heavy_metals_suite(root_prefix: [num], auth: M2QextSourcesAuth, se
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "mass_covariance.json")) == cov_aud.file_sha
     assert jreq_str(rp_doc, jobj_req(rp_doc, r_art, "qext_observations.json")) == qo_sha
     M2HeavySuiteAudit(pr_sha, frg_sha, cp_sha, cov_aud.file_sha, qo_sha, rp_sha, cov_aud, yb_weighted, 8, 22, 1)
+
+dec m2_verify_cov_reg_rows_loop(tbl: CsvTable, elems: [M2NuclideEval], idx: num, n: num, z_acc: [num]) -> [num]:
+    select(
+        idx >= n,
+        z_acc,
+        m2_verify_cov_reg_row_step(tbl, elems, idx, n, z_acc),
+    )
+
+dec m2_verify_cov_reg_row_step(tbl: CsvTable, elems: [M2NuclideEval], idx: num, n: num, z_acc: [num]) -> [num]:
+    let row = tbl.rows[idx]
+    let el = elems[idx]
+    assert len(row) == 21
+    let z_val = parse_printed_rational(row[0], 0)
+    assert z_val == el.z_num
+    assert row[1] == el.symbol and row[2] == el.element_name
+    assert parse_printed_rational(row[4], 0) == el.mass_a
+    assert row[9] == "executed_reproducible_reviewed"
+    assert row[15] == "0" and row[16] == "0"
+    let exp_ref_st = select(z_val <= 3, "executed_tranche1", "prepared_unscheduled")
+    assert row[10] == exp_ref_st and row[11] == exp_ref_st
+    m2_verify_cov_reg_rows_loop(tbl, elems, idx + 1, n, push(z_acc, z_val))
+
+dec m2_verify_r04_applications_and_cohorts(root_prefix: [num], roster: M2RosterSummary) -> M2R04AppsAudit:
+    let cov_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/applications/elements_1_118_coverage_register.csv"))
+    let csum_csv_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/applications/cohort_summary.csv"))
+    let csum_json_raw = read_file(m2_rpath(root_prefix, "manual2/data/m1/applications/cohort_summary.json"))
+    let m3_rep_raw = read_file(m2_rpath(root_prefix, "manual2/evidence/applications/metrology_m3_evaluation_report.json"))
+    let cov_tbl = parse_csv(cov_raw)
+    assert len(cov_tbl.rows) == 118
+    let empty_z: [num] = []
+    let zs = m2_verify_cov_reg_rows_loop(cov_tbl, roster.elements, 0, 118, empty_z)
+    let _uz = m2_assert_unique_z_1_118(zs)
+    let csum_tbl = parse_csv(csum_csv_raw)
+    assert len(csum_tbl.rows) == 8
+    let u_row = csum_tbl.rows[7]
+    assert u_row[0] == "deduplicated_union_405" and u_row[3] == "405" and u_row[4] == "405/405" and u_row[5] == "172/405" and u_row[7] == "0/405" and u_row[8] == "0/405" and u_row[9] == "175/405"
+    let cj_doc = loads_zero_float(csum_json_raw)
+    assert json_dumps_pretty(cj_doc) == csum_json_raw
+    let j_du = jobj_req(cj_doc, cj_doc.root, "deduplicated_union")
+    let uk = jreq_int(cj_doc, jobj_req(cj_doc, j_du, "declared_denominator"))
+    let ek = jreq_int(cj_doc, jobj_req(cj_doc, j_du, "executed"))
+    assert uk == 405 and ek == 172
+    assert jreq_int(cj_doc, jobj_req(cj_doc, j_du, "physically_admitted")) == 0
+    assert jreq_int(cj_doc, jobj_req(cj_doc, j_du, "state_matched_comparison")) == 0
+    assert jreq_int(cj_doc, jobj_req(cj_doc, j_du, "reviewed")) == 175
+    let m3_doc = loads_zero_float(m3_rep_raw)
+    assert json_dumps_pretty(m3_doc) == m3_rep_raw
+    assert jreq_str(m3_doc, jobj_req(m3_doc, m3_doc.root, "status")) == "PASS"
+    assert jreq_bool(m3_doc, jobj_req(m3_doc, m3_doc.root, "s3_quarantine_enforced")) == 1
+    assert jreq_int(m3_doc, jobj_req(m3_doc, m3_doc.root, "physical_isotopes_evaluated_residuals")) == 0
+    let wh_cnt = jreq_int(m3_doc, jobj_req(m3_doc, m3_doc.root, "physical_isotopes_withheld_count"))
+    assert wh_cnt == 3
+    let _rg = m2_assert_qext_residual_gate(0, 0)
+    M2R04AppsAudit(
+        sha256_hex(cov_raw),
+        sha256_hex(csum_csv_raw),
+        sha256_hex(csum_json_raw),
+        sha256_hex(m3_rep_raw),
+        uk,
+        ek,
+        wh_cnt,
+    )

@@ -12,7 +12,7 @@
     "manual2/data/m1/elements_period_p4_p5.csv": "24d7125b4d8f8c88c17bf36917af3c0a7cdf25144a1bafc705685425ae5292da",
     "manual2/data/m1/elements_period_p6.csv": "d0702b79b8b6b89ba7c78b62a48809fa81960708b36de6d8f0c67eccaefafeaa",
     "manual2/data/m1/elements_period_p7.csv": "c874bdb92db73137ba651d0580cbae197d1428ca0086cfba4788e1be496efcfd",
-    "manual2/data/m1/fixture_registry_live.csv": "345d4b536ffeac2bee3f13798125bd80264a9f142c4ec60ea82b8e143193100d",
+    "manual2/data/m1/fixture_registry_live.csv": "94893d5c7c89f0c958a047b7806bd0af1ac73fe7e8ed9da4bb564026cecc1e37",
     "manual2/data/m1/frg_heavy_and_superheavy_shells.csv": "52918038e70976ca7672bd1db184ab33a162fd9a6a5d9b7b51eae33c096a7a2e",
     "manual2/data/m1/nuclear_reaction_balances.csv": "3240ec35b48d8130f965791e6500cac94e639a5bd137e4b83fc260c39287bc38",
     "manual2/data/m1/primitives_support_table.csv": "3f38b37109687ba83072c09e9442766109bcdf73d3bf552d4f291874737e2c35",
@@ -27,7 +27,8 @@
     "manual2/dec/03_elements_1_118_balance_and_reactions.dec": "281ab1500452477db9e0f7e0e8036d39c6cb28ad232ca7bc7a835a09552b9bcd",
     "manual2/dec/04_matter1_frg_and_qext_quarantine.dec": "0ee15c5ecc07ff29c76fb734116212faa6e2e2ebb865dbaec054c4c4a3aa8434",
     "manual2/dec/05_coupled_pilots_and_countermodel.dec": "c9560b36b17d37e10168404be2729c6bceba393efdba376071fe6becca258489",
-    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec": "7404247e98cd63b833203e01125cb1a78a8aeb624a324b76faa4920abe3247c4"
+    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec": "7404247e98cd63b833203e01125cb1a78a8aeb624a324b76faa4920abe3247c4",
+    "manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec": "0fd690946d2da938ef0220ba74598aca703358e2bcdde82c2ed169de7b9fa9cf"
   },
   "golden_fixtures_verified": [
     "manual2/dec/01_matter1_primitives_and_parity.dec",
@@ -35,22 +36,24 @@
     "manual2/dec/03_elements_1_118_balance_and_reactions.dec",
     "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
     "manual2/dec/05_coupled_pilots_and_countermodel.dec",
-    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec"
+    "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+    "manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec"
   ],
   "heavy_metals_json_sha256": {
-    "coupled_heavy.json": "79262fbfdaa0e10a07bd761a9c32443297345504a39a6e03a1038c181282cfc9",
+    "coupled_heavy.json": "9fd36a8675147f067a5763206f7b0d2995e06fdbe39f8c9d2a3c25f1492b9e4b",
     "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
     "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
-    "protocol.json": "3edee60556314ecf43cc7dc4bba486a0cfa6e5aa29b64a68bfd6217c6b031b9a",
-    "qext_observations.json": "7e9a74bb4ac9da7f87fffcebdfd59abf9bea32c81d48d50d863f735027da0b3b",
-    "report.json": "614b6a4755e4ed04f0916cb2671bf599de78abf235dee9ae1365ba3faf648d3a"
+    "protocol.json": "7d712317972e239e2f58e3f28c5de4cd2e9952790344aafab69ad7c75f253350",
+    "qext_observations.json": "eb781cd59ab415ec901fb13a669a9a4302a8af2cbce73e427103ca1cd62a061a",
+    "report.json": "e9f5c53bd4f1ec1bcf91885e34c4e5b4458220227b28cc75b0ea6a92c5927c64"
   },
   "negative_controls_rejected": [
     "manual2/dec/nc01_hinge_div_trap.dec",
     "manual2/dec/nc02_invalid_chain_bound.dec",
     "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
     "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
-    "manual2/dec/nc05_unbound_qext_residual_claim.dec"
+    "manual2/dec/nc05_unbound_qext_residual_claim.dec",
+    "manual2/dec/nc06_duplicate_z_or_invalid_m3_cov.dec"
   ],
   "pure_math_audited_modules": [
     "manual2/dec/calculus.dec",
@@ -72,6 +75,7 @@
     "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
     "manual2/dec/05_coupled_pilots_and_countermodel.dec",
     "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+    "manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec",
     "manual2/dec/calculus.dec",
     "manual2/dec/cli.dec",
     "manual2/dec/nc01_hinge_div_trap.dec",
@@ -79,6 +83,7 @@
     "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
     "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
     "manual2/dec/nc05_unbound_qext_residual_claim.dec",
+    "manual2/dec/nc06_duplicate_z_or_invalid_m3_cov.dec",
     "manual2/dec/qext_quarantine.dec",
     "manual2/dec/roster_1_118.dec"
   ],
@@ -108,7 +113,7 @@
     "rc052_exact_parity": true,
     "reaction_balance_count": 8
   },
-  "upstream_aod_commit": "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb",
+  "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
-  "zero_float_json_checked_count": 12
+  "zero_float_json_checked_count": 17
 }

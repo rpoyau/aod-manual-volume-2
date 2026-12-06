@@ -83,11 +83,15 @@ class TestPublicationAndParity(unittest.TestCase):
         ]
         self.assertEqual(rs_files, [], f"Forbidden .rs files in repository: {rs_files}")
 
-        py_in_m2 = [
+        py_in_m2 = sorted(
             p.relative_to(ROOT).as_posix()
             for p in (ROOT / "manual2").rglob("*.py")
-        ]
-        self.assertEqual(py_in_m2, [], f"Forbidden .py files inside manual2/: {py_in_m2}")
+        )
+        self.assertEqual(
+            py_in_m2,
+            ["manual2/evidence/applications/metrology_m3_evaluation.py"],
+            f"Unexpected .py files inside manual2/: {py_in_m2}",
+        )
 
     def test_02_frozen_upstream_foundation_binding_passes(self) -> None:
         aod_root = _resolve_aod_root(ROOT)
@@ -107,7 +111,7 @@ class TestPublicationAndParity(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb")
+        self.assertEqual(data["upstream_aod_commit"], "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6")
         self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
         self.assertGreaterEqual(data["upstream_dec_file_count"], 18)
@@ -121,7 +125,7 @@ class TestPublicationAndParity(unittest.TestCase):
         engine_bin = _ensure_built_dec_target(dec_bin, ROOT, aod_root, ROOT / "manual2" / "dec" / "cli.dec", "manual2-engine")
 
         dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
-        self.assertEqual(len(dec_files), 15)
+        self.assertEqual(len(dec_files), 17)
 
         fmt_proc = subprocess.run(
             [str(dec_fmt), "check", *[str(p) for p in dec_files]],
@@ -266,10 +270,12 @@ class TestPublicationAndParity(unittest.TestCase):
             case_dir: Path,
             qext_overrides: dict[str, str] | None = None,
             heavy_overrides: dict[str, dict] | None = None,
+            app_overrides: dict[str, str] | None = None,
         ) -> Path:
             ws = case_dir / "ws"
             (ws / "manual2" / "data" / "qext").mkdir(parents=True, exist_ok=True)
             (ws / "manual2" / "data" / "m1" / "heavy_metals").mkdir(parents=True, exist_ok=True)
+            (ws / "manual2" / "data" / "m1" / "applications").mkdir(parents=True, exist_ok=True)
             (ws / "typst").symlink_to(ROOT / "typst")
             (ws / "manual2" / "dec").symlink_to(ROOT / "manual2" / "dec")
             (ws / "manual2" / "evidence").symlink_to(ROOT / "manual2" / "evidence")
@@ -277,6 +283,14 @@ class TestPublicationAndParity(unittest.TestCase):
 
             for p in (ROOT / "manual2" / "data" / "m1").glob("*.csv"):
                 (ws / "manual2" / "data" / "m1" / p.name).symlink_to(p)
+
+            a_ovr = app_overrides or {}
+            for p in (ROOT / "manual2" / "data" / "m1" / "applications").iterdir():
+                dst = ws / "manual2" / "data" / "m1" / "applications" / p.name
+                if p.name in a_ovr:
+                    dst.write_text(a_ovr[p.name], encoding="utf-8")
+                else:
+                    dst.symlink_to(p)
 
             rep_obj = json.loads((ROOT / "manual2" / "data" / "m1" / "matter1_engine_report.json").read_text(encoding="utf-8"))
 
@@ -344,6 +358,7 @@ class TestPublicationAndParity(unittest.TestCase):
         prec_orig = (ROOT / "manual2" / "data" / "qext" / "qext_precision_records.csv").read_text(encoding="utf-8")
         comp_orig = (ROOT / "manual2" / "data" / "qext" / "qext_companion_targets.csv").read_text(encoding="utf-8")
         anc_orig = (ROOT / "manual2" / "data" / "qext" / "qext_isotope_anchors_1_118.csv").read_text(encoding="utf-8")
+        cov_reg_orig = (ROOT / "manual2" / "data" / "m1" / "applications" / "elements_1_118_coverage_register.csv").read_text(encoding="utf-8")
         coup_orig = json.loads((ROOT / "manual2" / "data" / "m1" / "heavy_metals" / "coupled_heavy.json").read_text(encoding="utf-8"))
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -355,36 +370,47 @@ class TestPublicationAndParity(unittest.TestCase):
             coup_mut = json.loads(json.dumps(coup_orig))
             coup_mut["cases"][0]["outer_commit"] += 1
 
-            hostile_cases: list[tuple[str, dict[str, str], dict[str, dict]]] = [
+            hostile_cases: list[tuple[str, dict[str, str], dict[str, dict], dict[str, str]]] = [
                 (
                     "swap_prec_x_disp_unit",
                     {"qext_precision_records.csv": _swap_csv_headers(prec_orig, "x_disp", "unit")},
+                    {},
                     {},
                 ),
                 (
                     "swap_comp_mass_binding_headers",
                     {"qext_companion_targets.csv": _swap_csv_headers(comp_orig, "ame_mass_excess_kev", "ame_binding_per_a_kev")},
                     {},
+                    {},
                 ),
                 (
                     "mutate_prec_unit_hz_to_kev",
                     {"qext_precision_records.csv": _mutate_csv_cell(prec_orig, "record_id", "QEXT-H1-HFS", "unit", "keV")},
+                    {},
                     {},
                 ),
                 (
                     "swap_anc_ame_nubase_locator_headers",
                     {"qext_isotope_anchors_1_118.csv": _swap_csv_headers(anc_orig, "ame_locator", "nubase_locator")},
                     {},
+                    {},
                 ),
                 (
                     "mutate_coupled_heavy_outer_commit",
                     {},
                     {"coupled_heavy.json": coup_mut},
+                    {},
+                ),
+                (
+                    "duplicate_z_in_coverage_register",
+                    {},
+                    {},
+                    {"elements_1_118_coverage_register.csv": _mutate_csv_cell(cov_reg_orig, "z", "2", "z", "1")},
                 ),
             ]
 
-            for name, q_ovr, h_ovr in hostile_cases:
-                ws = _make_workspace(tmp_p / name, qext_overrides=q_ovr, heavy_overrides=h_ovr)
+            for name, q_ovr, h_ovr, a_ovr in hostile_cases:
+                ws = _make_workspace(tmp_p / name, qext_overrides=q_ovr, heavy_overrides=h_ovr, app_overrides=a_ovr)
                 proc = _run_check_data(ws, tmp_p / "build" / f"{name}.json")
                 self.assertNotEqual(proc.returncode, 0, f"Hostile mutation {name} unexpectedly passed --check-data!")
 

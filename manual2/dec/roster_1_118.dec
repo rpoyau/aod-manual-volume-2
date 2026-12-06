@@ -478,6 +478,27 @@ dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
             "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION (8 heavy Q_ext records & -509.98 MHz residual null)",
             "heavy_metals/qext_observations.json + qext_precision_records.csv",
         ),
+        M2FixtureRegistryRow(
+            "M1-HYDROGEN-APP-07",
+            "D0/Sandbox",
+            "1H/2H/3H neutral cases, 2r paired cancel & 3:3/1:2 chamber",
+            "Paired cancel 14355->14904 (+549), chamber trace passivity, unparameterized driver held",
+            "applications/hydrogen_before_contact_after_trace.csv + manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-ELEMENTS-COV-07",
+            "D0",
+            "Reconciled Z=1..118 & 7-cohort 405-key register",
+            "118/118 Z, 2 shared H-1 keys deduplicated (407-2=405), 172 executed, 0 double-counted",
+            "applications/elements_1_118_coverage_register.csv + scripts/reconcile_elements_1_118.py",
+        ),
+        M2FixtureRegistryRow(
+            "M1-METROLOGY-M3-07",
+            "O0/HOLD",
+            "M3 synthetic covariance & H/D/T/Cs S3 observation maps",
+            "150 Hz/+1 Hz/7/4 Hz^2 synthetic control; pre-freeze guard; H/D/T residuals withheld (S3)",
+            "evidence/applications/metrology_m3_evaluation.py + manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec",
+        ),
     ]
 
 dec m2_ori_h1_3r() -> [num]:

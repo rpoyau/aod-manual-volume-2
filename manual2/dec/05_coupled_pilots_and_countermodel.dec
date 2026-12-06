@@ -1,10 +1,11 @@
 # Fixture 05: Coupled Light/Heavy Preparation Pilots & Sec. 7.1 Common-Gain Countermodel (`manual2/dec/05_coupled_pilots_and_countermodel.dec`).
 
 use local::calculus:
-    m2_verify_coupled_pilots_and_countermodel
+    m2_eval_h1_paired_cancellation_control, m2_verify_coupled_pilots_and_countermodel
 
 dec main() -> ():
     let cp = m2_verify_coupled_pilots_and_countermodel()
+    let pc = m2_eval_h1_paired_cancellation_control()
     assert cp.h1_delta_ko == 779 and cp.h2_delta_ko == 44 and cp.h3_delta_ko == 44
     assert cp.hdt_1r_var_j == [0, 81, 3721, 3802, 22490, 22571]
     assert cp.he4_bare.outer_commit == 40661 and cp.he4_neut.outer_commit == 40749
@@ -14,6 +15,9 @@ dec main() -> ():
     assert cp.h_neutral_2r.var_j == 162
     assert cp.h_neutral_2r.var_ko == (301401 / 4)
     assert cp.h_neutral_2r.cov_j_ko == (4941 / 2)
+    assert pc.after_r2_j == 0 and pc.after_r2_c == 18 and pc.after_r2_ko == 10022
+    assert pc.ret_kern_pos == (10 / 11) and pc.ret_kern_neg == (1 / 11)
+    assert pc.memless_ko == 14355 and pc.ret_ko == 14904 and pc.delta_ko == 549
     assert cp.po210_neut.signed_j == 250 and cp.po210_neut.burden_c == 268
     assert cp.pb206_neut.signed_j == 250 and cp.pb206_neut.burden_c == 268
     assert cp.po210_neut.branch_b == 11424 and cp.pb206_neut.branch_b == 11220

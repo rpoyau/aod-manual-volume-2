@@ -1,0 +1,9 @@
+cohort_id,scope_description,distinct_z,universe_denom,prepared,executed,reproducible,physically_admitted,state_matched_comparison,reviewed,overlap_and_missingness_note
+primary_roster_118,Primary Z=1..118 Coord-0/FRG anchors,118,118,118/118,118/118,118/118,0/118,0/118,118/118,77 stbl + 41 radioactive; 0 overlap with companion_10
+reference_bare_neutral_236,236-slot bare/neutral 1-round matrix,118,236,236/236,6/236,6/236,0/236,0/236,6/236,"6 executed Z=1..3 (H-1,He-4,Li-7) + 230 prepared"
+light_coupled_pilots,Light H/D/T 1r(6)+2r(2)+3r(3) pilots,1,11,11/11,11/11,11/11,0/11,0/11,11/11,2 H-1 1r keys shared with ref236 -> 10 unique Z=1..3 1r
+companion_10,9 AME/NUBASE companions + Fl-298 target,7,10,10/10,10/10,10/10,0/10,0/10,10/10,6 stbl + 3 radioactive + 1 Fl-298 ABSENT kept in denom
+heavy_frg_23,Sec. 7 heavy FRG + Op=1 + passivity,16,23,23/23,23/23,23/23,0/23,0/23,23/23,13 primary + 5 companion + 5 extra (incl. Pb-231 ctrl)
+heavy_coupled_5,"Heavy coupled Xe-132, Pb-206, Po-210",3,5,5/5,5/5,5/5,0/5,0/5,5/5,"Po-210/Pb-206 (250,268) scalar collision + Xe 2r ctrl"
+hydrogen_applications_4,R04 1H/2H/3H free-run + 3:3/1:2 chamber,1,4,4/4,1/4,1/4,0/4,0/4,4/4,1 sandbox chamber executed; 3 free-run raw-driver held
+deduplicated_union_405,Deduplicated union across all 7 cohorts,118,405,405/405,172/405,172/405,0/405,0/405,175/405,407 raw slots minus 2 shared H-1 1r keys = 405 unique keys

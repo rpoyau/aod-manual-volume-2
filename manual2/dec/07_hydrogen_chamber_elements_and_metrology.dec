@@ -1,0 +1,39 @@
+# Fixture 07: R04 Hydrogen Swapped 3:3/1:2 Chamber, Paired Cancellation, 118-Element Cohort Register & M3 Metrology (`manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec`).
+
+use aod::sys:
+    cli_args
+use local::calculus:
+    m2_verify_elements_and_companions, m2_eval_h1_paired_cancellation_control,
+    m2_verify_hydrogen_chamber_and_chiral_controls, m2_verify_m3_synthetic_control
+use local::qext_quarantine:
+    m2_verify_r04_applications_and_cohorts
+
+dec main() -> ():
+    let args = cli_args()
+    let root_dir = select(len(args) >= 2, args[1], ".")
+    let pc = m2_eval_h1_paired_cancellation_control()
+    let ch = m2_verify_hydrogen_chamber_and_chiral_controls()
+    let m3 = m2_verify_m3_synthetic_control()
+    let roster = m2_verify_elements_and_companions()
+    let apps = m2_verify_r04_applications_and_cohorts(root_dir, roster)
+    assert pc.after_r2_j == 0 and pc.after_r2_c == 18 and pc.after_r2_ko == 10022
+    assert pc.memless_ko == 14355 and pc.ret_ko == 14904 and pc.delta_ko == 549
+    assert ch.passivity_all_equal == 1 and ch.seat_swap_proj_equal_state_distinct == 1
+    assert ch.open4_rets == 0 and ch.open24_outer_bips == 1 and ch.refl48_outer_bips == 3
+    assert m3.mapped_f == 150 and m3.resid_d == 1 and m3.var_d == (7 / 4)
+    assert apps.unique_keys == 405 and apps.executed_keys == 172 and apps.withheld_isotopes == 3
+    emit pc.after_r2_ko
+    emit pc.ret_kern_pos
+    emit pc.memless_ko
+    emit pc.ret_ko
+    emit ch.open4_dig
+    emit ch.open24_a_dig
+    emit ch.open24_b_dig
+    emit ch.refl48_a_dig
+    emit ch.h1_flip_contrast
+    emit ch.d2_flip_contrast
+    emit ch.t3_h1_flip_contrast
+    emit m3.var_d
+    emit apps.unique_keys
+    emit apps.executed_keys
+    emit apps.withheld_isotopes

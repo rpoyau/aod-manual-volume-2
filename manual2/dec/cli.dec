@@ -17,13 +17,15 @@ use local::calculus:
     M2NuclideEval, M2RosterSummary, M2ReactionEval, M2HeavySec8Summary, M2CoupledSummary,
     m2_closure_regime_name, m2_verify_primitives_and_tau_split, m2_verify_dual_shell_capacities,
     m2_verify_elements_and_companions, m2_verify_reaction_balances, m2_verify_heavy_alpha_chains,
-    m2_verify_heavy_sec8, m2_verify_coupled_pilots_and_countermodel
+    m2_verify_heavy_sec8, m2_verify_coupled_pilots_and_countermodel,
+    m2_verify_hydrogen_chamber_and_chiral_controls, m2_verify_m3_synthetic_control
 use local::qext_quarantine:
     M2QextSourcesAuth, M2QextCsvAudit, M2MassCovAudit, M2HeavySuiteAudit,
     m2_rpath, m2_fmt_rat_slash, m2_fmt_int_or_rat, m2_csv_line, m2_fast_split_lines,
-    m2_verify_qext_sources, m2_verify_qext_csvs, m2_verify_heavy_metals_suite
+    m2_verify_qext_sources, m2_verify_qext_csvs, m2_verify_heavy_metals_suite,
+    m2_verify_r04_applications_and_cohorts
 
-const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "ca1ba4bbe93942d7d0e4718abd57681b6146b2cb"
+const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
 const M2_CLI_UPSTREAM_DEC_COMMIT: [num] = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 const M2_CLI_SCHEMA_V2: [num] = "aod.manual2.dec.engine.report.v2"
 
@@ -581,6 +583,9 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     let auth = m2_verify_qext_sources(root_dir)
     let qcsv = m2_verify_qext_csvs(root_dir, auth, roster)
     let hm = m2_verify_heavy_metals_suite(root_dir, auth, sec8, coupled)
+    let _ch = m2_verify_hydrogen_chamber_and_chiral_controls()
+    let _m3 = m2_verify_m3_synthetic_control()
+    let _apps = m2_verify_r04_applications_and_cohorts(root_dir, roster)
     let _er = select(
         check_report_on_disk == 1,
         m2_cli_verify_committed_report(root_dir, csv_paths, csv_shas, auth, qcsv, hm),
@@ -589,7 +594,7 @@ dec m2_cli_run_check_data(root_dir: [num], check_report_on_disk: num) -> M2CliDa
     M2CliDataOut(csv_paths, csv_shas, auth, qcsv, hm)
 
 # ============================================================================
-# Section 3: Golden Fixture (`01..06`) & Negative Control (`nc01..nc05`) Runner
+# Section 3: Golden Fixture (`01..07`) & Negative Control (`nc01..nc06`) Runner
 # ============================================================================
 
 dec m2_cli_pos_stems() -> [[num]]:
@@ -600,6 +605,7 @@ dec m2_cli_pos_stems() -> [[num]]:
         "04_matter1_frg_and_qext_quarantine",
         "05_coupled_pilots_and_countermodel",
         "06_heavy_metal_frg_and_ame_covariance",
+        "07_hydrogen_chamber_elements_and_metrology",
     ]
 
 dec m2_cli_neg_stems() -> [[num]]:
@@ -609,6 +615,7 @@ dec m2_cli_neg_stems() -> [[num]]:
         "nc03_po212_under_po210_decl_mismatch",
         "nc04_po210_half_digit_diagonal_gate",
         "nc05_unbound_qext_residual_claim",
+        "nc06_duplicate_z_or_invalid_m3_cov",
     ]
 
 dec m2_cli_verify_pos_loop(stems: [[num]], root_dir: [num], aod_root: [num], stage2_bin: [num], work_dir: [num], idx: num, n: num, acc_paths: [[num]], acc_shas: [[num]]) -> M2CliFixturesOut:
@@ -854,6 +861,7 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/04_matter1_frg_and_qext_quarantine.dec",
         "manual2/dec/05_coupled_pilots_and_countermodel.dec",
         "manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
+        "manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec",
         "manual2/dec/calculus.dec",
         "manual2/dec/cli.dec",
         "manual2/dec/nc01_hinge_div_trap.dec",
@@ -861,6 +869,7 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/nc03_po212_under_po210_decl_mismatch.dec",
         "manual2/dec/nc04_po210_half_digit_diagonal_gate.dec",
         "manual2/dec/nc05_unbound_qext_residual_claim.dec",
+        "manual2/dec/nc06_duplicate_z_or_invalid_m3_cov.dec",
         "manual2/dec/qext_quarantine.dec",
         "manual2/dec/roster_1_118.dec",
     ]
@@ -869,6 +878,7 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/dec/roster_1_118.dec",
     ]
     let json_paths = [
+        "manual2/data/m1/applications/cohort_summary.json",
         "manual2/data/m1/heavy_metals/coupled_heavy.json",
         "manual2/data/m1/heavy_metals/frg_shells.json",
         "manual2/data/m1/heavy_metals/mass_covariance.json",
@@ -879,6 +889,10 @@ dec m2_cli_run_check_zero_float(root_dir: [num]) -> M2CliZeroFloatOut:
         "manual2/data/qext/sources/ame2020_heavy12_covariance.json",
         "manual2/data/qext/sources/dt_external_transitions.json",
         "manual2/data/qext/sources/hyperfine_target_inventory.json",
+        "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
+        "manual2/evidence/applications/metrology_m3_evaluation_report.json",
+        "manual2/evidence/applications/metrology_m3_isotopes_sidecar.json",
+        "manual2/evidence/applications/metrology_m3_synthetic_control.json",
         "manual2/evidence/foundation_binding.json",
         "typst/lib/main_registry.json",
     ]
@@ -937,7 +951,8 @@ dec m2_cli_build_list_checks_json() -> [num]:
         "coupled_light_16path_and_heavy_collisions_countermodel",
         "qext_sources_sha256_and_118_anchor_line_locators",
         "ame2020_heavy12_exact_rational_covariance",
-        "golden_fixtures_01_to_06_and_negative_controls_nc01_to_nc05",
+        "golden_fixtures_01_to_07_and_negative_controls_nc01_to_nc06",
+        "r04_hydrogen_chamber_elements_cohort_and_metrology_m3",
         "strict_num_pure_math_and_zero_float_surface_audit",
     ]
     let raw = join_text([
