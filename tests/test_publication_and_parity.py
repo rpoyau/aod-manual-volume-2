@@ -12,18 +12,42 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _resolve_aod_root(root: Path) -> Path:
+EXPECTED_UPSTREAM_AOD_COMMIT = "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
+EXPECTED_UPSTREAM_AOD_TREE = "d03b495035d1f99eef96b9b47b92034b1f59a272"
+
+
+def _resolve_aod_root_optional(root: Path) -> Path | None:
+    if os.environ.get("AOD_STANDALONE_ONLY", "").strip() == "1":
+        return None
     env_aod = os.environ.get("AOD_ROOT", "").strip()
-    candidates: list[Path] = []
     if env_aod:
-        candidates.append(Path(env_aod))
-    candidates.extend([root.parent / "aod", Path("/tmp/aod-upstream")])
-    for cand in candidates:
+        cand = Path(env_aod)
+        if not (cand / "dec" / "src" / "dec.dec").is_file():
+            raise AssertionError(f"AOD_ROOT={env_aod!r} lacks dec/src/dec.dec")
+        return cand.resolve()
+    for cand in (
+        Path("/tmp/aod-upstream"),
+        root.parent / "wt-r04-aod-integrated",
+        root.parent / "aod",
+    ):
         if (cand / "dec" / "src" / "dec.dec").is_file():
+            if (cand / ".git").exists():
+                hp = subprocess.run(
+                    ["git", "-C", str(cand), "rev-parse", "HEAD"],
+                    capture_output=True,
+                    text=True,
+                )
+                if hp.returncode != 0 or hp.stdout.strip() != EXPECTED_UPSTREAM_AOD_COMMIT:
+                    continue
             return cand.resolve()
-    raise AssertionError(
-        "Upstream rpoyau/aod root containing dec/src/dec.dec not found via AOD_ROOT, ../aod, or /tmp/aod-upstream"
-    )
+    return None
+
+
+def _resolve_aod_root(root: Path) -> Path:
+    found = _resolve_aod_root_optional(root)
+    if found is not None:
+        return found
+    raise unittest.SkipTest("Standalone checkout (AOD_ROOT unset and no matching sibling rpoyau/aod checkout)")
 
 
 def _ensure_dec_bin(root: Path, aod_root: Path) -> Path:
@@ -33,6 +57,9 @@ def _ensure_dec_bin(root: Path, aod_root: Path) -> Path:
     built = root / "_build" / "bin" / "dec"
     if built.is_file() and os.access(built, os.X_OK):
         return built
+    r08_dec = Path("/home/antigravity/rpoyau/r08_swarm_delivery/aod_compiler/dec_r08")
+    if r08_dec.is_file() and os.access(r08_dec, os.X_OK):
+        return r08_dec.resolve()
     seed_elf = Path("/tmp/dec-seed-linux-x86_64")
     if seed_elf.is_file():
         built.parent.mkdir(parents=True, exist_ok=True)
@@ -48,7 +75,7 @@ def _ensure_dec_bin(root: Path, aod_root: Path) -> Path:
     tmp_dec = Path("/tmp/dec_bin")
     if tmp_dec.is_file() and os.access(tmp_dec, os.X_OK):
         return tmp_dec
-    raise AssertionError("Self-hosted dec binary not found at AOD_DEC_BIN, _build/bin/dec, /tmp/dec-seed-linux-x86_64, or /tmp/dec_bin")
+    raise AssertionError("Self-hosted dec binary not found at AOD_DEC_BIN, _build/bin/dec, r08_swarm_delivery, /tmp/dec-seed-linux-x86_64, or /tmp/dec_bin")
 
 
 def _ensure_built_dec_target(dec_bin: Path, root: Path, aod_root: Path, src_path: Path, out_name: str) -> Path:
@@ -94,28 +121,32 @@ class TestPublicationAndParity(unittest.TestCase):
         )
 
     def test_02_frozen_upstream_foundation_binding_passes(self) -> None:
-        aod_root = _resolve_aod_root(ROOT)
-        proc = subprocess.run(
-            [
-                sys.executable,
-                str(ROOT / "scripts" / "verify_foundation_binding.py"),
-                "--check",
-                "--aod-root",
-                str(aod_root),
-                "--require-aod-root",
-            ],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-        )
+        aod_root = _resolve_aod_root_optional(ROOT)
+        cmd = [sys.executable, str(ROOT / "scripts" / "verify_foundation_binding.py"), "--check"]
+        env = dict(os.environ)
+        if aod_root is not None:
+            cmd.extend(["--aod-root", str(aod_root), "--require-aod-root"])
+        else:
+            env.pop("AOD_ROOT", None)
+        proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         data = json.loads(proc.stdout)
         self.assertEqual(data["status"], "PASS")
-        self.assertEqual(data["upstream_aod_commit"], "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6")
+        self.assertEqual(data["upstream_aod_commit"], EXPECTED_UPSTREAM_AOD_COMMIT)
+        self.assertEqual(data["expected_upstream_aod_commit"], EXPECTED_UPSTREAM_AOD_COMMIT)
+        self.assertEqual(data["expected_upstream_aod_tree"], EXPECTED_UPSTREAM_AOD_TREE)
         self.assertEqual(data["upstream_aod_dec_commit"], "f8a01dd9e990ddb3d8339914828467b16ff2b46f")
         self.assertEqual(data["frozen_main_file_count"], 60)
+        self.assertEqual(data["upstream_main_declaration_count"], 2)
+        self.assertEqual(
+            data["cadence_ratio_declaration_sha256"],
+            "ecfa278a6b40717014dd172db7a2d135a9780517d1634687eda81a6921bbba88",
+        )
         self.assertGreaterEqual(data["upstream_dec_file_count"], 18)
-        self.assertTrue(data["upstream_dec_verified"])
+        if aod_root is not None:
+            self.assertTrue(data["upstream_dec_verified"])
+            self.assertEqual(data["observed_upstream_aod_commit"], EXPECTED_UPSTREAM_AOD_COMMIT)
+            self.assertEqual(data["observed_upstream_aod_tree"], EXPECTED_UPSTREAM_AOD_TREE)
 
     def test_03_pure_num_dec_audits_and_manual2_engine_double_run_determinism(self) -> None:
         aod_root = _resolve_aod_root(ROOT)
@@ -125,17 +156,20 @@ class TestPublicationAndParity(unittest.TestCase):
         engine_bin = _ensure_built_dec_target(dec_bin, ROOT, aod_root, ROOT / "manual2" / "dec" / "cli.dec", "manual2-engine")
 
         dec_files = sorted(ROOT / "manual2" / "dec" / p.name for p in (ROOT / "manual2" / "dec").glob("*.dec"))
-        self.assertEqual(len(dec_files), 17)
+        self.assertEqual(len(dec_files), 19)
+        cicode_dec_files = sorted((ROOT / "manual2" / "cicode").rglob("*.dec"))
+        self.assertEqual(len(cicode_dec_files), 4)
+        all_dec_files = dec_files + cicode_dec_files
 
         fmt_proc = subprocess.run(
-            [str(dec_fmt), "check", *[str(p) for p in dec_files]],
+            [str(dec_fmt), "check", *[str(p) for p in all_dec_files]],
             cwd=ROOT,
             capture_output=True,
             text=True,
         )
         self.assertEqual(fmt_proc.returncode, 0, f"dec_fmt check failed:\n{fmt_proc.stdout}\n{fmt_proc.stderr}")
 
-        for p in dec_files:
+        for p in all_dec_files:
             aud_proc = subprocess.run([str(dec_audit), str(p), "strict_num"], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(aud_proc.returncode, 0, f"dec_audit strict_num failed on {p}:\n{aud_proc.stderr}")
 
@@ -277,6 +311,7 @@ class TestPublicationAndParity(unittest.TestCase):
             (ws / "manual2" / "data" / "m1" / "heavy_metals").mkdir(parents=True, exist_ok=True)
             (ws / "manual2" / "data" / "m1" / "applications").mkdir(parents=True, exist_ok=True)
             (ws / "typst").symlink_to(ROOT / "typst")
+            (ws / "cicode").symlink_to(ROOT / "cicode")
             (ws / "manual2" / "dec").symlink_to(ROOT / "manual2" / "dec")
             (ws / "manual2" / "evidence").symlink_to(ROOT / "manual2" / "evidence")
             (ws / "manual2" / "data" / "qext" / "sources").symlink_to(ROOT / "manual2" / "data" / "qext" / "sources")
@@ -437,6 +472,130 @@ class TestPublicationAndParity(unittest.TestCase):
                 text=True,
             )
             self.assertNotEqual(zf_proc.returncode, 0, "Injected float in matter1_engine_report.json passed --check-zero-float!")
+
+    def test_06_foundation_binding_same_tree_different_commit_and_declaration_tamper(self) -> None:
+        import shutil
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+
+            # (a) Local hand-edit to cicode/main/relational_cadence.ci MUST fail --check
+            tampered_root = tmp_p / "tampered_vol2"
+            tampered_root.mkdir()
+            for item in ("CANONICAL_VERSION.txt", "refs.bib", "typst", "figures_jpg", "manual2"):
+                (tampered_root / item).symlink_to(ROOT / item)
+            (tampered_root / "cicode" / "main").mkdir(parents=True)
+            shutil.copyfile(
+                ROOT / "cicode" / "main" / "relational_cadence.declaration.json",
+                tampered_root / "cicode" / "main" / "relational_cadence.declaration.json",
+            )
+            (tampered_root / "cicode" / "main" / "relational_cadence.ci").write_text(
+                (ROOT / "cicode" / "main" / "relational_cadence.ci").read_text(encoding="utf-8") + "\n# local edit\n",
+                encoding="utf-8",
+            )
+            env_clean = dict(os.environ)
+            env_clean.pop("AOD_ROOT", None)
+            tamper_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "verify_foundation_binding.py"),
+                    "--root",
+                    str(tampered_root),
+                    "--check",
+                ],
+                cwd=ROOT,
+                env=env_clean,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(tamper_proc.returncode, 0, "Hand-edited relational_cadence.ci unexpectedly passed!")
+
+            aod_root = _resolve_aod_root_optional(ROOT)
+            if aod_root is None:
+                return
+
+            # (b) Exported tree (no .git) records checkout_kind="exported_tree" and observed_upstream_aod_commit=None
+            exported = tmp_p / "exported_aod"
+            exported.mkdir()
+            for sub in ("CANONICAL_VERSION.txt", "refs.bib", "typst", "figures_jpg", "cicode", "dec"):
+                (exported / sub).symlink_to(aod_root / sub)
+            exp_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "verify_foundation_binding.py"),
+                    "--check",
+                    "--aod-root",
+                    str(exported),
+                ],
+                cwd=ROOT,
+                env=env_clean,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(exp_proc.returncode, 0, exp_proc.stderr)
+            exp_json = json.loads(exp_proc.stdout)
+            self.assertEqual(exp_json["checkout_kind"], "exported_tree")
+            self.assertIsNone(exp_json["observed_upstream_aod_commit"])
+            self.assertIsNone(exp_json["observed_upstream_aod_tree"])
+            self.assertEqual(exp_json["expected_upstream_aod_commit"], EXPECTED_UPSTREAM_AOD_COMMIT)
+
+            # (c) Same-tree-different-commit control: identical tree SHA but synthetic commit SHA MUST fail closed by default!
+            rebound = tmp_p / "rebound_aod"
+            subprocess.run(["git", "clone", "--shared", "--no-checkout", str(aod_root), str(rebound)], check=True, capture_output=True)
+            subprocess.run(["git", "-C", str(rebound), "checkout", "--quiet", EXPECTED_UPSTREAM_AOD_COMMIT], check=True)
+            git_env = {
+                **env_clean,
+                "GIT_AUTHOR_NAME": "Control",
+                "GIT_AUTHOR_EMAIL": "control@example.org",
+                "GIT_AUTHOR_DATE": "2026-12-06T00:00:00Z",
+                "GIT_COMMITTER_NAME": "Control",
+                "GIT_COMMITTER_EMAIL": "control@example.org",
+                "GIT_COMMITTER_DATE": "2026-12-06T00:00:00Z",
+            }
+            new_sha = subprocess.run(
+                ["git", "-C", str(rebound), "commit-tree", EXPECTED_UPSTREAM_AOD_TREE, "-m", "same-tree rebound control"],
+                env=git_env,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            self.assertNotEqual(new_sha, EXPECTED_UPSTREAM_AOD_COMMIT)
+            subprocess.run(["git", "-C", str(rebound), "checkout", "--quiet", new_sha], check=True)
+
+            reb_fail = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "verify_foundation_binding.py"),
+                    "--check",
+                    "--aod-root",
+                    str(rebound),
+                ],
+                cwd=ROOT,
+                env=env_clean,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(reb_fail.returncode, 0, "Same-tree-different-commit must fail closed without explicit flag!")
+
+            reb_allow = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "scripts" / "verify_foundation_binding.py"),
+                    "--check",
+                    "--aod-root",
+                    str(rebound),
+                    "--allow-exported-or-rebound-commit",
+                ],
+                cwd=ROOT,
+                env=env_clean,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(reb_allow.returncode, 0, reb_allow.stderr)
+            reb_json = json.loads(reb_allow.stdout)
+            self.assertEqual(reb_json["expected_upstream_aod_commit"], EXPECTED_UPSTREAM_AOD_COMMIT)
+            self.assertEqual(reb_json["observed_upstream_aod_commit"], new_sha)
+            self.assertEqual(reb_json["observed_upstream_aod_tree"], EXPECTED_UPSTREAM_AOD_TREE)
 
 
 if __name__ == "__main__":

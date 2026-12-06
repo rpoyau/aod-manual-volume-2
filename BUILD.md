@@ -3,14 +3,14 @@
 ## Pinned Toolchain & Surface Hygiene
 
 - **Typst:** `0.15.1` (`typst-x86_64-unknown-linux-musl.tar.xz`, SHA-256: `a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c`) + `fonts-lmodern`.
-- **Upstream Self-Hosted Pure-`num` `dec` Compiler (`AOD_ROOT=/path/to/aod`):** `$AOD_ROOT/dec/src/dec.dec` (locked to `rpoyau/aod@76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6` via `manual2/evidence/foundation_binding.json`), cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f` (`$AOD_ROOT/dec/BOOTSTRAP_SEED.json`) to a static libc-free `x86_64-linux` ELF64 binary with `SHA256(stage2) == SHA256(stage3)`.
+- **Upstream Self-Hosted Pure-`num` `dec` Compiler (`AOD_ROOT=/path/to/aod`):** `$AOD_ROOT/dec/src/dec.dec` (locked to `rpoyau/aod@f16ab2b957bb45ad4f162ddfa889a8df19b46641` via `manual2/evidence/foundation_binding.json`), cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f` (`$AOD_ROOT/dec/BOOTSTRAP_SEED.json`) to a static libc-free `x86_64-linux` ELF64 binary with `SHA256(stage2) == SHA256(stage3)`.
 - **Zero-Duplicate-`dec/` / Zero-Rust / Zero-Python Engine Invariant:** Neither `dec/`, `crates/`, nor `manual2/engine/` exists in this repository; zero `*.rs` files exist anywhere in the repository, and zero `*.py` files exist under `manual2/` except the post-freeze `S3` metrology observation-map evaluator `manual2/evidence/applications/metrology_m3_evaluation.py`.
-- **Python Build/Test Orchestration:** Python `3.12+` (`pytest`, `pypdf`) is used solely for `scripts/verify_foundation_binding.py`, `scripts/reconcile_elements_1_118.py`, `scripts/build_manual2_publication.py`, `manual2/evidence/applications/metrology_m3_evaluation.py`, and `tests/*.py`.
+- **Python Build/Test Orchestration:** Python `3.12+` (`pytest`, `pypdf`, `sympy` for live upstream `markov` checks) is used solely for `scripts/verify_foundation_binding.py`, `scripts/reconcile_elements_1_118.py`, `scripts/verify_markov_isotope_parity.py`, `scripts/build_manual2_publication.py`, `manual2/evidence/applications/metrology_m3_evaluation.py`, and `tests/*.py`.
 
 ## 1. Upstream `rpoyau/aod` Checkout, Stage-0 Seed Emission, & Fixed-Point Bootstrap
 
 ```bash
-export AOD_ROOT=/path/to/aod   # or clone rpoyau/aod@76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6 to /tmp/aod-upstream
+export AOD_ROOT=/path/to/aod   # or clone rpoyau/aod@f16ab2b957bb45ad4f162ddfa889a8df19b46641 to /tmp/aod-upstream
 
 SEED_COMMIT="$(python3 -c 'import json, os; print(json.load(open(os.environ["AOD_ROOT"] + "/dec/BOOTSTRAP_SEED.json"))["origin_commit"])')"
 rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target /tmp/dec-seed-linux-x86_64
@@ -30,11 +30,12 @@ _build/bin/dec version
 ## 2. Full Verification & Publication Gate
 
 ```bash
-# Lock check across all 60 local paired Main files & upstream rpoyau/aod dec/ files
+# Lock check across all 60 local paired Main files, Main CICode declarations & upstream rpoyau/aod dec/ files
 python3 -B scripts/verify_foundation_binding.py --check --aod-root "$AOD_ROOT" --require-aod-root
 
-# R04 Z=1..118 cohort reconciliation, negative controls & post-freeze M3 metrology quarantine check
+# R04/R08 Z=1..118 cohort reconciliation, live Markov isotope parity & post-freeze M3 metrology quarantine check
 python3 -B scripts/reconcile_elements_1_118.py --check --run-negative-controls
+python3 -B scripts/verify_markov_isotope_parity.py --check --aod-root "$AOD_ROOT"
 python3 -B manual2/evidence/applications/metrology_m3_evaluation.py --check
 
 # Compile upstream self-hosted tools & pure-num manual2-engine with -I "$AOD_ROOT"
@@ -43,9 +44,9 @@ _build/bin/dec build -I "$AOD_ROOT" "$AOD_ROOT/dec/tools/dec_audit.dec" -o _buil
 _build/bin/dec build -I "$AOD_ROOT" "$AOD_ROOT/dec/tools/dec_audit_pdf.dec" -o _build/bin/dec_audit_pdf
 _build/bin/dec build -I "$AOD_ROOT" manual2/dec/cli.dec -o _build/bin/manual2-engine
 
-# Format & 6-hook surface firewall checks across all 17 manual2/dec/*.dec files
-_build/bin/dec_fmt check manual2/dec/*.dec
-for f in manual2/dec/*.dec; do
+# Format & 6-hook surface firewall checks across all 19 manual2/dec/*.dec + 4 manual2/cicode/**/*.dec files
+_build/bin/dec_fmt check manual2/dec/*.dec manual2/cicode/coupled/*.dec manual2/cicode/cadence/*.dec
+for f in manual2/dec/*.dec manual2/cicode/coupled/*.dec manual2/cicode/cadence/*.dec; do
   _build/bin/dec_audit "$f" strict_num
 done
 _build/bin/dec_audit manual2/dec/roster_1_118.dec pure_math

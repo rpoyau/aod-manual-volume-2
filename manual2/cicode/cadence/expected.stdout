@@ -1,0 +1,7 @@
+declaration aod.main.cadence_ratio sha256 ecfa278a6b40717014dd172db7a2d135a9780517d1634687eda81a6921bbba88 scope manual_two_cadence_consumer profile coupled_wavelet_reference
+isotope H A 1 window (1285,5689] ref_returns 1 outer_contacts 1 inner_contacts 6 signed_J 9 burden_C 9 storage_slot 0 status unavailable cadence null
+isotope D A 2 window (1833,29305] ref_returns 7 outer_contacts 7 inner_contacts 9 signed_J 70 burden_C 70 storage_slot 1/7 status ratio cadence 1/7
+isotope T A 3 window (2381,40401] ref_returns 10 outer_contacts 10 inner_contacts 12 signed_J 189 burden_C 207 storage_slot 1/10 status ratio cadence 1/10
+control swap_h_inner_outer_contacts rejected_channel_spoof
+control strip_h_unavailable_flag rejected_stripped_unavailable_flag
+control altered_reference_window rejected_window_mismatch

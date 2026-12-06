@@ -1,0 +1,6 @@
+use local::manual_two_view:
+    show_signed_contact_current, show_absolute_contact_burden
+
+dec main() -> ():
+    let _observation_1 = show_signed_contact_current()
+    let _observation_2 = show_absolute_contact_burden()

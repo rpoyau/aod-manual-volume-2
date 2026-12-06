@@ -1,33 +1,33 @@
-z,nuclide_label,element_name,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
-87,223Fr,Francium,"(87,136,87)",Even (136),"(1,0,1)",C_20,3/20,-210,0,Period-7 E2 outer 1:2 seat; high excess-3:4 burden,[Rn] 7s1
-88,226Ra,Radium,"(88,138,88)",Even (138),"(0,0,0)",C_20,4/20,-204,0,Paired E2 alkaline-earth alpha-shedding core,[Rn] 7s2
-89,227Ac,Actinium,"(89,138,89)",Even (138),"(1,0,1)",C_20,5/20,-210,0,Initiates Period-7 C14 actinide inner-fold series,[Rn] 6d1 7s2
-90,232Th,Thorium,"(90,142,90)",Even (142),"(0,0,0)",C_20,6/20,-192,0,"Long-lived paired (0,0,0) actinide fold (N-Z=52)",[Rn] 6d2 7s2
-91,231Pa,Protactinium,"(91,140,91)",Even (140),"(1,0,1)",C_20,7/20,-210,0,Mixed C14-C10 actinide hinge seating,[Rn] 5f2 6d1 7s2
-92,238U,Uranium,"(92,146,92)",Even (146),"(0,0,0)",C_20,8/20,-180,0,"Primordial alpha parent (92,146,92); fissile companion at N=143",[Rn] 5f3 6d1 7s2
-93,237Np,Neptunium,"(93,144,93)",Even (144),"(1,0,1)",C_20,9/20,-198,0,Transuranic 5-seat C14/C10 core,[Rn] 5f4 6d1 7s2
-94,244Pu,Plutonium,"(94,150,94)",Even (150),"(0,0,0)",C_20,10/20,-168,0,"Heavy actinide (94,150,94); high alpha-shedding load",[Rn] 5f6 7s2
-95,243Am,Americium,"(95,148,95)",Even (148),"(1,0,1)",C_20,11/20,-186,0,Half-filled 7-seat Period-7 C14 fold + closed E2,[Rn] 5f7 7s2
-96,247Cm,Curium,"(96,151,96)",Odd (151),"(0,1,0)",C_20,12/20,-174,0,Active odd-n_34 (151) beat on high-burden actinide core,[Rn] 5f7 6d1 7s2
-97,247Bk,Berkelium,"(97,150,97)",Even (150),"(1,0,1)",C_20,13/20,-186,0,9-seat Period-7 C14 fold; paired n_34=150,[Rn] 5f9 7s2
-98,251Cf,Californium,"(98,153,98)",Odd (153),"(0,1,0)",C_20,14/20,-174,0,Odd-n_34 (153) core; multi-fragment sheddic fission channel,[Rn] 5f10 7s2
-99,252Es,Einsteinium,"(99,153,99)",Odd (153),"(1,1,1)",C_20,15/20,-180,0,"Odd-odd (1,1,1) high-order actinide fold (n_34=153)",[Rn] 5f11 7s2
-100,257Fm,Fermium,"(100,157,100)",Odd (157),"(0,1,0)",C_20,16/20,-162,0,Terminal 3:4-capture synthesis rung (n_34=157),[Rn] 5f12 7s2
-101,258Md,Mendelevium,"(101,157,101)",Odd (157),"(1,1,1)",C_20,17/20,-168,0,"Odd-odd (1,1,1) single-atom synthesis regime",[Rn] 5f13 7s2
-102,259No,Nobelium,"(102,157,102)",Odd (157),"(0,1,0)",C_20,18/20,-174,0,Complete 14-seat Period-7 C14 actinide sub-closure,[Rn] 5f14 7s2
-103,266Lr,Lawrencium,"(103,163,103)",Odd (163),"(1,1,1)",C_20,19/20,-144,0,"Final actinide rung (19/20 on Coord-0 C20); odd-odd (1,1,1)",[Rn] 5f14 7s2 7p1
-104,267Rf,Rutherfordium,"(104,163,104)",Odd (163),"(0,1,0)",C_20,20/20,390,390,"Gamma_10=104 C20 ceiling saturation (20/20, X_shed=390); starts C10",[Rn] 5f14 6d2 7s2
-105,268Db,Dubnium,"(105,163,105)",Odd (163),"(1,1,1)",C_22,1/22,-276,0,"Enters Coord-0 C22 (1/22); odd-odd (1,1,1) fission-barrier rung",[Rn] 5f14 6d3 7s2
-106,269Sg,Seaborgium,"(106,163,106)",Odd (163),"(0,1,0)",C_22,2/22,-282,0,4-seat Period-7 C10 core; odd n_34=163,[Rn] 5f14 6d4 7s2 | deformed N=162
-107,270Bh,Bohrium,"(107,163,107)",Odd (163),"(1,1,1)",C_22,3/22,-288,0,"Odd-odd (1,1,1) rapid alpha-shedding chain",[Rn] 5f14 6d5 7s2
-108,277Hs,Hassium,"(108,169,108)",Odd (169),"(0,1,0)",C_22,4/22,-258,0,Deformed superheavy core; odd n_34=169,[Rn] 5f14 6d6 7s2
-109,278Mt,Meitnerium,"(109,169,109)",Odd (169),"(1,1,1)",C_22,5/22,-264,0,"Odd-odd (1,1,1) short-window transactinide",[Rn] 5f14 6d7 7s2
-110,281Ds,Darmstadtium,"(110,171,110)",Odd (171),"(0,1,0)",C_22,6/22,-258,0,8-seat Period-7 C10 homologue; odd n_34=171,[Rn] 5f14 6d8 7s2
-111,282Rg,Roentgenium,"(111,171,111)",Odd (171),"(1,1,1)",C_22,7/22,-264,0,"Odd-odd (1,1,1) heavy Group-11 boundary",[Rn] 5f14 6d9 7s2
-112,285Cn,Copernicium,"(112,173,112)",Odd (173),"(0,1,0)",C_22,8/22,-258,0,Closed Period-7 C10 + E2 sub-tier; volatile boundary,[Rn] 5f14 6d10 7s2
-113,286Nh,Nihonium,"(113,173,113)",Odd (173),"(1,1,1)",C_22,9/22,-264,0,Initiates terminal Q-tier C6 hexon (s=9/22 on Coord-0 C22),[Rn] 5f14 6d10 7s2 7p1
-114,289Fl,Flerovium,"(114,175,114)",Odd (175),"(0,1,0)",C_22,10/22,-258,0,"Superheavy Z=114 anchor (114,175,114); companion target (114,184,114)",[Rn] 5f14 6d10 7s2 7p2 | target N=184
-115,290Mc,Moscovium,"(115,175,115)",Odd (175),"(1,1,1)",C_22,11/22,-264,0,"Odd-odd (1,1,1) half-filled Q-tier C6 rung",[Rn] 5f14 6d10 7s2 7p3
-116,293Lv,Livermorium,"(116,177,116)",Odd (177),"(0,1,0)",C_22,12/22,-258,0,"Paired-Z odd-N (0,1,0) heavy chalcogen rung",[Rn] 5f14 6d10 7s2 7p4
-117,294Ts,Tennessine,"(117,177,117)",Odd (177),"(1,1,1)",C_22,13/22,-264,0,"Single Q-tier C6 hole; odd-odd (1,1,1) parity",[Rn] 5f14 6d10 7s2 7p5 | spin-orbit split
-118,294Og,Oganesson,"(118,176,118)",Even (176),"(0,0,0)",C_22,14/22,-276,0,"Terminal Z=118 Q-tier closure (s=14/22 on Coord-0 C22); paired (0,0,0)",[Rn] 5f14 6d10 7s2 7p6 | Dirac-Fock smearing
+z,nuclide_label,element_name,inventory_tuple,shorthand_compact,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
+87,223Fr,Francium,"(87,136,87)",87;136,Even (136),"(1,0,1)",C_20,3/20,-210,0,Period-7 E2 outer 1:2 seat; high excess-3:4 burden,[Rn] 7s1
+88,226Ra,Radium,"(88,138,88)",88;138,Even (138),"(0,0,0)",C_20,4/20,-204,0,Paired E2 alkaline-earth alpha-shedding core,[Rn] 7s2
+89,227Ac,Actinium,"(89,138,89)",89;138,Even (138),"(1,0,1)",C_20,5/20,-210,0,Initiates Period-7 C14 actinide inner-fold series,[Rn] 6d1 7s2
+90,232Th,Thorium,"(90,142,90)",90;142,Even (142),"(0,0,0)",C_20,6/20,-192,0,"Long-lived paired (0,0,0) actinide fold (N-Z=52)",[Rn] 6d2 7s2
+91,231Pa,Protactinium,"(91,140,91)",91;140,Even (140),"(1,0,1)",C_20,7/20,-210,0,Mixed C14-C10 actinide hinge seating,[Rn] 5f2 6d1 7s2
+92,238U,Uranium,"(92,146,92)",92;146,Even (146),"(0,0,0)",C_20,8/20,-180,0,"Primordial alpha parent (92,146,92); fissile companion at N=143",[Rn] 5f3 6d1 7s2
+93,237Np,Neptunium,"(93,144,93)",93;144,Even (144),"(1,0,1)",C_20,9/20,-198,0,Transuranic 5-seat C14/C10 core,[Rn] 5f4 6d1 7s2
+94,244Pu,Plutonium,"(94,150,94)",94;150,Even (150),"(0,0,0)",C_20,10/20,-168,0,"Heavy actinide (94,150,94); high alpha-shedding load",[Rn] 5f6 7s2
+95,243Am,Americium,"(95,148,95)",95;148,Even (148),"(1,0,1)",C_20,11/20,-186,0,Half-filled 7-seat Period-7 C14 fold + closed E2,[Rn] 5f7 7s2
+96,247Cm,Curium,"(96,151,96)",96;151,Odd (151),"(0,1,0)",C_20,12/20,-174,0,Active odd-n_34 (151) beat on high-burden actinide core,[Rn] 5f7 6d1 7s2
+97,247Bk,Berkelium,"(97,150,97)",97;150,Even (150),"(1,0,1)",C_20,13/20,-186,0,9-seat Period-7 C14 fold; paired n_34=150,[Rn] 5f9 7s2
+98,251Cf,Californium,"(98,153,98)",98;153,Odd (153),"(0,1,0)",C_20,14/20,-174,0,Odd-n_34 (153) core; multi-fragment sheddic fission channel,[Rn] 5f10 7s2
+99,252Es,Einsteinium,"(99,153,99)",99;153,Odd (153),"(1,1,1)",C_20,15/20,-180,0,"Odd-odd (1,1,1) high-order actinide fold (n_34=153)",[Rn] 5f11 7s2
+100,257Fm,Fermium,"(100,157,100)",100;157,Odd (157),"(0,1,0)",C_20,16/20,-162,0,Terminal 3:4-capture synthesis rung (n_34=157),[Rn] 5f12 7s2
+101,258Md,Mendelevium,"(101,157,101)",101;157,Odd (157),"(1,1,1)",C_20,17/20,-168,0,"Odd-odd (1,1,1) single-atom synthesis regime",[Rn] 5f13 7s2
+102,259No,Nobelium,"(102,157,102)",102;157,Odd (157),"(0,1,0)",C_20,18/20,-174,0,Complete 14-seat Period-7 C14 actinide sub-closure,[Rn] 5f14 7s2
+103,266Lr,Lawrencium,"(103,163,103)",103;163,Odd (163),"(1,1,1)",C_20,19/20,-144,0,"Final actinide rung (19/20 on Coord-0 C20); odd-odd (1,1,1)",[Rn] 5f14 7s2 7p1
+104,267Rf,Rutherfordium,"(104,163,104)",104;163,Odd (163),"(0,1,0)",C_20,20/20,390,390,"Gamma_10=104 C20 ceiling saturation (20/20, X_shed=390); starts C10",[Rn] 5f14 6d2 7s2
+105,268Db,Dubnium,"(105,163,105)",105;163,Odd (163),"(1,1,1)",C_22,1/22,-276,0,"Enters Coord-0 C22 (1/22); odd-odd (1,1,1) fission-barrier rung",[Rn] 5f14 6d3 7s2
+106,269Sg,Seaborgium,"(106,163,106)",106;163,Odd (163),"(0,1,0)",C_22,2/22,-282,0,4-seat Period-7 C10 core; odd n_34=163,[Rn] 5f14 6d4 7s2 | deformed N=162
+107,270Bh,Bohrium,"(107,163,107)",107;163,Odd (163),"(1,1,1)",C_22,3/22,-288,0,"Odd-odd (1,1,1) rapid alpha-shedding chain",[Rn] 5f14 6d5 7s2
+108,277Hs,Hassium,"(108,169,108)",108;169,Odd (169),"(0,1,0)",C_22,4/22,-258,0,Deformed superheavy core; odd n_34=169,[Rn] 5f14 6d6 7s2
+109,278Mt,Meitnerium,"(109,169,109)",109;169,Odd (169),"(1,1,1)",C_22,5/22,-264,0,"Odd-odd (1,1,1) short-window transactinide",[Rn] 5f14 6d7 7s2
+110,281Ds,Darmstadtium,"(110,171,110)",110;171,Odd (171),"(0,1,0)",C_22,6/22,-258,0,8-seat Period-7 C10 homologue; odd n_34=171,[Rn] 5f14 6d8 7s2
+111,282Rg,Roentgenium,"(111,171,111)",111;171,Odd (171),"(1,1,1)",C_22,7/22,-264,0,"Odd-odd (1,1,1) heavy Group-11 boundary",[Rn] 5f14 6d9 7s2
+112,285Cn,Copernicium,"(112,173,112)",112;173,Odd (173),"(0,1,0)",C_22,8/22,-258,0,Closed Period-7 C10 + E2 sub-tier; volatile boundary,[Rn] 5f14 6d10 7s2
+113,286Nh,Nihonium,"(113,173,113)",113;173,Odd (173),"(1,1,1)",C_22,9/22,-264,0,Initiates terminal Q-tier C6 hexon (s=9/22 on Coord-0 C22),[Rn] 5f14 6d10 7s2 7p1
+114,289Fl,Flerovium,"(114,175,114)",114;175,Odd (175),"(0,1,0)",C_22,10/22,-258,0,"Superheavy Z=114 anchor (114,175,114); companion target (114,184,114)",[Rn] 5f14 6d10 7s2 7p2 | target N=184
+115,290Mc,Moscovium,"(115,175,115)",115;175,Odd (175),"(1,1,1)",C_22,11/22,-264,0,"Odd-odd (1,1,1) half-filled Q-tier C6 rung",[Rn] 5f14 6d10 7s2 7p3
+116,293Lv,Livermorium,"(116,177,116)",116;177,Odd (177),"(0,1,0)",C_22,12/22,-258,0,"Paired-Z odd-N (0,1,0) heavy chalcogen rung",[Rn] 5f14 6d10 7s2 7p4
+117,294Ts,Tennessine,"(117,177,117)",117;177,Odd (177),"(1,1,1)",C_22,13/22,-264,0,"Single Q-tier C6 hole; odd-odd (1,1,1) parity",[Rn] 5f14 6d10 7s2 7p5 | spin-orbit split
+118,294Og,Oganesson,"(118,176,118)",118;176,Even (176),"(0,0,0)",C_22,14/22,-276,0,"Terminal Z=118 Q-tier closure (s=14/22 on Coord-0 C22); paired (0,0,0)",[Rn] 5f14 6d10 7s2 7p6 | Dirac-Fock smearing

@@ -138,7 +138,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -301,7 +301,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -495,7 +495,7 @@
         "nuclear_state": "ground_reference_conditional_Hmu_1_or_2",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -628,7 +628,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -765,7 +765,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -893,7 +893,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -1022,7 +1022,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -1154,7 +1154,7 @@
         "nuclear_state": "ground_reference",
         "observable": "post_formation_signed_current_J_burden_C_and_return_history",
         "paired_sources": {
-          "aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
+          "aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
           "manual2_commit": "50efa30876a3c12069eb258adde40c9de741b89f",
           "orientation_producer_commit": "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
         },
@@ -1294,5 +1294,5 @@
       "dimon_126(Pi=4,RD=9,c_close=12)"
     ]
   },
-  "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+  "upstream_aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
 }

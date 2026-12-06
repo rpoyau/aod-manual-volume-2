@@ -62,15 +62,15 @@ jobs:
           /tmp/aod-upstream/dec/bootstrap.sh /tmp/dec-seed-linux-x86_64 _build/bin/dec
           _build/bin/dec version
 
-      - name: Build self-hosted dec tools and manual2-engine with -I /tmp/aod-upstream and audit all 17 manual2/dec/*.dec files
+      - name: Build self-hosted dec tools and manual2-engine with -I /tmp/aod-upstream and audit all 19 manual2/dec/*.dec + 4 manual2/cicode/**/*.dec files
         run: |
           _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_fmt.dec -o _build/bin/dec_fmt
           _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_audit.dec -o _build/bin/dec_audit
           _build/bin/dec build -I /tmp/aod-upstream /tmp/aod-upstream/dec/tools/dec_audit_pdf.dec -o _build/bin/dec_audit_pdf
           _build/bin/dec build -I /tmp/aod-upstream manual2/dec/cli.dec -o _build/bin/manual2-engine
-          test "$(ls -1 manual2/dec/*.dec | wc -l)" -eq 17
-          _build/bin/dec_fmt check manual2/dec/*.dec
-          for f in manual2/dec/*.dec; do
+          test "$(ls -1 manual2/dec/*.dec | wc -l)" -eq 19
+          _build/bin/dec_fmt check manual2/dec/*.dec manual2/cicode/coupled/*.dec manual2/cicode/cadence/*.dec
+          for f in manual2/dec/*.dec manual2/cicode/coupled/*.dec manual2/cicode/cadence/*.dec; do
             _build/bin/dec_audit "$f" strict_num
           done
           _build/bin/dec_audit manual2/dec/roster_1_118.dec pure_math

@@ -1,0 +1,35 @@
+# Manual II Consumer of Shared Main Declaration `aod.main.cadence_ratio`
+# Instantiates all 8 open roles on neutral one-round coupled H/D/T preparations (`manual2::dec::calculus`).
+use lexicon core
+use lexicon aod
+
+use declaration aod.main.cadence_ratio from "../../../cicode/main/relational_cadence.ci" sha256 "ecfa278a6b40717014dd172db7a2d135a9780517d1634687eda81a6921bbba88"
+
+scope manual_two_cadence_consumer frozen:
+    given immutable lineage compared_lineage = 10
+    given immutable lineage reference_lineage = 33
+    given immutable boundary boundary = "aod.manual2.coupled-neutral-HDT.round1"
+    given immutable window window = (1285, 40401]
+    given immutable contact_history bound_contacts = [1, 2, 3]
+    given immutable return_history compared_returns = [5689, 29305, 40401]
+    given immutable return_history reference_returns = [1, 7, 10]
+    given immutable cadence_profile profile = "coupled_wavelet_reference"
+    given immutable value adapter_entry = "local::manual_two_cadence_adapter::run_manual_two_cadence"
+
+    step verify_distinct_lineages:
+        verify compared_lineage != reference_lineage strictly
+        otherwise hold with HOLD_ALIASED_LINEAGE
+
+    step verify_half_open_window after verify_distinct_lineages:
+        verify window.start < window.end strictly
+        otherwise hold with HOLD_INVALID_WINDOW
+
+    step evaluate_manual_two_cadence after verify_half_open_window:
+        evaluate_cadence compared_lineage relative_to reference_lineage at boundary over window with bound_contacts under profile
+        yielding immutable cadence_outcome cadence_result
+
+    emit cadence_result
+
+    falsify when:
+        compared_lineage == reference_lineage
+        window.start >= window.end

@@ -1,0 +1,23 @@
+# Fixture 07: Compact a;b;c:L Shorthand, Single-Center Contact-Fusion Ladder (F01..F15) & Gamma_m Exoshedding Lift (`manual2/dec/07_contact_fusion_and_exoshedding_lift.dec`).
+
+use local::calculus:
+    m2_verify_contact_fusion_ladder
+
+dec main() -> ():
+    let fus = m2_verify_contact_fusion_ladder()
+    assert len(fus.rows) == 15 and fus.lift_count == 3
+    assert fus.surplus_count == 13 and fus.deficit_count == 2
+    assert fus.f04_s_residual == -6 and fus.f05_s_residual == 6
+    assert fus.f11_dimon_q_d == 0 and fus.f14_rd_fuse == 545
+    assert fus.f14_s_residual == 6 and fus.f15_s_residual == -12
+    assert fus.width_only_deficit_width_inc == 1 and fus.width_only_deficit_lift == 0
+    assert fus.total_x_shedding == 156
+    emit len(fus.rows)
+    emit fus.lift_count
+    emit fus.f04_s_residual
+    emit fus.f05_s_residual
+    emit fus.f11_dimon_q_d
+    emit fus.f14_rd_fuse
+    emit fus.f14_s_residual
+    emit fus.f15_s_residual
+    emit fus.total_x_shedding

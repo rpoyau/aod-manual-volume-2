@@ -1,33 +1,33 @@
-z,nuclide_label,element_name,inventory_tuple,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
-55,133Cs,Caesium,"(55,78,55)",Even (78),"(1,0,1)",C_16,5/16,-162,0,"Ground hyperfine (1,0,1) nuclear-lepton beat binds SI clock anchor",[Xe] 6s1 | BIPM Cs-133 anchor
-56,138Ba,Barium,"(56,82,56)",Even (82),"(0,0,0)",C_16,6/16,-144,0,Paired E2 shell on N=82 Tetratrion core,[Xe] 6s2 | magic N=82
-57,139La,Lanthanum,"(57,82,57)",Even (82),"(1,0,1)",C_16,7/16,-150,0,Initiates C14 inner-fold series on N=82 core,[Xe] 5d1 6s2 | magic N=82
-58,140Ce,Cerium,"(58,82,58)",Even (82),"(0,0,0)",C_16,8/16,-156,0,Multi-tier C14/C10 seating on paired N=82 core,[Xe] 4f1 5d1 6s2 | magic N=82
-59,141Pr,Praseodymium,"(59,82,59)",Even (82),"(1,0,1)",C_16,9/16,-162,0,3-seat C14 inner fold on N=82 backbone,[Xe] 4f3 6s2 | magic N=82
-60,142Nd,Neodymium,"(60,82,60)",Even (82),"(0,0,0)",C_16,10/16,-168,0,4-seat C14 polarized inner array on N=82 core,[Xe] 4f4 6s2 | magic N=82
-61,145Pm,Promethium,"(61,84,61)",Even (84),"(1,0,1)",C_16,11/16,-162,0,Unfavorable inner-fold core packing; mandatory beta-shedding,[Xe] 4f5 6s2 | no stable isotope
-62,152Sm,Samarium,"(62,90,62)",Even (90),"(0,0,0)",C_16,12/16,-132,0,6-seat C14 multi-channel chiral seating,[Xe] 4f6 6s2
-63,153Eu,Europium,"(63,90,63)",Even (90),"(1,0,1)",C_16,13/16,-138,0,Half-filled 7-seat C14 inner fold + closed E2,[Xe] 4f7 6s2
-64,158Gd,Gadolinium,"(64,94,64)",Even (94),"(0,0,0)",C_16,14/16,-120,0,7-seat C14 + 1-seat C10 multi-tier alignment,[Xe] 4f7 5d1 6s2
-65,159Tb,Terbium,"(65,94,65)",Even (94),"(1,0,1)",C_16,15/16,-126,0,9-seat C14 inner fold; strong boundary strain coupling,[Xe] 4f9 6s2
-66,164Dy,Dysprosium,"(66,98,66)",Even (98),"(0,0,0)",C_16,16/16,324,324,Filled Coord-0 C16 spine (Gamma_8=66); asymmetric inner field,[Xe] 4f10 6s2
-67,165Ho,Holmium,"(67,98,67)",Even (98),"(1,0,1)",C_18,1/18,-210,0,11-seat C14 high-moment inner fold above Gamma_8=66,[Xe] 4f11 6s2
-68,166Er,Erbium,"(68,98,68)",Even (98),"(0,0,0)",C_18,2/18,-216,0,12-seat C14 resonant duad window (2/18 on Coord-0 C18),[Xe] 4f12 6s2 | 1.5 um telecom
-69,169Tm,Thulium,"(69,100,69)",Even (100),"(1,0,1)",C_18,3/18,-210,0,Single vacancy in 14-seat C14 inner manifold,[Xe] 4f13 6s2
-70,174Yb,Ytterbium,"(70,104,70)",Even (104),"(0,0,0)",C_18,4/18,-192,0,"RC-052 FRG clock shell (s=4/18, sigma=1/35, zero odd-3:4 beat)",[Xe] 4f14 6s2 | Yb-174/176 ref
-71,175Lu,Lutetium,"(71,104,71)",Even (104),"(1,0,1)",C_18,5/18,-198,0,Completed 14-seat C14 fold; resumes Period-6 C10 decon,[Xe] 4f14 5d1 6s2
-72,180Hf,Hafnium,"(72,108,72)",Even (108),"(0,0,0)",C_18,6/18,-180,0,Rigid 2-seat C10 post-fold core; high 3:4 capture cross-section,[Xe] 4f14 5d2 6s2
-73,181Ta,Tantalum,"(73,108,73)",Even (108),"(1,0,1)",C_18,7/18,-186,0,3-seat C10 refractory boundary core,[Xe] 4f14 5d3 6s2
-74,184W,Tungsten,"(74,110,74)",Even (110),"(0,0,0)",C_18,8/18,-180,0,Peak inter-boundary cohesive lock on C10 ladder,[Xe] 4f14 5d4 6s2
-75,187Re,Rhenium,"(75,112,75)",Even (112),"(1,0,1)",C_18,9/18,-174,0,Balanced 5-seat C10 half-decon core,[Xe] 4f14 5d5 6s2
-76,192Os,Osmium,"(76,116,76)",Even (116),"(0,0,0)",C_18,10/18,-156,0,Maximal mass-density boundary packing (s=10/18 on C18),[Xe] 4f14 5d6 6s2
-77,193Ir,Iridium,"(77,116,77)",Even (116),"(1,0,1)",C_18,11/18,-162,0,High-impedance boundary closure resistance,[Xe] 4f14 5d7 6s2
-78,195Pt,Platinum,"(78,117,78)",Odd (117),"(0,1,0)",C_18,12/18,-162,0,Active odd-n_34 (117) core-shell beat; catalytic interface,[Xe] 4f14 5d9 6s1
-79,197Au,Gold,"(79,118,79)",Even (118),"(1,0,1)",C_18,13/18,-162,0,Closed C10 decon + contracted outer E2 single channel,[Xe] 4f14 5d10 6s1 | rel. contraction
-80,202Hg,Mercury,"(80,122,80)",Even (122),"(0,0,0)",C_18,14/18,-144,0,Closed C10 + E2 sub-tier; weak inter-atomic contact,[Xe] 4f14 5d10 6s2
-81,205Tl,Thallium,"(81,124,81)",Even (124),"(1,0,1)",C_18,15/18,-138,0,Period-6 outer C6 entry (s=15/18 on Coord-0 C18),[Xe] 4f14 5d10 6s2 6p1
-82,208Pb,Lead,"(82,126,82)",Even (126),"(0,0,0)",C_18,16/18,-132,0,"RC-052 doubly-paired FRG sink (s=16/18, delta_close=-132, X=0)","[Xe] 4f14 5d10 6s2 6p2 | magic Z=82,N=126"
-83,209Bi,Bismuth,"(83,126,83)",Even (126),"(1,0,1)",C_18,17/18,-138,0,"Quasi-stable N=126 boundary edge (s=17/18, 1 open C18 gate)",[Xe] 4f14 5d10 6s2 6p3
-84,210Po,Polonium,"(84,126,84)",Even (126),"(0,0,0)",C_18,18/18,342,342,"RC-052 Gamma_9=84 C18 ceiling saturation (X_shed=342, Expose_top)",[Xe] 4f14 5d10 6s2 6p4 | alpha balance
-85,210At,Astatine,"(85,125,85)",Odd (125),"(1,1,1)",C_20,1/20,-264,0,"Odd-odd (1,1,1) parity entering Coord-0 C20 (1/20)",[Xe] 4f14 5d10 6s2 6p5
-86,222Rn,Radon,"(86,136,86)",Even (136),"(0,0,0)",C_20,2/20,-204,0,Period-6 gate closure (Z=86); uncontained alpha-shedding core,[Xe] 4f14 5d10 6s2 6p6
+z,nuclide_label,element_name,inventory_tuple,shorthand_compact,n34_parity,parity_3tuple,coord0_ring,outer_seat_frac,delta_close_frg,x_shedding_frg,native_coupling_note,ext_spectroscopic_tag
+55,133Cs,Caesium,"(55,78,55)",55;78,Even (78),"(1,0,1)",C_16,5/16,-162,0,"Ground hyperfine (1,0,1) nuclear-lepton beat binds SI clock anchor",[Xe] 6s1 | BIPM Cs-133 anchor
+56,138Ba,Barium,"(56,82,56)",56;82,Even (82),"(0,0,0)",C_16,6/16,-144,0,Paired E2 shell on N=82 Tetratrion core,[Xe] 6s2 | magic N=82
+57,139La,Lanthanum,"(57,82,57)",57;82,Even (82),"(1,0,1)",C_16,7/16,-150,0,Initiates C14 inner-fold series on N=82 core,[Xe] 5d1 6s2 | magic N=82
+58,140Ce,Cerium,"(58,82,58)",58;82,Even (82),"(0,0,0)",C_16,8/16,-156,0,Multi-tier C14/C10 seating on paired N=82 core,[Xe] 4f1 5d1 6s2 | magic N=82
+59,141Pr,Praseodymium,"(59,82,59)",59;82,Even (82),"(1,0,1)",C_16,9/16,-162,0,3-seat C14 inner fold on N=82 backbone,[Xe] 4f3 6s2 | magic N=82
+60,142Nd,Neodymium,"(60,82,60)",60;82,Even (82),"(0,0,0)",C_16,10/16,-168,0,4-seat C14 polarized inner array on N=82 core,[Xe] 4f4 6s2 | magic N=82
+61,145Pm,Promethium,"(61,84,61)",61;84,Even (84),"(1,0,1)",C_16,11/16,-162,0,Unfavorable inner-fold core packing; mandatory beta-shedding,[Xe] 4f5 6s2 | no stable isotope
+62,152Sm,Samarium,"(62,90,62)",62;90,Even (90),"(0,0,0)",C_16,12/16,-132,0,6-seat C14 multi-channel chiral seating,[Xe] 4f6 6s2
+63,153Eu,Europium,"(63,90,63)",63;90,Even (90),"(1,0,1)",C_16,13/16,-138,0,Half-filled 7-seat C14 inner fold + closed E2,[Xe] 4f7 6s2
+64,158Gd,Gadolinium,"(64,94,64)",64;94,Even (94),"(0,0,0)",C_16,14/16,-120,0,7-seat C14 + 1-seat C10 multi-tier alignment,[Xe] 4f7 5d1 6s2
+65,159Tb,Terbium,"(65,94,65)",65;94,Even (94),"(1,0,1)",C_16,15/16,-126,0,9-seat C14 inner fold; strong boundary strain coupling,[Xe] 4f9 6s2
+66,164Dy,Dysprosium,"(66,98,66)",66;98,Even (98),"(0,0,0)",C_16,16/16,324,324,Filled Coord-0 C16 spine (Gamma_8=66); asymmetric inner field,[Xe] 4f10 6s2
+67,165Ho,Holmium,"(67,98,67)",67;98,Even (98),"(1,0,1)",C_18,1/18,-210,0,11-seat C14 high-moment inner fold above Gamma_8=66,[Xe] 4f11 6s2
+68,166Er,Erbium,"(68,98,68)",68;98,Even (98),"(0,0,0)",C_18,2/18,-216,0,12-seat C14 resonant duad window (2/18 on Coord-0 C18),[Xe] 4f12 6s2 | 1.5 um telecom
+69,169Tm,Thulium,"(69,100,69)",69;100,Even (100),"(1,0,1)",C_18,3/18,-210,0,Single vacancy in 14-seat C14 inner manifold,[Xe] 4f13 6s2
+70,174Yb,Ytterbium,"(70,104,70)",70;104,Even (104),"(0,0,0)",C_18,4/18,-192,0,"RC-052 FRG clock shell (s=4/18, sigma=1/35, zero odd-3:4 beat)",[Xe] 4f14 6s2 | Yb-174/176 ref
+71,175Lu,Lutetium,"(71,104,71)",71;104,Even (104),"(1,0,1)",C_18,5/18,-198,0,Completed 14-seat C14 fold; resumes Period-6 C10 decon,[Xe] 4f14 5d1 6s2
+72,180Hf,Hafnium,"(72,108,72)",72;108,Even (108),"(0,0,0)",C_18,6/18,-180,0,Rigid 2-seat C10 post-fold core; high 3:4 capture cross-section,[Xe] 4f14 5d2 6s2
+73,181Ta,Tantalum,"(73,108,73)",73;108,Even (108),"(1,0,1)",C_18,7/18,-186,0,3-seat C10 refractory boundary core,[Xe] 4f14 5d3 6s2
+74,184W,Tungsten,"(74,110,74)",74;110,Even (110),"(0,0,0)",C_18,8/18,-180,0,Peak inter-boundary cohesive lock on C10 ladder,[Xe] 4f14 5d4 6s2
+75,187Re,Rhenium,"(75,112,75)",75;112,Even (112),"(1,0,1)",C_18,9/18,-174,0,Balanced 5-seat C10 half-decon core,[Xe] 4f14 5d5 6s2
+76,192Os,Osmium,"(76,116,76)",76;116,Even (116),"(0,0,0)",C_18,10/18,-156,0,Maximal mass-density boundary packing (s=10/18 on C18),[Xe] 4f14 5d6 6s2
+77,193Ir,Iridium,"(77,116,77)",77;116,Even (116),"(1,0,1)",C_18,11/18,-162,0,High-impedance boundary closure resistance,[Xe] 4f14 5d7 6s2
+78,195Pt,Platinum,"(78,117,78)",78;117,Odd (117),"(0,1,0)",C_18,12/18,-162,0,Active odd-n_34 (117) core-shell beat; catalytic interface,[Xe] 4f14 5d9 6s1
+79,197Au,Gold,"(79,118,79)",79;118,Even (118),"(1,0,1)",C_18,13/18,-162,0,Closed C10 decon + contracted outer E2 single channel,[Xe] 4f14 5d10 6s1 | rel. contraction
+80,202Hg,Mercury,"(80,122,80)",80;122,Even (122),"(0,0,0)",C_18,14/18,-144,0,Closed C10 + E2 sub-tier; weak inter-atomic contact,[Xe] 4f14 5d10 6s2
+81,205Tl,Thallium,"(81,124,81)",81;124,Even (124),"(1,0,1)",C_18,15/18,-138,0,Period-6 outer C6 entry (s=15/18 on Coord-0 C18),[Xe] 4f14 5d10 6s2 6p1
+82,208Pb,Lead,"(82,126,82)",82;126,Even (126),"(0,0,0)",C_18,16/18,-132,0,"RC-052 doubly-paired FRG sink (s=16/18, delta_close=-132, X=0)","[Xe] 4f14 5d10 6s2 6p2 | magic Z=82,N=126"
+83,209Bi,Bismuth,"(83,126,83)",83;126,Even (126),"(1,0,1)",C_18,17/18,-138,0,"Quasi-stable N=126 boundary edge (s=17/18, 1 open C18 gate)",[Xe] 4f14 5d10 6s2 6p3
+84,210Po,Polonium,"(84,126,84)",84;126,Even (126),"(0,0,0)",C_18,18/18,342,342,"RC-052 Gamma_9=84 C18 ceiling saturation (X_shed=342, Expose_top)",[Xe] 4f14 5d10 6s2 6p4 | alpha balance
+85,210At,Astatine,"(85,125,85)",85;125,Odd (125),"(1,1,1)",C_20,1/20,-264,0,"Odd-odd (1,1,1) parity entering Coord-0 C20 (1/20)",[Xe] 4f14 5d10 6s2 6p5
+86,222Rn,Radon,"(86,136,86)",86;136,Even (136),"(0,0,0)",C_20,2/20,-204,0,Period-6 gate closure (Z=86); uncontained alpha-shedding core,[Xe] 4f14 5d10 6s2 6p6

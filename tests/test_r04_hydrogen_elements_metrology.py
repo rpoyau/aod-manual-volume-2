@@ -20,8 +20,8 @@ class TestR04HydrogenElementsMetrology(unittest.TestCase):
         comp_sha = hashlib.sha256(
             (ROOT / "manual2" / "data" / "m1" / "companion_and_target_isotopes.csv").read_bytes()
         ).hexdigest()
-        self.assertEqual(prim_sha, "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba")
-        self.assertEqual(comp_sha, "3b6c4e062e7831d2d95e8b723ce4f81c6e060e650cf68200d237f0e628ab27b5")
+        self.assertEqual(prim_sha, "94c8735360f1b2ced1a33c0ca7a4e3008e6db134bf07606fa31b72b9959e6a3f")
+        self.assertEqual(comp_sha, "fa4766d7c1578826ee30bdc2e3234b6edfc297c382bcf97128d3ee05cd78a273")
 
     def test_02_elements_1_118_reconciliation_and_negative_controls(self) -> None:
         proc = subprocess.run(
@@ -182,9 +182,18 @@ class TestR04HydrogenElementsMetrology(unittest.TestCase):
         self.assertEqual(cm["disposition"], "counterexample")
 
     def test_markov_downstream_isotope_parity_witness(self) -> None:
+        import os
+        import shutil
+        import tempfile
+
+        env_cached = dict(os.environ)
+        env_cached.pop("AOD_ROOT", None)
         cmd = [sys.executable, "-B", str(ROOT / "scripts" / "verify_markov_isotope_parity.py"), "--check"]
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=ROOT, env=env_cached, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, f"verify_markov_isotope_parity.py failed:\n{proc.stdout}\n{proc.stderr}")
+        cached_status = json.loads(proc.stdout)
+        self.assertEqual(cached_status, {"live_verified": False, "status": "PASS"})
+
         wit = json.loads(
             (ROOT / "manual2" / "evidence" / "applications" / "markov_isotope_parity_witness.json").read_text(
                 encoding="utf-8"
@@ -192,10 +201,85 @@ class TestR04HydrogenElementsMetrology(unittest.TestCase):
         )
         self.assertEqual(wit["status"], "PASS")
         self.assertEqual(wit["contract"], "aod.markov.fixture.v1")
+        self.assertEqual(
+            wit["native_raw_28rows_sha256"],
+            "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
+        )
+        self.assertTrue(wit["native_probe_elf_present"])
         self.assertEqual(wit["matched_isotopes"]["current/1H"]["variance"], "81")
         self.assertEqual(wit["matched_isotopes"]["current/2H"]["variance"], "3802")
         self.assertEqual(wit["matched_isotopes"]["current/3H"]["variance"], "22571")
         self.assertTrue(wit["negative_control"]["rejected"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+            # (a) Explicit empty --aod-root MUST fail closed with nonzero exit
+            empty_aod = tmp_p / "empty_aod"
+            empty_aod.mkdir()
+            bad_proc = subprocess.run(
+                [*cmd, "--aod-root", str(empty_aod)],
+                cwd=ROOT,
+                env=env_cached,
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(bad_proc.returncode, 0, "Empty --aod-root must exit nonzero!")
+
+            # (b) When upstream aod_root + dec binary are available, mutating a single emitted native bin
+            # MUST fail live --check even when committed markov_isotope_parity_witness.json on disk is untouched!
+            from tests.test_publication_and_parity import _ensure_dec_bin, _resolve_aod_root_optional
+
+            aod_root = _resolve_aod_root_optional(ROOT)
+            if aod_root is not None and (aod_root / "markov" / "__init__.py").is_file():
+                dec_bin = _ensure_dec_bin(ROOT, aod_root)
+                env_live = {**env_cached, "AOD_DEC_BIN": str(dec_bin)}
+                live_ok = subprocess.run(
+                    [*cmd, "--aod-root", str(aod_root)],
+                    cwd=ROOT,
+                    env=env_live,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(live_ok.returncode, 0, f"Live parity check failed:\n{live_ok.stderr}")
+                self.assertEqual(json.loads(live_ok.stdout), {"live_verified": True, "status": "PASS"})
+
+                # Mutate calculus.dec inside a copy of ROOT while symlinking untouched witness & evidence
+                mut_ws = tmp_p / "mut_ws"
+                (mut_ws / "manual2" / "dec").mkdir(parents=True)
+                (mut_ws / "manual2" / "evidence").symlink_to(ROOT / "manual2" / "evidence")
+                shutil.copyfile(ROOT / "manual2" / "dec" / "roster_1_118.dec", mut_ws / "manual2" / "dec" / "roster_1_118.dec")
+                calc_txt = (ROOT / "manual2" / "dec" / "calculus.dec").read_text(encoding="utf-8")
+                target_stmt = "        fin_st.signed_j,\n"
+                self.assertIn(target_stmt, calc_txt)
+                mut_calc_txt = calc_txt.replace(
+                    target_stmt,
+                    "        fin_st.signed_j + select((a_mass == 1) and (fin_st.signed_j < 0), -2, 0),\n",
+                    1,
+                )
+                self.assertNotEqual(mut_calc_txt, calc_txt)
+                (mut_ws / "manual2" / "dec" / "calculus.dec").write_text(mut_calc_txt, encoding="utf-8")
+
+                mut_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        "-B",
+                        str(ROOT / "scripts" / "verify_markov_isotope_parity.py"),
+                        "--root",
+                        str(mut_ws),
+                        "--check",
+                        "--aod-root",
+                        str(aod_root),
+                    ],
+                    cwd=ROOT,
+                    env=env_live,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(
+                    mut_proc.returncode,
+                    0,
+                    "Mutated native D.E.C. bin must fail live --check even when committed witness JSON is untouched!",
+                )
 
 
 if __name__ == "__main__":

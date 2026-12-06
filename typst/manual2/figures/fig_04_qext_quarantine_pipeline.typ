@@ -46,8 +46,8 @@
       *2. Pure-#raw("num") #raw("manual2-engine")* \
       • #raw("roster_1_118.dec") (#raw("pure_math")) \
       • #raw("calculus.dec") (#raw("pure_math")) \
-      • #raw("manual2/dec/01..07_*.dec") \
-      • #raw("manual2/dec/nc01..nc06_*.dec") \
+      • #raw("manual2/dec/01..08_*.dec") \
+      • #raw("manual2/dec/nc01..nc07_*.dec") \
       • `run1.json == run2.json`
     ]],
     stroke: 0.9pt + aod-pal.teal,

@@ -1,4 +1,4 @@
-# Fixture 07: R04 Hydrogen Swapped 3:3/1:2 Chamber, Paired Cancellation, 118-Element Cohort Register & M3 Metrology (`manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec`).
+# Fixture 08: R04 Hydrogen Swapped 3:3/1:2 Chamber, Paired Cancellation, 118-Element Cohort Register & M3 Metrology (`manual2/dec/08_hydrogen_chamber_elements_and_metrology.dec`).
 
 use aod::sys:
     cli_args

@@ -32,10 +32,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PRIMARY_LEDGER_SHA256 = "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba"
-PRIMARY_LEDGER_GIT_BLOB = "3dea67008877689fe46c277bf226c45f92cb1504"
-COMPANION_LEDGER_SHA256 = "3b6c4e062e7831d2d95e8b723ce4f81c6e060e650cf68200d237f0e628ab27b5"
-UPSTREAM_AOD_COMMIT = "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+PRIMARY_LEDGER_SHA256 = "94c8735360f1b2ced1a33c0ca7a4e3008e6db134bf07606fa31b72b9959e6a3f"
+PRIMARY_LEDGER_GIT_BLOB = "3336b0ccdb306930d896c7dcb75be74064d60e26"
+COMPANION_LEDGER_SHA256 = "fa4766d7c1578826ee30bdc2e3234b6edfc297c382bcf97128d3ee05cd78a273"
+UPSTREAM_AOD_COMMIT = "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
 MANUAL2_BASE_COMMIT = "50efa30876a3c12069eb258adde40c9de741b89f"
 COUPLED_PRODUCER_COMMIT = "dc1a434c8fc2b7b958e44d7da63277c7856a8d67"
 
@@ -383,6 +383,8 @@ def build_all_artifacts(root: Path) -> dict[str, str]:
 
     prim_rows = _read_csv_rows(prim_path)
     comp_rows = _read_csv_rows(comp_path)
+    _require(all(bool(r.get("shorthand_compact")) and bool(r.get("shorthand_full")) for r in prim_rows), "Missing shorthand columns in primary ledger!")
+    _require(all(bool(r.get("shorthand_compact")) for r in comp_rows), "Missing shorthand_compact column in companion ledger!")
     rxn_rows = _read_csv_rows(rxn_path)
     qext_118_rows = _read_csv_rows(qext_dir / "qext_isotope_anchors_1_118.csv")
     qext_comp_rows = _read_csv_rows(qext_dir / "qext_companion_targets.csv")

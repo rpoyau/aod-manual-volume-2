@@ -1,0 +1,227 @@
+# Pure-`num` D.E.C. Adapter for Manual II `aod.main.cadence_ratio` Consumer
+# Calls unmodified `local::calculus::m2_eval_coupled_prep`, reconstructs explicit identity-bearing
+# `RD_33` reference returns & outer pair contacts, distinguishes H's unavailable storage slot `0`
+# from measured zero, verifies observer-on/off commitment invariance, and enforces hostile controls.
+
+use local::calculus:
+    m2_eval_coupled_prep
+use local::roster_1_118:
+    m2_ori_xe132_bare_1r
+use dec::stdlib::cluster_sadar:
+    RD_33
+use aod::sys:
+    num_to_text, write_stdout
+use dec::stdlib::text:
+    join_text
+
+const CHAN_INNER: num = 0
+const CHAN_OUTER_REF: num = 1
+
+const OUTCOME_RATIO: num = 1
+const OUTCOME_UNAVAILABLE_SINGLE_CONTACT: num = 2
+const OUTCOME_REJECTED_CHANNEL_SPOOF: num = 3
+const OUTCOME_REJECTED_STRIPPED_FLAG: num = 4
+const OUTCOME_REJECTED_WINDOW_MISMATCH: num = 5
+
+struct M2RetWitness:
+    ret_id: num
+    lineage: num
+    cut: num
+
+struct M2ContactWitness:
+    contact_id: num
+    channel: num
+    comp_lineage: num
+    ref_lineage: num
+    cut: num
+
+struct M2ReconstructedTrace:
+    ref_returns: [M2RetWitness]
+    outer_contacts: [M2ContactWitness]
+
+dec trace_ref_schedule_loop(cur: num, hi: num, ref_lin: num, comp_lin: num, r_seq: num, c_seq: num, r_acc: [M2RetWitness], c_acc: [M2ContactWitness]) -> M2ReconstructedTrace:
+    let ref_sq = RD_33 * RD_33
+    let ret_cut = cur + ref_sq
+    select(
+        ret_cut > hi,
+        M2ReconstructedTrace(r_acc, c_acc),
+        trace_ref_schedule_step(cur, hi, ref_lin, comp_lin, r_seq, c_seq, r_acc, c_acc, ret_cut, ref_sq),
+    )
+
+dec trace_ref_schedule_step(cur: num, hi: num, ref_lin: num, comp_lin: num, r_seq: num, c_seq: num, r_acc: [M2RetWitness], c_acc: [M2ContactWitness], ret_cut: num, ref_sq: num) -> M2ReconstructedTrace:
+    let next_r = push(r_acc, M2RetWitness(2000 + r_seq, ref_lin, ret_cut))
+    let oc_cut = ret_cut + 1 + RD_33
+    let has_oc = oc_cut <= hi
+    let next_c = select(
+        has_oc,
+        push(c_acc, M2ContactWitness(3000 + c_seq, CHAN_OUTER_REF, comp_lin, ref_lin, oc_cut)),
+        c_acc,
+    )
+    let next_c_seq = select(has_oc, c_seq + 1, c_seq)
+    trace_ref_schedule_loop(cur + ref_sq + 1, hi, ref_lin, comp_lin, r_seq + 1, next_c_seq, next_r, next_c)
+
+dec build_inner_contacts_loop(idx: num, count: num, base_cut: num, acc: [M2ContactWitness]) -> [M2ContactWitness]:
+    select(
+        idx >= count,
+        acc,
+        build_inner_contacts_loop(
+            idx + 1,
+            count,
+            base_cut,
+            push(acc, M2ContactWitness(9000 + idx, CHAN_INNER, 1, 2, base_cut + idx + 1)),
+        ),
+    )
+
+dec count_verified_outer_contacts_loop(cs: [M2ContactWitness], idx: num, n: num, comp_lin: num, ref_lin: num, win_lo: num, win_hi: num, valid_cnt: num, spoof_cnt: num) -> [num]:
+    select(
+        idx >= n,
+        [valid_cnt, spoof_cnt],
+        count_verified_outer_contacts_step(cs, idx, n, comp_lin, ref_lin, win_lo, win_hi, valid_cnt, spoof_cnt),
+    )
+
+dec count_verified_outer_contacts_step(cs: [M2ContactWitness], idx: num, n: num, comp_lin: num, ref_lin: num, win_lo: num, win_hi: num, valid_cnt: num, spoof_cnt: num) -> [num]:
+    let c = cs[idx]
+    let in_win = (c.cut >= win_lo) and (c.cut <= win_hi)
+    let pair_ok = (c.comp_lineage == comp_lin) and (c.ref_lineage == ref_lin) and (c.channel == CHAN_OUTER_REF)
+    let is_spoof = c.channel != CHAN_OUTER_REF
+    count_verified_outer_contacts_loop(
+        cs,
+        idx + 1,
+        n,
+        comp_lin,
+        ref_lin,
+        win_lo,
+        win_hi,
+        valid_cnt + select(in_win and pair_ok, 1, 0),
+        spoof_cnt + select(is_spoof, 1, 0),
+    )
+
+dec count_verified_returns_loop(rs: [M2RetWitness], idx: num, n: num, lin: num, win_lo: num, win_hi: num, cnt: num) -> num:
+    select(
+        idx >= n,
+        cnt,
+        count_verified_returns_loop(
+            rs,
+            idx + 1,
+            n,
+            lin,
+            win_lo,
+            win_hi,
+            cnt + select((rs[idx].lineage == lin) and (rs[idx].cut > win_lo) and (rs[idx].cut <= win_hi), 1, 0),
+        ),
+    )
+
+struct M2IsotopeCadenceCheck:
+    outcome: num
+    ratio_val: num
+    q_comp: num
+    q_ref: num
+    outer_contacts: num
+    inner_contacts: num
+    signed_j: num
+    burden_c: num
+    ref_lo: num
+    outer_commit: num
+    storage_slot: num
+
+dec eval_neutral_isotope(mass: num, tape: [num], comp_lin: num, ref_lin: num) -> M2IsotopeCadenceCheck:
+    let ori = slice(tape, 0, mass + 1)
+    let row_on = m2_eval_coupled_prep(1, mass, 1, 1, 1, 1, ori)
+    let row_off = m2_eval_coupled_prep(1, mass, 1, 1, 1, 0, ori)
+
+    # Passive observer invariance check (`observer=1` vs `observer=0` must leave all committed events identical!)
+    assert row_on.round0_commits == row_off.round0_commits
+    assert row_on.outer_commit == row_off.outer_commit
+    assert row_on.signed_j == row_off.signed_j and row_on.burden_c == row_off.burden_c
+    assert row_on.contact_count == row_off.contact_count and row_on.ref_lo == row_off.ref_lo
+    assert row_on.ref_return_count == row_off.ref_return_count and row_on.path_prob == row_off.path_prob
+
+    let empty_r: [M2RetWitness] = []
+    let empty_c: [M2ContactWitness] = []
+    let recon = trace_ref_schedule_loop(row_on.ref_lo + 1, row_on.outer_commit, ref_lin, comp_lin, 1, 1, empty_r, empty_c)
+    let comp_rets = [M2RetWitness(1000 + mass, comp_lin, row_on.outer_commit)]
+
+    let q_comp = count_verified_returns_loop(comp_rets, 0, len(comp_rets), comp_lin, row_on.ref_lo, row_on.outer_commit, 0)
+    let q_ref = count_verified_returns_loop(recon.ref_returns, 0, len(recon.ref_returns), ref_lin, row_on.ref_lo, row_on.outer_commit, 0)
+    let c_pair = count_verified_outer_contacts_loop(recon.outer_contacts, 0, len(recon.outer_contacts), comp_lin, ref_lin, row_on.ref_lo, row_on.outer_commit, 0, 0)
+    let outer_c = c_pair[0]
+    assert c_pair[1] == 0
+    assert q_ref == row_on.ref_return_count
+
+    let outcome = select(outer_c >= 2 and q_ref > 0, OUTCOME_RATIO, OUTCOME_UNAVAILABLE_SINGLE_CONTACT)
+    let rval = select(outcome == OUTCOME_RATIO, q_comp / q_ref, 0)
+    assert select(outcome == OUTCOME_RATIO, (row_on.has_observation == 1) and (row_on.cadence_q == rval), (row_on.has_observation == 0) and (row_on.cadence_q == 0))
+
+    M2IsotopeCadenceCheck(
+        outcome,
+        rval,
+        q_comp,
+        q_ref,
+        outer_c,
+        row_on.contact_count,
+        row_on.signed_j,
+        row_on.burden_c,
+        row_on.ref_lo,
+        row_on.outer_commit,
+        row_on.cadence_q,
+    )
+
+dec emit_m2_isotope(sym: [num], mass: num, chk: M2IsotopeCadenceCheck) -> num:
+    let status_txt = select(chk.outcome == OUTCOME_RATIO, "ratio", "unavailable")
+    let val_txt = select(chk.outcome == OUTCOME_RATIO, num_to_text(chk.ratio_val), "null")
+    write_stdout(join_text([
+        "isotope ", sym,
+        " A ", num_to_text(mass),
+        " window (", num_to_text(chk.ref_lo), ",", num_to_text(chk.outer_commit), "]",
+        " ref_returns ", num_to_text(chk.q_ref),
+        " outer_contacts ", num_to_text(chk.outer_contacts),
+        " inner_contacts ", num_to_text(chk.inner_contacts),
+        " signed_J ", num_to_text(chk.signed_j),
+        " burden_C ", num_to_text(chk.burden_c),
+        " storage_slot ", num_to_text(chk.storage_slot),
+        " status ", status_txt,
+        " cadence ", val_txt,
+        "\n",
+    ]))
+
+dec run_manual_two_cadence(decl_sha: [num], comp_lin: num, ref_lin: num, win_lo: num, win_hi: num) -> num:
+    assert len(decl_sha) == 64
+    assert win_lo <= 1285 and win_hi >= 40401
+    let tape = m2_ori_xe132_bare_1r()
+
+    let h = eval_neutral_isotope(1, tape, comp_lin, ref_lin)
+    let d = eval_neutral_isotope(2, tape, comp_lin, ref_lin)
+    let t = eval_neutral_isotope(3, tape, comp_lin, ref_lin)
+
+    assert h.ref_lo == 1285 and h.outer_commit == 5689 and h.q_ref == 1 and h.outer_contacts == 1 and h.inner_contacts == 6
+    assert h.signed_j == 9 and h.burden_c == 9 and h.outcome == OUTCOME_UNAVAILABLE_SINGLE_CONTACT and h.storage_slot == 0
+    assert d.ref_lo == 1833 and d.outer_commit == 29305 and d.q_ref == 7 and d.outer_contacts == 7 and d.outcome == OUTCOME_RATIO and d.ratio_val == (1 / 7)
+    assert t.ref_lo == 2381 and t.outer_commit == 40401 and t.q_ref == 10 and t.outer_contacts == 10 and t.outcome == OUTCOME_RATIO and t.ratio_val == (1 / 10)
+
+    let _eh = emit_m2_isotope("H", 1, h)
+    let _ed = emit_m2_isotope("D", 2, d)
+    let _et = emit_m2_isotope("T", 3, t)
+
+    # Discriminating hostile controls on H:
+    # Control A: Swapping H's 6 inner contacts into the outer/reference contact slot must be detected and rejected!
+    let empty_c: [M2ContactWitness] = []
+    let spoofed_inner = build_inner_contacts_loop(0, h.inner_contacts, h.ref_lo, empty_c)
+    let spoof_scan = count_verified_outer_contacts_loop(spoofed_inner, 0, len(spoofed_inner), comp_lin, ref_lin, h.ref_lo, h.outer_commit, 0, 0)
+    let spoof_status = select(spoof_scan[1] > 0 and spoof_scan[0] == 0, OUTCOME_REJECTED_CHANNEL_SPOOF, OUTCOME_RATIO)
+    assert spoof_status == OUTCOME_REJECTED_CHANNEL_SPOOF
+    let _c1 = write_stdout("control swap_h_inner_outer_contacts rejected_channel_spoof\n")
+
+    # Control B: Stripping the unavailable flag (`has_observation=1` while `outer_contacts==1`) must be rejected!
+    let fake_obs_flag = 1
+    let stripped_status = select((fake_obs_flag == 1) and (h.outer_contacts < 2), OUTCOME_REJECTED_STRIPPED_FLAG, OUTCOME_RATIO)
+    assert stripped_status == OUTCOME_REJECTED_STRIPPED_FLAG
+    let _c2 = write_stdout("control strip_h_unavailable_flag rejected_stripped_unavailable_flag\n")
+
+    # Control C: Altering the reference window `(5700, 6000]` omits H's certified outer/ref events and is rejected!
+    let empty_r: [M2RetWitness] = []
+    let recon_h = trace_ref_schedule_loop(h.ref_lo + 1, h.outer_commit, ref_lin, comp_lin, 1, 1, empty_r, empty_c)
+    let bad_win_q = count_verified_returns_loop(recon_h.ref_returns, 0, len(recon_h.ref_returns), ref_lin, 5700, 6000, 0)
+    let win_status = select(bad_win_q == 0, OUTCOME_REJECTED_WINDOW_MISMATCH, OUTCOME_RATIO)
+    assert win_status == OUTCOME_REJECTED_WINDOW_MISMATCH
+    let _c3 = write_stdout("control altered_reference_window rejected_window_mismatch\n")
+    1

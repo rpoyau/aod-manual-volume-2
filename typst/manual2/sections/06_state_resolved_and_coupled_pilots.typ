@@ -78,6 +78,44 @@ Across every coupled pilot, signed current $J$ sums post-formation oriented cont
   caption: [Coupled `H / D / T` bare ($E = 0$) and neutral ($E = 1$) 1-round histories (seed `20261111`) and complete path-enumerated finite laws ($bb(E)[J] = 0$, $sum_v op("div")(v) = 0$).],
 ) <tab:manual2-coupled-pilots>
 
+#block(breakable: false)[
+  #aod-paragraph[CICode worked example. Signed current in one prepared round.]
+  Use the three neutral isotope preparations and the seed-20261111 orientation prefixes from #tabref("tab:manual2-coupled-pilots"). Observe oriented contacts from the end of formation through the first outer commit. Sum the signed contributions for $J$ and their magnitudes for $C$.
+
+  #let listing(file) = block(inset: (left: 0.7em), above: 0.35em, below: 0.65em)[
+    #set par(justify: false, leading: 0.38em)
+    #show raw: set text(size: 8.6pt)
+    #raw(read("/manual2/cicode/coupled/" + file).trim(at: end), block: true)
+  ]
+  *Structured English*
+  #listing("example.ci")
+  *Generated D.E.C.*
+  #listing("example.dec")
+  *Native output*
+  #listing("expected.stdout")
+
+  For tritium under the single seed-`20261111` prefix (`---+`) over $(2381, 40401]$, the realized single-preparation signed sum is $+189$ and the realized absolute burden is $207$. Replacing the signed field with the burden field passes the protium and deuterium rows and fails the tritium row. Joining that one-round tritium preparation by observable ($J$) and window to the independent $16$-path sign-ensemble comparison (#raw("current/3H") in #raw("markov_isotope_parity_witness.json")) separates the single-path realization ($J = +189$, $C = 207$) from the finite-model probability law: across all $2^4 = 16$ sign histories, $J$ takes the eight exact values $brace.l -207, -189, -85, -67, +67, +85, +189, +207 brace.r$, each with multiplicity $2$ and exact finite-model probability $1 slash 8$ ($bb(E)[J] = 0$, $op("Var")(J) = 22 thin 571$). The reader can inspect the prepared inputs and both observed fields in #raw("manual_two_view.dec") and replay both the production Rust #raw("cicode compile ... --compact --target dec-native-manual") / #raw("cicode jit") commands and the #raw("replay.py") checkpoint in #raw("manual2/cicode/coupled/README.md").
+] <manual2:worked-cicode-isotope-current>
+
+#block(breakable: true)[
+  #aod-paragraph[CICode shared Main declaration import. Native relational cadence (`aod.main.cadence_ratio`).]
+  Importing the pinned Main declaration #raw("aod.main.cadence_ratio") (#raw("cicode/main/relational_cadence.ci"), declaration SHA-256 #raw("ecfa278a..."), bound to #mainequation("main:eq:coupling-trace"), #mainequation("main:eq:wavelet-overlap-dedup"), #mainequation("main:eq:cadence-ratio"), and #mainequation("main:eq:wavelet-reference-timing")) onto the same neutral one-round `H / D / T` preparations binds identity-bearing reference returns and outer pair contacts while verifying passive observer-on/off commitment parity (`observer = 1` versus `observer = 0` in #raw("manual_two_cadence_adapter.dec")).
+
+  #let cadence-listing(file, sz: 7.0pt) = block(inset: (left: 0.7em), above: 0.32em, below: 0.58em)[
+    #set par(justify: false, leading: 0.36em)
+    #show raw: set text(size: sz)
+    #raw(read("/manual2/cicode/cadence/" + file).trim(at: end), block: true)
+  ]
+  *Imported declaration consumer (`cadence_import.ci`)*
+  #cadence-listing("cadence_import.ci", sz: 6.8pt)
+  *Generated D.E.C. (`cadence_import.dec`)*
+  #cadence-listing("cadence_import.dec", sz: 6.8pt)
+  *Native output & hostile controls (`expected.stdout`)*
+  #cadence-listing("expected.stdout", sz: 6.2pt)
+
+  Protium (`H`, $A = 1$) records $6$ inner contacts ($J = +9$, $C = 9$) but only $1$ outer/reference contact across $(1285, 5689]$, leaving relational cadence `unavailable` (`cadence null`, native storage slot `0`), whereas deuterium (`D`, $A = 2$) and tritium (`T`, $A = 3$) certify $7$ and $10$ repeated outer contacts and evaluate to $1 slash 7$ and $1 slash 10$. Spoofing `H`'s $6$ inner contacts onto the outer channel (`swap_h_inner_outer_contacts`), stripping its unavailable flag (`strip_h_unavailable_flag`), or shifting the reference window to $(5700, 6000]$ (`altered_reference_window`) each fail closed (#raw("manual2/cicode/cadence/README.md"))\; raw formation and SI Hz comparisons require separate observation witnesses.
+] <manual2:worked-cicode-cadence-import>
+
 Extending `H` neutral to a second coupled round enumerates $16$ exact paths under #mainequation("main:eq:m3-finite-law") with
 
 $ bb(E)[J] &= 0, wide bb(E)[C] = 18, wide bb(E)[k_o] = frac(20593, 2), \
@@ -114,21 +152,21 @@ Across the 118-element reference extension ($236$ bare/neutral preparation slots
 == Neutral Hydrogen Application Controls, Observation Maps, and Molecular Handoff <manual2:hydrogen-applications>
 
 #aod-paragraph[Setup.]
-Neutral species-count preparations $(1, 0, 1)$, $(1, 1, 1)$, and $(1, 2, 1)$ separate three duration classes without conflation: core `RC-049` durations ($61$, $99$, and conditional $167 slash 168$ with $0_H$ chiral-flip contrasts $549 slash 1820$, $11 slash 60$, and $1503 slash 13 thin 904$ or $336 slash 3127$), outer coupled structural durations ($69, 205, 341$), and external SI durations (#mainequation("main:eq:m3-observation-map"), #mainequation("main:eq:m3-conditional-si-anchor")). Because an unparameterized incoming-edge driver for free-running atomic recurrence is not yet bound (`unparameterized_raw_atomic_driver_missing`), `manual2/dec/07_hydrogen_chamber_elements_and_metrology.dec` executes the swapped $(3":"3, 1":"2)$ binary-chiral chamber (`DeclaredSandboxNotS3Authenticated`) alongside the coupled `H / D / T` and $Z = 1 dots.h 3$ constituent lineages (`H1-inst-alpha`, `H1-inst-beta`, `D2-inst-alpha`, `He4-inst-alpha`, `Li7-inst-alpha`) exported for downstream *Matter II — Molecular* contact tests.
+Neutral species-count preparations $(1, 0, 1)$, $(1, 1, 1)$, and $(1, 2, 1)$ separate three duration classes without conflation: core `RC-049` durations ($61$, $99$, and conditional $167 slash 168$ with $0_H$ chiral-flip contrasts $549 slash 1820$, $11 slash 60$, and $1503 slash 13 thin 904$ or $336 slash 3127$), outer coupled structural durations ($69, 205, 341$), and external SI durations (#mainequation("main:eq:m3-observation-map"), #mainequation("main:eq:m3-conditional-si-anchor")). Because an unparameterized incoming-edge driver for free-running atomic recurrence is not yet bound (`unparameterized_raw_atomic_driver_missing`), `manual2/dec/08_hydrogen_chamber_elements_and_metrology.dec` executes the swapped $(3":"3, 1":"2)$ binary-chiral chamber (`DeclaredSandboxNotS3Authenticated`) alongside the coupled `H / D / T` and $Z = 1 dots.h 3$ constituent lineages (`H1-inst-alpha`, `H1-inst-beta`, `D2-inst-alpha`, `He4-inst-alpha`, `Li7-inst-alpha`) exported for downstream *Matter II — Molecular* contact tests.
 
 #aod-paragraph[Derivation & Specialization.]
 Across Open ($4$ and $24$ ticks) and Reflective ($48$ ticks) cavities, `run_chamber_committed_edges` with passive sensor tracing enabled versus disabled emits byte-for-byte identical committed-edge streams (#figref("fig:manual2-hydrogen-applications")). Stopping at $t = 4$ records the mandatory $0_H$ chiral lane flips ($+1 arrow.r -1$ and $-1 arrow.r +1$) with right-censored first-passage waits ($0$ returns); at Open cut $t = 24$, Carrier $2$ ($1":"2":"6$) certifies a single $Qfour$ origin return at $t = 21$ (leaving inter-return cadence `null` under `single_return_in_window` and Carrier $1$ right-censored), while swapping $(3":"3, 1":"2)$ seatings preserves the projected edge stream (`bd6b53d6...`) yet separates complete internal pressure digests (`98019625432846622` versus `655664493595914174`). Extending to Reflective $t = 48$ certifies three outer bips ($t = 21, 37, 40$), separating Carrier $2$'s first-passage wait ($21$ ticks) from its observed inter-return interval ($40 - 21 = 19$ ticks).
 
 #figure(
   kind: image, [
-#include "../figures/fig_06_hydrogen_applications_and_ensemble.typ"
+#include "../figures/fig_07_hydrogen_applications_and_ensemble.typ"
   ],
   caption: [Neutral hydrogen swapped $(3":"3, 1":"2)$ chamber before/contact/after history (`TR-CH-01..10`, `WAIT-CH-01..05`) and exact 2-round $(J, k_o)$ joint ensemble (`ENS-1H2R-01..04`) with Round-3 paired-cancellation shift $14 thin 355 arrow.r 14 thin 904$ (`TR-PC-01..04`).],
 ) <fig:manual2-hydrogen-applications>
 
 #aod-paragraph[Calibration & Falsification.]
-Under #mainequation("main:eq:m3-conditional-si-anchor") and #mainequation("main:eq:m3-linear-covariance"), the synthetic arithmetic covariance control ($A = 3$, $R = 2$ cycles, $F = 100 thin upright("Hz")$, $M = 149 thin upright("Hz")$, $op("Var")(F) = op("Var")(M) = 1 thin upright("Hz")^2$, $op("Cov")(F, M) = 1 slash 2 thin upright("Hz")^2$) evaluates to $f = 150 thin upright("Hz")$, signed residual $d = + 1 thin upright("Hz")$, and variance $7 slash 4 thin upright("Hz")^2$ versus $13 slash 4 thin upright("Hz")^2$ under independent $F, M$, while rejecting $op("Cov")(F, M)^2 > op("Var")(F) op("Var")(M)$ (`nc06`) and withholding $R lt.eq 0$ or unmatched state endpoints. Freezing native SHA-256 digests prior to reading `hyperfine_target_inventory.json` and `dt_external_transitions.json` keeps Hellwig $""^1 upright("H")$ ($1 thin 420 thin 405 thin 751.768(2) thin upright("Hz")$), BIPM / NIST-F2 $""^(133) upright("Cs")$ ($9 thin 192 thin 631 thin 770 thin upright("Hz")$ exact SI definition versus nonzero fountain realization uncertainty), Wineland–Ramsey $""^2 upright("H")$ (shared $""^1 upright("H")$ reference), and two-tier Mathur / Kramida $""^3 upright("H")$ strictly withheld (`signed_residual: null`, `standard_uncertainty: null`, `spin_multiplet_and_apparatus_gain_map_unbound`) under permanent `S3` quarantine (#secref("manual2:registry")). Any observer-induced trajectory mutation, non-zero ring divergence sum, target substitution into native inputs, or fabricated numerical Hz residual falsifies this section.
+Under #mainequation("main:eq:m3-conditional-si-anchor") and #mainequation("main:eq:m3-linear-covariance"), the synthetic arithmetic covariance control ($A = 3$, $R = 2$ cycles, $F = 100 thin upright("Hz")$, $M = 149 thin upright("Hz")$, $op("Var")(F) = op("Var")(M) = 1 thin upright("Hz")^2$, $op("Cov")(F, M) = 1 slash 2 thin upright("Hz")^2$) evaluates to $f = 150 thin upright("Hz")$, signed residual $d = + 1 thin upright("Hz")$, and variance $7 slash 4 thin upright("Hz")^2$ versus $13 slash 4 thin upright("Hz")^2$ under independent $F, M$, while rejecting $op("Cov")(F, M)^2 > op("Var")(F) op("Var")(M)$ (`nc07`) and withholding $R lt.eq 0$ or unmatched state endpoints. Freezing native SHA-256 digests prior to reading `hyperfine_target_inventory.json` and `dt_external_transitions.json` keeps Hellwig $""^1 upright("H")$ ($1 thin 420 thin 405 thin 751.768(2) thin upright("Hz")$), BIPM / NIST-F2 $""^(133) upright("Cs")$ ($9 thin 192 thin 631 thin 770 thin upright("Hz")$ exact SI definition versus nonzero fountain realization uncertainty), Wineland–Ramsey $""^2 upright("H")$ (shared $""^1 upright("H")$ reference), and two-tier Mathur / Kramida $""^3 upright("H")$ strictly withheld (`signed_residual: null`, `standard_uncertainty: null`, `spin_multiplet_and_apparatus_gain_map_unbound`) under permanent `S3` quarantine (#secref("manual2:registry")). Any observer-induced trajectory mutation, non-zero ring divergence sum, target substitution into native inputs, or fabricated numerical Hz residual falsifies this section.
 
-#aod-provenance[#mainequation("main:eq:admitted-kernel")\; #mainequation("main:eq:relational-time")\; #mainequation("main:eq:b-scoped-divergence")\; #mainequation("main:eq:sadar-orientation-antisymmetry")\; #mainequation("main:eq:shedding-excess")\; #mainsection("main:prop:m3-finite-law")\; #mainequation("main:eq:m3-finite-law")\; #mainequation("main:eq:m3-linear-covariance")\; #mainequation("main:eq:m3-observation-map")\; #mainequation("main:eq:m3-conditional-si-anchor")\; #mainsection("main:prop:m3-atomic-gain").]
+#aod-provenance[#mainequation("main:eq:admitted-kernel")\; #mainequation("main:eq:coupling-trace")\; #mainequation("main:eq:wavelet-overlap-dedup")\; #mainequation("main:eq:cadence-ratio")\; #mainequation("main:eq:relational-time")\; #mainequation("main:eq:wavelet-reference-timing")\; #mainequation("main:eq:b-scoped-divergence")\; #mainequation("main:eq:sadar-orientation-antisymmetry")\; #mainequation("main:eq:shedding-excess")\; #mainsection("main:prop:m3-finite-law")\; #mainequation("main:eq:m3-finite-law")\; #mainequation("main:eq:m3-linear-covariance")\; #mainequation("main:eq:m3-observation-map")\; #mainequation("main:eq:m3-conditional-si-anchor")\; #mainsection("main:prop:m3-atomic-gain").]
 
 #aod-literature-note[SI $""^(133) upright("Cs")$ standard and NIST-F2 fountain: BIPM #aod-cite("bipm-second")\; Heavner et al. #aod-cite("heavner-nist-f2-2014"). Hydrogen-isotope hyperfine measurements and evaluations: Hellwig et al. #aod-cite("hellwig1970")\; Wineland and Ramsey #aod-cite("wineland1972")\; Mathur et al. #aod-cite("mathur1967")\; Kramida #aod-cite("kramida2010"). Atomic spectral compilations: Kramida et al. #aod-cite("nist-asd"). Nuclear masses, covariances, and half-lives: Huang et al. #aod-cite("iupac-ame-i")\; Wang et al. #aod-cite("isotopes-ame2020")\; Kondev et al. #aod-cite("isotopes-nubase2020")\; NNDC ENSDF #aod-cite("isotopes-ensdf"). Superheavy $""^(290) upright("Lv")$ event chains: Gates et al. #aod-cite("gates-lv-2024").]

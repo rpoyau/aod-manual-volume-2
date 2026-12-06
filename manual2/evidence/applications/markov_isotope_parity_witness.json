@@ -1,5 +1,7 @@
 {
+  "analytical_cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
   "contract": "aod.markov.fixture.v1",
+  "dec_compiler_sha256": "07aaa1b219ed502cd44749df47a0cda37d50474988f07063a5914ee62b9d4b4d",
   "matched_isotopes": {
     "current/1H": {
       "bin_count": 2,
@@ -100,8 +102,12 @@
     }
   },
   "matched_observable": "conditional_1round_post_formation_signed_contact_current_J",
+  "native_probe_elf_present": true,
+  "native_probe_elf_sha256": "97428b3769f61b68498520247c8680441432d86a5a54cd6f1deb6661e6da2762",
+  "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
+  "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
   "negative_control": {
-    "mutation": "current/1H bin[0].label -9 -> -11",
+    "mutation": "native current/1H bin[0].label -9 -> -11",
     "rejected": true
   },
   "producers": {
@@ -110,16 +116,23 @@
       "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
       "package_path": "markov/",
       "repository": "https://github.com/rpoyau/aod",
-      "upstream_aod_commit": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6"
+      "upstream_aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
     },
     "native_manual2": {
+      "calculus_sha256": "ed40e1a8c1e8f8cebbe8abed7945097319c06f645b510426fbf7e5d5cb81e503",
       "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
-      "case_records_sha256": "f80283c58514a2ede37b222e4aac97432a683855c3ceb53ddaedfd25be14725f",
-      "driver": "manual2/dec/calculus.dec:m2_eval_light_ensemble",
-      "repository": "https://github.com/rpoyau/aod-manual-volume-2"
+      "case_records_sha256": "2cbaa464b580ecea213c865d9e771847d1269da76c041c0aa23a1fae2cfb9d3e",
+      "dec_compiler_sha256": "07aaa1b219ed502cd44749df47a0cda37d50474988f07063a5914ee62b9d4b4d",
+      "driver": "manual2/dec/calculus.dec:m2_eval_coupled_prep (28 sign-history ELF probe)",
+      "native_probe_elf_present": true,
+      "native_probe_elf_sha256": "97428b3769f61b68498520247c8680441432d86a5a54cd6f1deb6661e6da2762",
+      "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
+      "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
+      "repository": "https://github.com/rpoyau/aod-manual-volume-2",
+      "roster_sha256": "c9eea09aa1125aeb636be64241389f376c301e7d813764b1251c03d22584d13a"
     }
   },
-  "schema": "aod.manual2.markov_isotope_parity_witness.v1",
+  "schema": "aod.manual2.markov_isotope_parity_witness.v2",
   "scope_note": "1-round conditional post-formation signed current parity establishes neither atomic hyperfine Hz endpoints nor molecular formation.",
   "setup_path": "manual2/evidence/applications/markov_shared_setup.json",
   "setup_sha256": "69ec44e133df037cc4c22c7f2dc28079c96f6e658b9026b8aef0463c9a6a21a8",

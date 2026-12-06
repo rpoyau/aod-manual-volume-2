@@ -90,6 +90,26 @@ def compute_manual2_sources_digest(root: Path) -> tuple[str, list[str]]:
     files.extend(sorted((root / "typst" / "manual2" / "sections").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "appendices").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "figures").glob("*.typ")))
+    files.extend(
+        root / "cicode" / "main" / name
+        for name in ("relational_cadence.ci", "relational_cadence.declaration.json")
+    )
+    coupled_dir = root / "manual2" / "cicode" / "coupled"
+    files.extend(
+        coupled_dir / name
+        for name in ("example.ci", "expanded.ci", "example.dec", "expected.stdout", "manual_two_view.dec", "README.md")
+    )
+    cadence_dir = root / "manual2" / "cicode" / "cadence"
+    files.extend(
+        cadence_dir / name
+        for name in (
+            "cadence_import.ci",
+            "cadence_import.dec",
+            "manual_two_cadence_adapter.dec",
+            "expected.stdout",
+            "README.md",
+        )
+    )
     files.extend(sorted((root / "manual2" / "data" / "m1").glob("*.csv")))
     apps_m1_dir = root / "manual2" / "data" / "m1" / "applications"
     if apps_m1_dir.is_dir():

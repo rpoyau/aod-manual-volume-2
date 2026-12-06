@@ -256,10 +256,10 @@
   "source_bindings": {
     "ame2020_covariance_sha256": "c1df74293b148b1a6db1ba84b0ec1c2352c72f0a23843e1c796378de88618016",
     "ame2020_sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
-    "foundation_source_digest": "a52866c38df541a81b13103304ed881b96ecdb510237c299e14be8682e77689f",
-    "foundation_upstream_head": "76e5f2cdef620f77adf6ee16fb292d0a30a3b9d6",
-    "implementation_sha256": "ce820907939c262a896f7f8d7b7688935c7db7dfd3567768df99a953c12a8fcc",
-    "ledger_sha256": "0342115e393ff95d63f30f02d04dbeeba9c316ae430dde08b4116955f3c1e9ba",
+    "foundation_source_digest": "edd0a2b374e4d2345b929272e02ed3b867dce1d8d4061cbbceff3b06d32c9df9",
+    "foundation_upstream_head": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
+    "implementation_sha256": "ed40e1a8c1e8f8cebbe8abed7945097319c06f645b510426fbf7e5d5cb81e503",
+    "ledger_sha256": "94c8735360f1b2ced1a33c0ca7a4e3008e6db134bf07606fa31b72b9959e6a3f",
     "main_files": [
       {
         "labels": [
@@ -297,7 +297,7 @@
       }
     ],
     "nubase2020_sha256": "1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859",
-    "producer_binding_sha256": "0cfa437bf44d651ee2229202d904684dfa661ed75c136c8f474dc93d3ab4d72d",
+    "producer_binding_sha256": "e41ad09720d65a5c0ff8aa958b48b5e338ec7322fc64989915a33d71f2f88790",
     "rc052_spec_alignment": {
       "canonical_isotopes": [
         "Xe_132",

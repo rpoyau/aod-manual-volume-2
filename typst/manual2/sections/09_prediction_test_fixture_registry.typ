@@ -60,4 +60,4 @@ Each declared case across Manual Volume II is keyed by $(Z, A, E, upright("state
   caption: [Non-additive stage numerators and declared denominators across all seven Manual Volume II cohorts and their deduplicated 405-key union (live from #raw("cohort_summary.csv"); verified by #raw("scripts/reconcile_elements_1_118.py") and #raw("manual2-engine")).],
 ) <tab:manual2-cohort-reconciliation>
 
-#aod-provenance[#secref("manual2:scope")\; #secref("manual2:structural-spine")\; #secref("manual2:shell-architecture")\; #secref("manual2:elements-ledger")\; #secref("manual2:frg-reactions")\; #secref("manual2:ci-engine")\; #secref("manual2:state-coupled-pilots")\; #secref("manual2:hydrogen-applications")\; #secref("manual2:heavy-metal-frg").]
+#aod-provenance[#secref("manual2:scope")\; #secref("manual2:structural-spine")\; #secref("manual2:shell-architecture")\; #secref("manual2:elements-ledger")\; #secref("manual2:frg-reactions")\; #secref("manual2:ci-engine")\; #secref("manual2:state-coupled-pilots")\; #secref("manual2:hydrogen-applications")\; #secref("manual2:heavy-metal-frg")\; #secref("manual2:contact-fusion-ladder").]
