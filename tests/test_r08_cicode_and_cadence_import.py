@@ -168,7 +168,18 @@ class TestR08CicodeAndCadenceImport(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(b_nc.returncode, 0, b_nc.stderr)
-            for args in ([], ["even_yro"], ["odd_unmarked"], ["width_only_deficit"]):
+            for args in (
+                [],
+                ["even_yro"],
+                ["odd_unmarked"],
+                ["width_only_deficit"],
+                ["two_field_with_l"],
+                ["one_field_with_l"],
+                ["two_field_zero_b"],
+                ["leading_zeros"],
+                ["unwitnessed_lift"],
+                ["missing_recipient"],
+            ):
                 rc = subprocess.run([str(nc_elf), *args], cwd=tmp_p, env=env_no_py, capture_output=True).returncode
                 self.assertNotEqual(rc, 0, f"nc06 failed to reject mode {args!r}")
 

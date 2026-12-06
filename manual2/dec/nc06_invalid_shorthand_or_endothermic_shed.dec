@@ -1,9 +1,9 @@
-# Negative Control 06: Fail-closed rejection of illegal shorthand elision, parity-violating yro tags (`1;0;1:6yro`, `1;0;1:7`), & deficit exoshedding lift (`manual2/dec/nc06_invalid_shorthand_or_endothermic_shed.dec`).
+# Negative Control 06: Fail-closed rejection of illegal shorthand elision, parity-violating yro tags, malformed field/leading-zero spellings, & unwitnessed/deficit exoshedding lift (`manual2/dec/nc06_invalid_shorthand_or_endothermic_shed.dec`).
 
 use aod::sys:
     cli_args
 use dec::stdlib::cluster_sadar:
-    parse_coord0_shorthand, eval_contact_fusion_rung
+    parse_coord0_shorthand, eval_contact_fusion_rung, eval_contact_fusion_rung_witnessed
 
 dec run_nc06_mode(mode: [num]) -> num:
     select(
@@ -15,13 +15,42 @@ dec run_nc06_mode(mode: [num]) -> num:
             select(
                 mode == "width_only_deficit",
                 check_width_only_deficit(),
-                parse_coord0_shorthand("0").enclosure_l,
+                select(
+                    mode == "two_field_with_l",
+                    parse_coord0_shorthand("1;2:6").enclosure_l,
+                    select(
+                        mode == "one_field_with_l",
+                        parse_coord0_shorthand("1:8").enclosure_l,
+                        select(
+                            mode == "two_field_zero_b",
+                            parse_coord0_shorthand("1;0").enclosure_l,
+                            select(
+                                mode == "leading_zeros",
+                                parse_coord0_shorthand("01;0;1:06").enclosure_l,
+                                select(
+                                    mode == "unwitnessed_lift",
+                                    check_unwitnessed_lift(),
+                                    select(
+                                        mode == "missing_recipient",
+                                        eval_contact_fusion_rung_witnessed("6;6", "2;2", "", 576, 594, "", "Lift_C6_to_C8_closed", 1).exoshedding_lift,
+                                        parse_coord0_shorthand("0").enclosure_l,
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
             ),
         ),
     )
 
 dec check_width_only_deficit() -> num:
     let bad = eval_contact_fusion_rung("6;6", "2;2", "", 100, 1)
+    assert bad.exoshedding_lift == 1
+    bad.exoshedding_lift
+
+dec check_unwitnessed_lift() -> num:
+    let bad = eval_contact_fusion_rung("6;6", "2;2", "", 576, 594)
     assert bad.exoshedding_lift == 1
     bad.exoshedding_lift
 

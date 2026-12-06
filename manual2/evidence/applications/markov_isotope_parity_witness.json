@@ -1,7 +1,7 @@
 {
   "analytical_cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
   "contract": "aod.markov.fixture.v1",
-  "dec_compiler_sha256": "07aaa1b219ed502cd44749df47a0cda37d50474988f07063a5914ee62b9d4b4d",
+  "dec_compiler_sha256": "da9c8330a61b2b714fc9dfd06591a6f336f023abf114c0fcf69701639bba30dd",
   "matched_isotopes": {
     "current/1H": {
       "bin_count": 2,
@@ -103,7 +103,7 @@
   },
   "matched_observable": "conditional_1round_post_formation_signed_contact_current_J",
   "native_probe_elf_present": true,
-  "native_probe_elf_sha256": "97428b3769f61b68498520247c8680441432d86a5a54cd6f1deb6661e6da2762",
+  "native_probe_elf_sha256": "d38c89c98e26c9a687e88816a4b9c6ff305de7a91879a334ae3ce40984684743",
   "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
   "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
   "negative_control": {
@@ -116,16 +116,16 @@
       "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
       "package_path": "markov/",
       "repository": "https://github.com/rpoyau/aod",
-      "upstream_aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
+      "upstream_aod_commit": "f52dabe6290f425ca58b994918c51a873be8495c"
     },
     "native_manual2": {
-      "calculus_sha256": "ed40e1a8c1e8f8cebbe8abed7945097319c06f645b510426fbf7e5d5cb81e503",
+      "calculus_sha256": "09980a6f235dc5b07b5aad56695475f0782021e48fb775480fe03e0d68dde444",
       "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
-      "case_records_sha256": "2cbaa464b580ecea213c865d9e771847d1269da76c041c0aa23a1fae2cfb9d3e",
-      "dec_compiler_sha256": "07aaa1b219ed502cd44749df47a0cda37d50474988f07063a5914ee62b9d4b4d",
+      "case_records_sha256": "d39d2c23c9d6d1892355dd303bd1c5931e0e0fdb9ea5da31008f7806dcc00d34",
+      "dec_compiler_sha256": "da9c8330a61b2b714fc9dfd06591a6f336f023abf114c0fcf69701639bba30dd",
       "driver": "manual2/dec/calculus.dec:m2_eval_coupled_prep (28 sign-history ELF probe)",
       "native_probe_elf_present": true,
-      "native_probe_elf_sha256": "97428b3769f61b68498520247c8680441432d86a5a54cd6f1deb6661e6da2762",
+      "native_probe_elf_sha256": "d38c89c98e26c9a687e88816a4b9c6ff305de7a91879a334ae3ce40984684743",
       "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
       "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
       "repository": "https://github.com/rpoyau/aod-manual-volume-2",

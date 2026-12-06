@@ -8,7 +8,7 @@ use dec::stdlib::cluster_sadar:
     coord0_gamma_m, coord0_default_l, shorthand_is_elidable, eval_coord0_shorthand_spec,
     format_coord0_full_shorthand, format_coord0_compact_shorthand,
     parse_coord0_shorthand, verify_coord0_shorthand_roundtrip,
-    compressed_branch_support, eval_contact_fusion_rung,
+    compressed_branch_support, eval_contact_fusion_rung, eval_contact_fusion_rung_witnessed,
     eval_chiral_flip_kick, eval_coord0_cluster, eval_tetratrion_decay_and_hdt,
     eval_heavy_metal_frg_awareness, eval_single_control_reos, eval_po210_boundary_decay_balance
 use dec::stdlib::q4:
@@ -2080,7 +2080,8 @@ dec m2_eval_fusion_rungs_loop(specs: [M2ContactFusionSpec], idx: num, n: num, ac
 
 dec m2_eval_fusion_rung_step(specs: [M2ContactFusionSpec], idx: num, n: num, acc: M2FusionStatAcc) -> M2FusionStatAcc:
     let sp = specs[idx]
-    let aud = eval_contact_fusion_rung(sp.expr_f, sp.expr_g, sp.rebalance_expr, sp.c_close_decl, sp.p_d_decl)
+    let d0_adm = select(sp.p_d_decl > sp.c_close_decl and len(sp.route_status) > 0 and sp.route_status != "NONE", 1, 0)
+    let aud = eval_contact_fusion_rung_witnessed(sp.expr_f, sp.expr_g, sp.rebalance_expr, sp.c_close_decl, sp.p_d_decl, sp.rung_id, sp.route_status, d0_adm)
     let row = M2ContactFusionRowEval(sp, aud)
     m2_eval_fusion_rungs_loop(
         specs,
@@ -2123,12 +2124,13 @@ dec m2_verify_contact_fusion_ladder() -> M2ContactFusionSummary:
     assert r[13].audit.enclosure_width_increased == 1 and r[13].audit.exoshedding_lift == 1 and r[13].audit.l_in_max == 10 and r[13].audit.l_out == 12 and r[13].audit.rd_fuse == 545 and r[13].audit.s_residual == 6
     assert r[14].audit.enclosure_width_increased == 0 and r[14].audit.exoshedding_lift == 0 and r[14].audit.rd_fuse == 697 and r[14].audit.s_residual == -12 and r[14].audit.x_shedding == 0
 
-    # R08 Finding 5 control: width-increasing "6;6" + "2;2" with C_close=100, P^D=1 has S=-99, X_shed=0,
-    # so enclosure_width_increased == 1 while exoshedding_lift == 0.
-    let width_only_def = eval_contact_fusion_rung("6;6", "2;2", "", 100, 1)
+    # R08 Finding 5 controls: width-increasing deficit AND unwitnessed surplus both keep exoshedding_lift == 0.
+    let width_only_def = eval_contact_fusion_rung_witnessed("6;6", "2;2", "", 100, 1, "F_ctrl_deficit", "deficit_control", 1)
     assert width_only_def.l_in_max == 6 and width_only_def.l_out == 8
     assert width_only_def.enclosure_width_increased == 1 and width_only_def.s_residual == -99
     assert width_only_def.x_shedding == 0 and width_only_def.exoshedding_lift == 0
+    let unw_surplus = eval_contact_fusion_rung("6;6", "2;2", "", 576, 594)
+    assert unw_surplus.enclosure_width_increased == 1 and unw_surplus.s_residual == 18 and unw_surplus.exoshedding_lift == 0
 
     M2ContactFusionSummary(
         r,

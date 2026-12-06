@@ -348,5 +348,5 @@
     "stoichiometry_distinct_from_witnessed_decay": true,
     "witnessed_native_nuclear_decay_transitions": 0
   },
-  "upstream_aod_commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641"
+  "upstream_aod_commit": "f52dabe6290f425ca58b994918c51a873be8495c"
 }
