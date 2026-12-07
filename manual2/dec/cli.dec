@@ -27,7 +27,7 @@ use local::qext_quarantine:
     m2_verify_qext_sources, m2_verify_qext_csvs, m2_verify_heavy_metals_suite,
     m2_verify_r04_applications_and_cohorts
 
-const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "f52dabe6290f425ca58b994918c51a873be8495c"
+const M2_CLI_UPSTREAM_AOD_COMMIT: [num] = "72877096dbc1b6758283ce70a4255c2279e4f683"
 const M2_CLI_UPSTREAM_DEC_COMMIT: [num] = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 const M2_CLI_SCHEMA_V2: [num] = "aod.manual2.dec.engine.report.v2"
 

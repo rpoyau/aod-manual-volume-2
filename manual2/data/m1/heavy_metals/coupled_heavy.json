@@ -333,7 +333,7 @@
   "profile": "matter1:heavy-metals-frg-and-shells:v1",
   "replay_verifier": "manual2/dec/calculus.dec:m2_verify_coupled_pilots_and_countermodel",
   "schema_version": 1,
-  "toolchain_aod_commit": "f52dabe6290f425ca58b994918c51a873be8495c",
+  "toolchain_aod_commit": "72877096dbc1b6758283ce70a4255c2279e4f683",
   "xe132_two_round_causal_controls": {
     "baseline_outer_commit": 167275,
     "baseline_path_probability": "110515/76012628620607291203217759142167293192901837290600420670368729051367121184104202211265318428249630591937619345539072",
