@@ -25,13 +25,28 @@ cicode jit manual2/cicode/coupled/example.ci --target dec-native-manual \
 cmp "$workdir/jit.stdout" manual2/cicode/coupled/expected.stdout
 ```
 
-## Diagnostic `replay.py` Checkpoint
+## Standalone Self-Hosted `dec` Replay & Burden-vs-Signed Negative Control
 
-From this repository root, with `REQUEST_ROOT` set to the extracted R05/R08 specification on Linux x86-64:
+Without `cicode` or Python, using only committed `manual2/cicode/coupled/*.dec` and `manual2/dec/*.dec` modules with self-hosted `dec` (`AOD_DEC_BIN` or `_build/bin/dec`) and `AOD_ROOT` pointing to `rpoyau/aod`:
 
 ```sh
 workdir="$(mktemp -d)"
-python3 "$REQUEST_ROOT/cicode/replay.py" manual-ii --example-dir "$PWD/manual2/cicode/coupled" --controls --keep "$workdir/replay"
-```
+cp manual2/dec/calculus.dec manual2/dec/roster_1_118.dec \
+   manual2/cicode/coupled/example.dec manual2/cicode/coupled/manual_two_view.dec "$workdir/"
 
-The replay checks that the compact source reproduces the explicit `expanded.ci` graph and the exact `example.dec` bytes, compiles and executes the static ELF, compares all labelled output, and exercises the alternate burden observable (`207` vs `189` on tritium).
+# 1. Compile committed example.dec to a static ELF64 binary and verify stdout parity
+"${AOD_DEC_BIN:-_build/bin/dec}" build -I "$AOD_ROOT" "$workdir/example.dec" -o "$workdir/example"
+"$workdir/example" > "$workdir/example.stdout"
+cmp "$workdir/example.stdout" manual2/cicode/coupled/expected.stdout
+
+# 2. Negative control: substituting burden_C into signed_J passes H (9) & D (70) and fails T (207 != 189)
+sed 's/show_one_round_isotopes("signed_J", 1)/show_one_round_isotopes("signed_J", 0)/' \
+  manual2/cicode/coupled/manual_two_view.dec > "$workdir/manual_two_view.dec"
+"${AOD_DEC_BIN:-_build/bin/dec}" build -I "$AOD_ROOT" "$workdir/example.dec" -o "$workdir/example_spoof"
+"$workdir/example_spoof" > "$workdir/spoof.stdout"
+head -n 3 "$workdir/spoof.stdout" > "$workdir/spoof_hd.txt"
+head -n 3 manual2/cicode/coupled/expected.stdout > "$workdir/exp_hd.txt"
+cmp "$workdir/spoof_hd.txt" "$workdir/exp_hd.txt"
+test "$(sed -n '4p' "$workdir/spoof.stdout")" = "3 2381 40401 207"
+! cmp -s "$workdir/spoof.stdout" manual2/cicode/coupled/expected.stdout
+```

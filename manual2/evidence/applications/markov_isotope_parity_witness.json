@@ -1,7 +1,7 @@
 {
   "analytical_cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
   "contract": "aod.markov.fixture.v1",
-  "dec_compiler_sha256": "da9c8330a61b2b714fc9dfd06591a6f336f023abf114c0fcf69701639bba30dd",
+  "dec_compiler_sha256": "cefad4cd8ccae8cb06f1cc6f1777e8eaf5397b670e46a50272458f9552e6a401",
   "matched_isotopes": {
     "current/1H": {
       "bin_count": 2,
@@ -116,13 +116,13 @@
       "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
       "package_path": "markov/",
       "repository": "https://github.com/rpoyau/aod",
-      "upstream_aod_commit": "39e347812379c99a45f26601a0ec66b73b7fc568"
+      "upstream_aod_commit": "a0ba08c561358ab603c17bfffbc8f01150154c4f"
     },
     "native_manual2": {
       "calculus_sha256": "09980a6f235dc5b07b5aad56695475f0782021e48fb775480fe03e0d68dde444",
       "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
-      "case_records_sha256": "3c4d3569f8a39cdb60d95341963eea48306f03ebdfaa9ebca8804c838495b517",
-      "dec_compiler_sha256": "da9c8330a61b2b714fc9dfd06591a6f336f023abf114c0fcf69701639bba30dd",
+      "case_records_sha256": "b696eb6ecc4efbefbaae0040ef9e5df54ecdc50d1b5322de0bfd49954a18fab7",
+      "dec_compiler_sha256": "cefad4cd8ccae8cb06f1cc6f1777e8eaf5397b670e46a50272458f9552e6a401",
       "driver": "manual2/dec/calculus.dec:m2_eval_coupled_prep (28 sign-history ELF probe)",
       "native_probe_elf_present": true,
       "native_probe_elf_sha256": "373921f348345ee397dfe9f440e01b1453530ddcc25bd0b38143486eea4f0e37",

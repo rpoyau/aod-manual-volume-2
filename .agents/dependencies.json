@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "bound_on": "2026-12-06",
+  "bound_on": "2026-12-07",
   "authoring_dependency": {
     "repository": "https://github.com/rpoyau/aod-skills",
     "commit": "630af16a7c51fb8836e603eb54c67bf8560fb463",
@@ -18,8 +18,8 @@
   "scientific_foundation": {
     "repository": "https://github.com/rpoyau/aod",
     "branch_at_binding": "r04/aod-integrated",
-    "commit": "f16ab2b957bb45ad4f162ddfa889a8df19b46641",
-    "tree": "d03b495035d1f99eef96b9b47b92034b1f59a272",
+    "commit": "a0ba08c561358ab603c17bfffbc8f01150154c4f",
+    "tree": "fe1215e4ee4f61f17dca5b023660a1be7db0a69e",
     "foundation_binding": "manual2/evidence/foundation_binding.json",
     "verifier": "scripts/verify_foundation_binding.py",
     "upstream_dec_include_flag": "-I $AOD_ROOT",

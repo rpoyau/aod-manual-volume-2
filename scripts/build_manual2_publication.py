@@ -160,13 +160,13 @@ def run_typst_query(
     selector: str,
     inputs: dict[str, str] | None = None,
 ) -> list[dict]:
-    cmd = [typst_bin, "query", "--root", str(root)]
+    cmd = [typst_bin, "eval", "--root", str(root)]
     for k, v in (inputs or {}).items():
         cmd.extend(["--input", f"{k}={v}"])
-    cmd.extend([str(src), selector])
+    cmd.extend([f"query({selector})", "--in", str(src)])
     proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"typst query failed ({selector} in {src}):\n{proc.stderr}")
+        raise RuntimeError(f"typst eval query failed ({selector} in {src}):\n{proc.stderr}")
     return json.loads(proc.stdout)
 
 
