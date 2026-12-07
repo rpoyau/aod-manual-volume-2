@@ -43,12 +43,12 @@
     "manual2/dec/08_hydrogen_chamber_elements_and_metrology.dec"
   ],
   "heavy_metals_json_sha256": {
-    "coupled_heavy.json": "63c06274a94d770d28161e1eb9775987dc7f9345ed384ceac8a345feed1500d4",
+    "coupled_heavy.json": "6f7fd097432e80acd0beba174454781f40bb43bd8cfa7e996b40ea5d513f2e6d",
     "frg_shells.json": "b4570ecdaa2e03fca472df4129d2ca72af88ecf30ac935cfce2011a25d95ce0b",
     "mass_covariance.json": "834c488bd3ed8f3eb123b0882fe2e904e2ed015f2550950823f75f3d3af49faa",
-    "protocol.json": "a8f68a37082af6eb0dc2d2190358c87e4cc99015b19f7d6723464eb0da1f8869",
-    "qext_observations.json": "be103b68e2857a09084b108d9a90fee7dd5accd618d32d1e0067e94a9999050a",
-    "report.json": "1dbab3b7025ba0f243d5dd69260a9ca7fa0f95b45a51a6ca7da9fe58814505b7"
+    "protocol.json": "01db3df3e2396294cdcfc32b3aebba7b9c6912c464b4103c5ba7057f68bbf078",
+    "qext_observations.json": "851d46d96e73390cfa0aa189f17fa20bbb4e7ad6af3ade9dab25c4e7be466170",
+    "report.json": "5b746baedce6c462482d20fb0b747244ade186c7d608e724f74d0a753e1e3518"
   },
   "negative_controls_rejected": [
     "manual2/dec/nc01_hinge_div_trap.dec",
@@ -121,7 +121,7 @@
     "rc052_exact_parity": true,
     "reaction_balance_count": 8
   },
-  "upstream_aod_commit": "a0ba08c561358ab603c17bfffbc8f01150154c4f",
+  "upstream_aod_commit": "50ff2d3911a9a660ec4dede9768db595eb6d6edd",
   "upstream_aod_dec_commit": "f8a01dd9e990ddb3d8339914828467b16ff2b46f",
   "zero_float_json_checked_count": 18
 }

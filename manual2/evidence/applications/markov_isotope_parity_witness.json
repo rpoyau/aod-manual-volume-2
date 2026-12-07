@@ -116,12 +116,12 @@
       "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
       "package_path": "markov/",
       "repository": "https://github.com/rpoyau/aod",
-      "upstream_aod_commit": "a0ba08c561358ab603c17bfffbc8f01150154c4f"
+      "upstream_aod_commit": "50ff2d3911a9a660ec4dede9768db595eb6d6edd"
     },
     "native_manual2": {
       "calculus_sha256": "09980a6f235dc5b07b5aad56695475f0782021e48fb775480fe03e0d68dde444",
       "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
-      "case_records_sha256": "b696eb6ecc4efbefbaae0040ef9e5df54ecdc50d1b5322de0bfd49954a18fab7",
+      "case_records_sha256": "3ac4866ecbab90178b5399bdb63211478e281b7988310ed3d4e5552f91c12ba9",
       "dec_compiler_sha256": "cefad4cd8ccae8cb06f1cc6f1777e8eaf5397b670e46a50272458f9552e6a401",
       "driver": "manual2/dec/calculus.dec:m2_eval_coupled_prep (28 sign-history ELF probe)",
       "native_probe_elf_present": true,

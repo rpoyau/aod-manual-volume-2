@@ -18,8 +18,8 @@
   "scientific_foundation": {
     "repository": "https://github.com/rpoyau/aod",
     "branch_at_binding": "r04/aod-integrated",
-    "commit": "a0ba08c561358ab603c17bfffbc8f01150154c4f",
-    "tree": "fe1215e4ee4f61f17dca5b023660a1be7db0a69e",
+    "commit": "50ff2d3911a9a660ec4dede9768db595eb6d6edd",
+    "tree": "eebbbb976341adae5b7bab3e6d5d794aa1905cfd",
     "foundation_binding": "manual2/evidence/foundation_binding.json",
     "verifier": "scripts/verify_foundation_binding.py",
     "upstream_dec_include_flag": "-I $AOD_ROOT",
