@@ -3,14 +3,14 @@
 ## Pinned Toolchain & Surface Hygiene
 
 - **Typst:** `0.15.1` (`typst-x86_64-unknown-linux-musl.tar.xz`, SHA-256: `a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c`) + `fonts-lmodern`.
-- **Upstream Self-Hosted Pure-`num` `dec` Compiler (`AOD_ROOT=/path/to/aod`):** `$AOD_ROOT/dec/src/dec.dec` (locked to `rpoyau/aod@50ff2d3911a9a660ec4dede9768db595eb6d6edd` via `manual2/evidence/foundation_binding.json`), cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f` (`$AOD_ROOT/dec/BOOTSTRAP_SEED.json`) to a static libc-free `x86_64-linux` ELF64 binary with `SHA256(stage2) == SHA256(stage3)`.
+- **Upstream Self-Hosted Pure-`num` `dec` Compiler (`AOD_ROOT=/path/to/aod`):** `$AOD_ROOT/dec/src/dec.dec` (locked to `rpoyau/aod@ffd807a0e497b5c69d685863b4088950a101e283` via `manual2/evidence/foundation_binding.json`), cold-start bootstrapped from `rpoyau/aod-dec@f8a01dd9e990ddb3d8339914828467b16ff2b46f` (`$AOD_ROOT/dec/BOOTSTRAP_SEED.json`) to a static libc-free `x86_64-linux` ELF64 binary with `SHA256(stage2) == SHA256(stage3)`.
 - **Zero-Duplicate-`dec/` / Zero-Rust / Zero-Python Engine Invariant:** Neither `dec/`, `crates/`, nor `manual2/engine/` exists in this repository; zero `*.rs` files exist anywhere in the repository, and zero `*.py` files exist under `manual2/` except the post-freeze `S3` metrology observation-map evaluator `manual2/evidence/applications/metrology_m3_evaluation.py`.
 - **Python Build/Test Orchestration:** Python `3.12+` (`pytest`, `pypdf`, `sympy` for live upstream `markov` checks) is used solely for `scripts/verify_foundation_binding.py`, `scripts/reconcile_elements_1_118.py`, `scripts/verify_markov_isotope_parity.py`, `scripts/build_manual2_publication.py`, `manual2/evidence/applications/metrology_m3_evaluation.py`, and `tests/*.py`.
 
 ## 1. Upstream `rpoyau/aod` Checkout, Stage-0 Seed Emission, & Fixed-Point Bootstrap
 
 ```bash
-export AOD_ROOT=/path/to/aod   # or clone rpoyau/aod@50ff2d3911a9a660ec4dede9768db595eb6d6edd to /tmp/aod-upstream
+export AOD_ROOT=/path/to/aod   # or clone rpoyau/aod@ffd807a0e497b5c69d685863b4088950a101e283 to /tmp/aod-upstream
 
 SEED_COMMIT="$(python3 -c 'import json, os; print(json.load(open(os.environ["AOD_ROOT"] + "/dec/BOOTSTRAP_SEED.json"))["origin_commit"])')"
 rm -rf /tmp/aod-dec-seed /tmp/aod-dec-seed-target /tmp/dec-seed-linux-x86_64
