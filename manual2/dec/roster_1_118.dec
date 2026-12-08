@@ -81,6 +81,16 @@ struct M2AlphaChainSpec:
     dz: num
     da: num
 
+struct M2ContactFusionSpec:
+    rung_id: [num]
+    expr_f: [num]
+    expr_g: [num]
+    rebalance_expr: [num]
+    c_close_decl: num
+    p_d_decl: num
+    route_status: [num]
+    quarantined_note: [num]
+
 struct M2FixtureRegistryRow:
     record_id: [num]
     support_class: [num]
@@ -413,6 +423,25 @@ dec m2_heavy_alpha_chains() -> [M2AlphaChainSpec]:
         M2AlphaChainSpec("Lv290_to_Fl286", "Lv_290", 116, 290, "Fl_286", 114, 286),
     ]
 
+dec m2_contact_fusion_specs() -> [M2ContactFusionSpec]:
+    [
+        M2ContactFusionSpec("F01_BasicSharedHexon", "1", "0;1;0:6", "1;1", 72, 78, "retained_exo_surplus", "p + n -> 1;1 (2H core closure)"),
+        M2ContactFusionSpec("F02_TritiumShedRebalance", "1;1", "0;1;0:6", "1;2", 114, 120, "TTL_rebalance_to_2;1", "1;2 -> 2;1 (3H -> 3He hinge rebalance)"),
+        M2ContactFusionSpec("F03_DuadAlphaClosure", "1;1", "1;1", "", 144, 168, "closed_duad_surplus", "1;1 + 1;1 -> 2;2 (4He closed duad)"),
+        M2ContactFusionSpec("F04_UnpinnedBerylliumSplit", "2;2", "2;2", "", 300, 294, "deficit_terminal_split", "2;2 + 2;2 -> 4;4 unstable saddle (splits)"),
+        M2ContactFusionSpec("F05_PinCurlBeryllium9", "4;4", "0;1;0:6", "4;5", 336, 342, "pin_curl_stabilized", "4;4 + n -> 4;5 (9Be pin-curl bridge)"),
+        M2ContactFusionSpec("F06_TripleAlphaHexonApex", "4;4", "2;2", "", 432, 450, "hexon_apex_Gamma3", "4;4 + 2;2 -> 6;6 (12C, a = Gamma_3 = 6)"),
+        M2ContactFusionSpec("F07_LiftHexonToOcton", "6;6", "2;2", "", 576, 594, "Lift_C6_to_C8_closed", "6;6 + 2;2 -> 8;8 (16O, lifts :6 -> :8)"),
+        M2ContactFusionSpec("F08_OctonShellClosure", "8;8", "2;2", "", 768, 780, "octon_10seat_closed", "8;8 + 2;2 -> 10;10 (20Ne closed octon)"),
+        M2ContactFusionSpec("F09_OctonMidLadder", "10;10", "2;2", "", 960, 972, "retained_exo_surplus", "10;10 + 2;2 -> 12;12 (24Mg)"),
+        M2ContactFusionSpec("F10_OctonApexGamma4", "12;12", "2;2", "", 1152, 1164, "octon_apex_Gamma4", "12;12 + 2;2 -> 14;14 (28Si, a = Gamma_4 = 14)"),
+        M2ContactFusionSpec("F11_LiftOctonToDecon", "14;14", "2;2", "", 1344, 1356, "Lift_C8_to_C10_QD0", "14;14 + 2;2 -> 16;16 (32S, lifts :8 -> :10)"),
+        M2ContactFusionSpec("F12_DeconSymmetryCeiling", "18;18", "2;2", "", 1782, 1794, "final_a_eq_b_ceiling", "18;18 + 2;2 -> 20;20 (40Ca, 4x 5;5;0:10)"),
+        M2ContactFusionSpec("F13_DeconApexRebalanced", "20;20", "4;8;4:6", "24;28", 2160, 2172, "b_gt_a_decon_apex", "-> 24;28 (52Cr, a = Gamma_5 = 24, b > a)"),
+        M2ContactFusionSpec("F14_LiftDeconToC12Peak", "24;28", "2;2", "26;30", 2520, 2526, "Lift_C10_to_C12_peak", "-> 26;30 (56Fe peak inside C12)"),
+        M2ContactFusionSpec("F15_PostPeakEndoDeficit", "26;30", "2;2", "28;32", 2748, 2736, "deficit_endothermic_check", "26;30 + 2;2 -> 28;32 (S < 0 deficit)"),
+    ]
+
 dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
     [
         M2FixtureRegistryRow(
@@ -426,14 +455,14 @@ dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
             "M1-SHELL-02",
             "D0",
             "Coord-0 C_6..C_22 & Choice M1-Shell K..Q",
-            "Gamma_m=m(m+1)-6 (6..126, 8 open C_22) & sum 2(2l+1)=2n^2, active K..Q sum 118",
+            "Gamma_m=m(m+1)-6 (6..126, 8 open C_22), divmod(L,4), Q^D_{1:2}(10)=0 & sum 2(2l+1)=2n^2",
             "coord0_enclosure_ladder.csv + manual2/dec/02_shell_tiers_and_coord0_seating.dec",
         ),
         M2FixtureRegistryRow(
             "M1-ROSTER-118",
             "D0",
-            "Primary anchors Z=1..118 (Po-210, Fl-289) & 10 companions",
-            "(n_33,n_34,n_12), 92/26 parity, Coord-0 seat, X_shed>0 at {14,24,36,50,66,84,104}",
+            "Primary anchors Z=1..118 (Po-210, Fl-289), a;b;c:L & 10 companions",
+            "(n_33,n_34,n_12), lossless a;b shorthand, 92/26 parity, Coord-0 seat, X_shed>0 at {14..104}",
             "elements_1_118_primary_ledger.csv + manual2-engine",
         ),
         M2FixtureRegistryRow(
@@ -465,10 +494,17 @@ dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
             "heavy_metals/mass_covariance.json + manual2/dec/06_heavy_metal_frg_and_ame_covariance.dec",
         ),
         M2FixtureRegistryRow(
+            "M1-FUSION-LIFT-07",
+            "D0/Choice M1-Fusion",
+            "Single-center (n_F=1) contact-fusion ladder F01..F15 & Gamma_m lifts",
+            "Fuse_B(F,G), RD_fuse, Lift C_6->C_8->C_10->C_12, 4;4 split vs 4;5 pin-curl, 26;30->28;32 turnover",
+            "contact_fusion_ladder.csv + manual2/dec/07_contact_fusion_and_exoshedding_lift.dec",
+        ),
+        M2FixtureRegistryRow(
             "M1-HOLD-CHAIN",
             "HOLD",
             "Full 3D nuclear multi-baryon tree topology",
-            "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS (1 <= h_core <= A-1 bounds; nc01..nc05 fail-closed)",
+            "HOLD_MATTER_I_FULL_NUCLEAR_CHAIN_WITNESS (1 <= h_core <= A-1 bounds; nc01..nc07 fail-closed)",
             "matter1_engine_report.json + manual2-engine",
         ),
         M2FixtureRegistryRow(
@@ -477,6 +513,27 @@ dec m2_fixture_registry_rows() -> [M2FixtureRegistryRow]:
             "Unbound lambda_Y optical/hyperfine/survival maps",
             "HOLD_MATTER_I_EXTERNAL_CLOCK_TRANSCRIPTION (8 heavy Q_ext records & -509.98 MHz residual null)",
             "heavy_metals/qext_observations.json + qext_precision_records.csv",
+        ),
+        M2FixtureRegistryRow(
+            "M1-HYDROGEN-APP-08",
+            "D0/Sandbox",
+            "1H/2H/3H neutral cases, 2r paired cancel & 3:3/1:2 chamber",
+            "Paired cancel 14355->14904 (+549), chamber trace passivity, unparameterized driver held",
+            "applications/hydrogen_before_contact_after_trace.csv + manual2/dec/08_hydrogen_chamber_elements_and_metrology.dec",
+        ),
+        M2FixtureRegistryRow(
+            "M1-ELEMENTS-COV-08",
+            "D0",
+            "Reconciled Z=1..118 & 7-cohort 405-key register",
+            "118/118 Z, 2 shared H-1 keys deduplicated (407-2=405), 172 executed, 0 double-counted",
+            "applications/elements_1_118_coverage_register.csv + scripts/reconcile_elements_1_118.py",
+        ),
+        M2FixtureRegistryRow(
+            "M1-METROLOGY-M3-08",
+            "O0/HOLD",
+            "M3 synthetic covariance & H/D/T/Cs S3 observation maps",
+            "150 Hz/+1 Hz/7/4 Hz^2 synthetic control; pre-freeze guard; H/D/T residuals withheld (S3)",
+            "evidence/applications/metrology_m3_evaluation.py + manual2/dec/08_hydrogen_chamber_elements_and_metrology.dec",
         ),
     ]
 

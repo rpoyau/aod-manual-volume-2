@@ -2,7 +2,7 @@
 // Imports frozen Main schema from ../lib/aod_schema.typ without mutating Main.
 #import "../lib/aod_schema.typ": *
 
-#let _manual2-csv-path-re = regex("^/manual2/data/(m1|qext)/[a-z0-9_]+\\.csv$")
+#let _manual2-csv-path-re = regex("^/manual2/data/(m1|m1/applications|qext)/[a-z0-9_]+\\.csv$")
 
 #let manual2-csv-table(
   csv-path,

@@ -1,0 +1,100 @@
+{
+  "acceptance_negative_controls": {
+    "calibration_circularity_rejected": true,
+    "invalid_covariance_rejected": true,
+    "negative_reference_advance_withheld": {
+      "gradient_d": null,
+      "inferred_interval_s": null,
+      "mapped_frequency_hz": null,
+      "reason": "nonpositive_reference_advance_R",
+      "s3": true,
+      "signed_residual_hz": null,
+      "state": "withheld",
+      "variance_hz2": null
+    },
+    "right_censored_window_withheld": {
+      "inter_return_cadence": null,
+      "reason": "no_return_in_window_right_censored",
+      "returns": 0
+    },
+    "single_return_cadence_withheld": {
+      "first_passage_tick": 21,
+      "inter_return_cadence": null,
+      "reason": "single_return_in_window",
+      "returns": 1
+    },
+    "two_return_cadence_distinct_from_wait": {
+      "beats": 1,
+      "first_passage_tick": 21,
+      "inter_return_cadence": "1/19",
+      "mean_inter_return_ticks": "19",
+      "reason": "multiple_certified_returns_observed",
+      "returns": 2
+    },
+    "unmatched_endpoint_withheld": {
+      "gradient_d": null,
+      "inferred_interval_s": null,
+      "mapped_frequency_hz": null,
+      "reason": "endpoint_state_or_observation_map_unmatched",
+      "s3": true,
+      "signed_residual_hz": null,
+      "state": "withheld",
+      "variance_hz2": null
+    },
+    "zero_reference_advance_withheld": {
+      "gradient_d": null,
+      "inferred_interval_s": null,
+      "mapped_frequency_hz": null,
+      "reason": "nonpositive_reference_advance_R",
+      "s3": true,
+      "signed_residual_hz": null,
+      "state": "withheld",
+      "variance_hz2": null
+    }
+  },
+  "correlated_result": {
+    "advance_ratio_A_over_R": "3/2",
+    "gradient_d": {
+      "dd_dA_hz_per_cycle": "50",
+      "dd_dF_dimensionless": "3/2",
+      "dd_dM_dimensionless": "-1",
+      "dd_dR_hz_per_cycle": "-75"
+    },
+    "inferred_interval_s": "1/50",
+    "mapped_frequency_hz": "150",
+    "measured_frequency_hz": "149",
+    "reason": "exact_first_order_covariance_propagation",
+    "s3": true,
+    "signed_residual_hz": "1",
+    "state": "evaluated",
+    "variance_hz2": "7/4"
+  },
+  "independent_reference_control": {
+    "advance_ratio_A_over_R": "3/2",
+    "gradient_d": {
+      "dd_dA_hz_per_cycle": "50",
+      "dd_dF_dimensionless": "3/2",
+      "dd_dM_dimensionless": "-1",
+      "dd_dR_hz_per_cycle": "-75"
+    },
+    "inferred_interval_s": "1/50",
+    "mapped_frequency_hz": "150",
+    "measured_frequency_hz": "149",
+    "reason": "exact_first_order_covariance_propagation",
+    "s3": true,
+    "signed_residual_hz": "1",
+    "state": "evaluated",
+    "variance_hz2": "13/4"
+  },
+  "inputs": {
+    "A_cycles": "3",
+    "F_hz": "100",
+    "M_hz": "149",
+    "R_cycles": "2",
+    "cov_FM_hz2": "1/2",
+    "var_F_hz2": "1",
+    "var_M_hz2": "1"
+  },
+  "schema": "aod.manual2.metrology_m3.synthetic_control.v1",
+  "spec_ref": "spec/METROLOGY.md:17"
+}

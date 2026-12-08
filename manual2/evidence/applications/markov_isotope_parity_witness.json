@@ -1,0 +1,140 @@
+{
+  "analytical_cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
+  "contract": "aod.markov.fixture.v1",
+  "dec_compiler_sha256": "268de41faa84dbf41fba674755f5337835da0ca0eb66963b2a0c8942ccc274f0",
+  "matched_isotopes": {
+    "current/1H": {
+      "bin_count": 2,
+      "bins": [
+        {
+          "count": 2,
+          "label": -9,
+          "mass": "1/2"
+        },
+        {
+          "count": 2,
+          "label": 9,
+          "mass": "1/2"
+        }
+      ],
+      "manual2_case_id": "1H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 4,
+      "variance": "81"
+    },
+    "current/2H": {
+      "bin_count": 4,
+      "bins": [
+        {
+          "count": 2,
+          "label": -70,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": -52,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": 52,
+          "mass": "1/4"
+        },
+        {
+          "count": 2,
+          "label": 70,
+          "mass": "1/4"
+        }
+      ],
+      "manual2_case_id": "2H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 8,
+      "variance": "3802"
+    },
+    "current/3H": {
+      "bin_count": 8,
+      "bins": [
+        {
+          "count": 2,
+          "label": -207,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -189,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -85,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": -67,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 67,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 85,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 189,
+          "mass": "1/8"
+        },
+        {
+          "count": 2,
+          "label": 207,
+          "mass": "1/8"
+        }
+      ],
+      "manual2_case_id": "3H-neutral-free-run",
+      "mean": "0",
+      "total_paths": 16,
+      "variance": "22571"
+    }
+  },
+  "matched_observable": "conditional_1round_post_formation_signed_contact_current_J",
+  "native_probe_elf_present": true,
+  "native_probe_elf_sha256": "373921f348345ee397dfe9f440e01b1453530ddcc25bd0b38143486eea4f0e37",
+  "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
+  "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
+  "negative_control": {
+    "mutation": "native current/1H bin[0].label -9 -> -11",
+    "rejected": true
+  },
+  "producers": {
+    "analytical_reference": {
+      "cli_output_sha256": "bdbe24ffdb06a49b1766edc7a7a30c028562b1078c308e82ce6882ccc158952b",
+      "entry": "python3 -B -m markov exact --contract aod.markov.fixture.v1",
+      "package_path": "markov/",
+      "repository": "https://github.com/rpoyau/aod",
+      "upstream_aod_commit": "479e166fd71b8ec99a6ed56e9eda146e38c4aff9"
+    },
+    "native_manual2": {
+      "calculus_sha256": "09980a6f235dc5b07b5aad56695475f0782021e48fb775480fe03e0d68dde444",
+      "case_records_path": "manual2/evidence/applications/hydrogen_and_z1_z3_case_records.json",
+      "case_records_sha256": "272f251c38582c9b84cc4693384764be93489877439620ee5afa411d4a57943d",
+      "dec_compiler_sha256": "268de41faa84dbf41fba674755f5337835da0ca0eb66963b2a0c8942ccc274f0",
+      "driver": "manual2/dec/calculus.dec:m2_eval_coupled_prep (28 sign-history ELF probe)",
+      "native_probe_elf_present": true,
+      "native_probe_elf_sha256": "373921f348345ee397dfe9f440e01b1453530ddcc25bd0b38143486eea4f0e37",
+      "native_probe_source_sha256": "935d4e9546a726de16e018c32615325bdcabf4b60cfa8663d11e3027970d94be",
+      "native_raw_28rows_sha256": "d9c09bda85f173a45e0c7854eb10f0352e992b82e2e950a8fffea3ccf6e5c92e",
+      "repository": "https://github.com/rpoyau/aod-manual-volume-2",
+      "roster_sha256": "c9eea09aa1125aeb636be64241389f376c301e7d813764b1251c03d22584d13a"
+    }
+  },
+  "schema": "aod.manual2.markov_isotope_parity_witness.v2",
+  "scope_note": "1-round conditional post-formation signed current parity establishes neither atomic hyperfine Hz endpoints nor molecular formation.",
+  "setup_path": "manual2/evidence/applications/markov_shared_setup.json",
+  "setup_sha256": "69ec44e133df037cc4c22c7f2dc28079c96f6e658b9026b8aef0463c9a6a21a8",
+  "status": "PASS"
+}

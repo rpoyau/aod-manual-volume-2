@@ -1,0 +1,9 @@
+# Negative Control 07: Fail-closed M3 covariance PSD bound (`Cov(F,M)^2 <= Var(F)*Var(M)`) & unique Z=1..118 gate (`manual2/dec/nc07_duplicate_z_or_invalid_m3_cov.dec`).
+
+use local::calculus:
+    m2_eval_m3_si_linear
+
+dec main() -> ():
+    # Cov(F, M) = 2 violates Cov^2 <= Var(F) * Var(M) = 1 * 1 and must fail closed.
+    let bad = m2_eval_m3_si_linear(3, 2, 100, 149, 1, 1, 1, 2)
+    emit bad.state_code

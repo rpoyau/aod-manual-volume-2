@@ -44,6 +44,7 @@
 #include "sections/05_ci_execution_engine.typ"
 #include "sections/06_state_resolved_and_coupled_pilots.typ"
 #include "sections/07_heavy_metal_frg_covariance_and_qext.typ"
+#include "sections/08_contact_fusion_and_exoshedding_lift.typ"
 #include "sections/09_prediction_test_fixture_registry.typ"
 
 #aod-start-appendix()

@@ -90,9 +90,36 @@ def compute_manual2_sources_digest(root: Path) -> tuple[str, list[str]]:
     files.extend(sorted((root / "typst" / "manual2" / "sections").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "appendices").glob("*.typ")))
     files.extend(sorted((root / "typst" / "manual2" / "figures").glob("*.typ")))
+    files.extend(
+        root / "cicode" / "main" / name
+        for name in ("relational_cadence.ci", "relational_cadence.declaration.json")
+    )
+    coupled_dir = root / "manual2" / "cicode" / "coupled"
+    files.extend(
+        coupled_dir / name
+        for name in ("example.ci", "expanded.ci", "example.dec", "expected.stdout", "manual_two_view.dec", "README.md")
+    )
+    cadence_dir = root / "manual2" / "cicode" / "cadence"
+    files.extend(
+        cadence_dir / name
+        for name in (
+            "cadence_import.ci",
+            "cadence_import.dec",
+            "manual_two_cadence_adapter.dec",
+            "expected.stdout",
+            "README.md",
+        )
+    )
     files.extend(sorted((root / "manual2" / "data" / "m1").glob("*.csv")))
+    apps_m1_dir = root / "manual2" / "data" / "m1" / "applications"
+    if apps_m1_dir.is_dir():
+        files.extend(sorted(apps_m1_dir.glob("*.csv")))
+        files.extend(sorted(apps_m1_dir.glob("*.json")))
     files.extend(sorted((root / "manual2" / "data" / "m1" / "heavy_metals").glob("*.json")))
     files.extend(sorted((root / "manual2" / "data" / "qext").glob("*.csv")))
+    apps_ev_dir = root / "manual2" / "evidence" / "applications"
+    if apps_ev_dir.is_dir():
+        files.extend(sorted(apps_ev_dir.glob("*.json")))
 
     h = hashlib.sha256()
     rel_list: list[str] = []
@@ -133,13 +160,13 @@ def run_typst_query(
     selector: str,
     inputs: dict[str, str] | None = None,
 ) -> list[dict]:
-    cmd = [typst_bin, "query", "--root", str(root)]
+    cmd = [typst_bin, "eval", "--root", str(root)]
     for k, v in (inputs or {}).items():
         cmd.extend(["--input", f"{k}={v}"])
-    cmd.extend([str(src), selector])
+    cmd.extend([f"query({selector})", "--in", str(src)])
     proc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"typst query failed ({selector} in {src}):\n{proc.stderr}")
+        raise RuntimeError(f"typst eval query failed ({selector} in {src}):\n{proc.stderr}")
     return json.loads(proc.stdout)
 
 

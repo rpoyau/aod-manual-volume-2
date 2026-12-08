@@ -1,0 +1,193 @@
+{
+  "falsified_common_gain_countermodel": {
+    "assumed_3round_bounded_cadences": {
+      "q_D": "1/22",
+      "q_H": "1/3",
+      "q_T": "1/35"
+    },
+    "disposition": "counterexample",
+    "equation_ref": "eq:manual2-property-bridge-family",
+    "excluded_across_all_nonnegative_lambda": true,
+    "lambda_invariant_predicted_ratios": {
+      "D_over_H": "3/22",
+      "T_over_H": "3/35"
+    },
+    "native_histories_mutated": false,
+    "retrospective_target_ratios_exact": {
+      "D_over_H_wineland_over_hellwig": "1636921762611/7102028758840",
+      "T_over_H_kramida_over_hellwig": "1516701470775/1420405751768"
+    },
+    "s3": true
+  },
+  "isotope_observation_maps": [
+    {
+      "apparatus_and_reference": {
+        "apparatus": "Hydrogen maser (wall, cavity, spin-exchange, Zeeman, 2nd-order Doppler corrected)",
+        "conditions": "Historical corrected unperturbed interval; not a current recommended value",
+        "corrections_applied_in_source": [
+          "wall_collisions",
+          "cavity_pulling",
+          "spin_exchange",
+          "magnetic_fields",
+          "second_order_doppler"
+        ],
+        "reference": "NBS-III Cs-133 primary standard (shared across 2 evaluations)",
+        "reference_realization_uncertainty_hz": null,
+        "shared_reference_covariance_hz2": null,
+        "source_id": "hellwig1970"
+      },
+      "boundary_scope": "B_ext=Q_ext",
+      "external_target_value_hz": "1420405751.768",
+      "identity_triple_matched": false,
+      "isotope": "1H",
+      "native_freeze_verified_before_target_read": true,
+      "observation_map": {
+        "basis": "Withheld under Main eq:m3-conditional-si-anchor because native (1,0,1) lacks bound F=0,1 spin-multiplet endpoint detector and calibrated apparatus gain g_a.",
+        "map_id": "m3.manual2.1H.ground_hfs.hellwig1970",
+        "reason": "spin_multiplet_and_apparatus_gain_map_unbound",
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "uncertainty_note": "Hellwig 1970 printed one-sigma 0.002 Hz visually verified (OCR 0.01 Hz rejected); two NBS-III evaluations share reference covariance not separately transcribed; native spin-multiplet and apparatus gain map unbound.",
+        "units": "Hz"
+      },
+      "pred_identity_triple": [
+        "atom:Z001:A001:q0:coord0_1_0_1_spin_unresolved",
+        "native_phase_or_current_advance",
+        "finite_declared_window"
+      ],
+      "s3": true,
+      "target_identity_triple": [
+        "atom:Z001:A001:q0:ground:F0_mF0_to_F1_mF0",
+        "unperturbed_ground_state_hyperfine_frequency",
+        "Historical corrected unperturbed interval; not a current recommended value"
+      ],
+      "uncertainty_budget_components": {
+        "apparatus_gain_and_endpoint_phase_uncertainty": "unavailable_map_unbound",
+        "arithmetic_rounding_error": "0_exact_rational",
+        "native_simulation_sampling_uncertainty": "0_exact_enumeration_in_conditional_pilot",
+        "reference_realization_uncertainty_hz": null,
+        "shared_reference_covariance_hz2": null,
+        "source_standard_uncertainty_hz": "0.002"
+      }
+    },
+    {
+      "apparatus_and_reference": {
+        "apparatus": "Atomic deuterium maser referenced to H-1 maser",
+        "conditions": "published_hz_conditioned_on_hydrogen_reference",
+        "corrections_applied_in_source": [
+          "hydrogen_maser_frequency_ratio_scaling"
+        ],
+        "reference": "Adopted H-1 maser 1420405751.768 Hz (not independent of H-1 calibration)",
+        "reference_realization_uncertainty_hz": "0.002_on_hellwig1970_H1_anchor_0_stipulated_in_abstract",
+        "shared_reference_covariance_hz2": null,
+        "source_id": "wineland-ramsey1972"
+      },
+      "boundary_scope": "B_ext=Q_ext",
+      "external_target_value_hz": "327384352.5222",
+      "identity_triple_matched": false,
+      "isotope": "2H",
+      "native_freeze_verified_before_target_read": true,
+      "observation_map": {
+        "basis": "Withheld under Main eq:m3-conditional-si-anchor: spin-multiplet F=1/2,3/2 endpoints and apparatus gain g_a unbound; D/H shared H-1 reference dependence preserved.",
+        "map_id": "m3.manual2.2H.ground_hfs.wineland1972",
+        "reason": "spin_multiplet_and_apparatus_gain_map_unbound",
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "uncertainty_note": "Wineland & Ramsey 1972 327384352.5222(17) Hz depends on adopted H-1 reference (shared-reference covariance required for joint D/H scoring; m_F endpoints not supplied in abstract); native F=1/2,3/2 map unbound.",
+        "units": "Hz"
+      },
+      "pred_identity_triple": [
+        "atom:Z001:A002:q0:coord0_1_1_1_spin_unresolved",
+        "native_phase_or_current_advance",
+        "finite_declared_window"
+      ],
+      "s3": true,
+      "target_identity_triple": [
+        "atom:Z001:A002:q0:ground:F1_2_to_F3_2_mF_unspecified_in_abstract",
+        "unperturbed_ground_state_hyperfine_frequency",
+        "published_hz_conditioned_on_hydrogen_reference"
+      ],
+      "uncertainty_budget_components": {
+        "apparatus_gain_and_endpoint_phase_uncertainty": "unavailable_map_unbound",
+        "arithmetic_rounding_error": "0_exact_rational",
+        "native_simulation_sampling_uncertainty": "0_exact_enumeration_in_conditional_pilot",
+        "reference_realization_uncertainty_hz": "0.002_on_hellwig1970_H1_anchor_0_stipulated_in_abstract",
+        "shared_reference_covariance_hz2": null,
+        "source_standard_uncertainty_hz": "0.0017"
+      }
+    },
+    {
+      "apparatus_and_reference": {
+        "apparatus": "Tritium-to-hydrogen maser comparison (Mathur 1967 primary; Kramida 2010 rescaled evaluation)",
+        "conditions": "Two-tier provenance: primary equations untranscribed; secondary compilation rescaled",
+        "corrections_applied_in_source": [
+          "kramida2010_hydrogen_reference_rescaling"
+        ],
+        "reference": "Primary Mathur 1967 H-1 anchor untranscribed; Kramida 2010 adopted H-1 1420405751.768(1) Hz",
+        "reference_realization_uncertainty_hz": "0.001_in_kramida2010_not_substituted_for_hellwig1970_0.002",
+        "shared_reference_covariance_hz2": null,
+        "source_id": "mathur1967;kramida2010-hdt"
+      },
+      "boundary_scope": "B_ext=Q_ext",
+      "external_target_value_hz": "1516701470.775",
+      "identity_triple_matched": false,
+      "isotope": "3H",
+      "native_freeze_verified_before_target_read": true,
+      "observation_map": {
+        "basis": "Withheld under Main eq:m3-conditional-si-anchor: spin-multiplet endpoints, 3-body core hinge witness, and apparatus gain g_a unbound.",
+        "map_id": "m3.manual2.3H.ground_hfs.mathur1967_kramida2010",
+        "reason": "spin_multiplet_and_apparatus_gain_map_unbound",
+        "signed_residual": null,
+        "standard_uncertainty": null,
+        "state": "withheld",
+        "uncertainty_note": "Two-tier provenance retained: Mathur 1967 primary value null (HOLD_PRIMARY_SOURCE_TRANSCRIPTION); Kramida 2010 rescaled 1516701470.775(7) Hz shares H-1 reference; nuclear T_1/2=12.32 y kept distinct; native spin/gain map unbound.",
+        "units": "Hz"
+      },
+      "pred_identity_triple": [
+        "atom:Z001:A003:q0:coord0_1_2_1_Hmu_1_or_2_spin_unresolved",
+        "native_phase_or_current_advance",
+        "finite_declared_window"
+      ],
+      "s3": true,
+      "target_identity_triple": [
+        "atom:Z001:A003:q0:ground:hfs_two_tier_provenance",
+        "unperturbed_ground_state_hyperfine_frequency",
+        "Two-tier provenance: primary equations untranscribed; secondary compilation rescaled"
+      ],
+      "uncertainty_budget_components": {
+        "apparatus_gain_and_endpoint_phase_uncertainty": "unavailable_map_unbound",
+        "arithmetic_rounding_error": "0_exact_rational",
+        "native_simulation_sampling_uncertainty": "0_exact_enumeration_in_conditional_pilot",
+        "reference_realization_uncertainty_hz": "0.001_in_kramida2010_not_substituted_for_hellwig1970_0.002",
+        "shared_reference_covariance_hz2": null,
+        "source_standard_uncertainty_hz": "0.007"
+      }
+    }
+  ],
+  "reference_realizations": {
+    "bipm_cs133_si_definition": {
+      "defining_frequency_hz": "9192631770",
+      "definition_uncertainty_hz": "0",
+      "note": "Exact SI unit definition adds zero definition error, whereas any physical Cs beam/fountain realization carries nonzero realization uncertainty.",
+      "realization_uncertainty_hz": null,
+      "transition_id": "atom:Z055:A133:q0:ground:clock"
+    },
+    "nbs_iii_cs_beam_in_hellwig1970": {
+      "bib_key": "hellwig1970",
+      "covariance_status": "shared_reference_quantitative_covariance_not_transcribed",
+      "evaluation_count": 2,
+      "reference_group": "NBS-III_shared_reference"
+    },
+    "nist_f2_cs_fountain_benchmark": {
+      "apparatus": "NIST-F2 cryogenic caesium fountain",
+      "bib_key": "heavner-nist-f2-2014",
+      "realization_uncertainty_transcribed_in_pinned_qext": null,
+      "role": "modern_primary_realization_benchmark_distinct_from_exact_si_definition"
+    }
+  },
+  "s3_permanent": true,
+  "schema": "aod.manual2.metrology_m3.isotopes_sidecar.v1",
+  "temporal_reporting_unit": "s (SI second via Cs-133 9192631770 Hz definition; realization uncertainty distinct)"
+}
