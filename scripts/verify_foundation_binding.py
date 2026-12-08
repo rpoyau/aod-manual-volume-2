@@ -13,8 +13,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 SCHEMA_VERSION = "aod.manual2.foundation-binding.v4"
-UPSTREAM_AOD_COMMIT = "e6723eb0a10e296d5e870ccddcfc057aaf57acaf"
-UPSTREAM_AOD_TREE = "55a4c0ecbab5eb9eb1ba06bbf2ece00bc0ad3a6a"
+UPSTREAM_AOD_COMMIT = "479e166fd71b8ec99a6ed56e9eda146e38c4aff9"
+UPSTREAM_AOD_TREE = "411dadec9bd3ff73bea19f9753fec061811eefbc"
 UPSTREAM_AOD_DEC_COMMIT = "f8a01dd9e990ddb3d8339914828467b16ff2b46f"
 EXPECTED_CADENCE_DECL_SHA256 = "ecfa278a6b40717014dd172db7a2d135a9780517d1634687eda81a6921bbba88"
 
