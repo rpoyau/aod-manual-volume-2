@@ -12,8 +12,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-EXPECTED_UPSTREAM_AOD_COMMIT = "ffd807a0e497b5c69d685863b4088950a101e283"
-EXPECTED_UPSTREAM_AOD_TREE = "43058b0a2409a64381083373093c143a23ac63c0"
+EXPECTED_UPSTREAM_AOD_COMMIT = "e6723eb0a10e296d5e870ccddcfc057aaf57acaf"
+EXPECTED_UPSTREAM_AOD_TREE = "55a4c0ecbab5eb9eb1ba06bbf2ece00bc0ad3a6a"
 
 
 def _resolve_aod_root_optional(root: Path) -> Path | None:
